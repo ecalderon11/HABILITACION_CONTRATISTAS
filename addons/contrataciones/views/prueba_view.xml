@@ -1,0 +1,37 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="prueba_form_view">
+            <field name="name">prueba.form</field>
+            <field name="model">contrataciones.prueba</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="candidato_id"/>
+                            <field name="estado"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="prueba_tree_view">
+            <field name="name">prueba.tree</field>
+            <field name="model">contrataciones.prueba</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="candidato_id"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+       <record model="ir.actions.act_window" id="prueba_action">
+            <field name="name">Pruebas</field>
+            <field name="res_model">contrataciones.prueba</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem name="Prueba" id="menu_prueba" action="prueba_action"/>
+    </data>
+</odoo>

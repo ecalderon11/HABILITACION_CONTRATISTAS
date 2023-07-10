@@ -1,2 +1,2 @@
-# -*- coding: utf-8 -*-
 from . import candidato
+from . import prueba

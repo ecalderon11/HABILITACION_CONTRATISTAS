@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="candidato_form_view">
+            <field name="name">candidato.form</field>
+            <field name="model">contrataciones.candidato</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="dpi"/>
+                            <field name="nombre"/>
+                            <field name="apellido"/>
+                            <field name="telefono"/>
+                            <field name="correo"/>
+                            <field name="direccion"/>
+                            <field name="fecha_nacimiento"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="candidato_tree_view">
+            <field name="name">candidato.tree</field>
+            <field name="model">contrataciones.candidato</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="dpi"/>
+                    <field name="nombre"/>
+                    <field name="apellido"/>
+                    <field name="telefono"/>
+                    <field name="correo"/>
+                    <field name="direccion"/>
+                    <field name="fecha_nacimiento"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="candidato_action">
+            <field name="name">Candidatos</field>
+            <field name="res_model">contrataciones.candidato</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem name="Candidato" id="menu_candidato" action="candidato_action"/>
+    </data>
+</odoo>
