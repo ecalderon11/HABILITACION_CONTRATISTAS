@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="candidato_action" model="ir.actions.act_window">
+        <field name="name">Ingresar</field>
+        <field name="res_model">candidato.model</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="contratacion_menu_root" name="Contrataciones">
+        <menuitem id="contratacion_first_level_menu" name="Candidato">
+            <menuitem id="candidato_menu_action" action="candidato_action"/>
+        </menuitem>
+    </menuitem>
+</odoo>

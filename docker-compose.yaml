@@ -15,10 +15,6 @@ services:
       - ./addons-customize:/mnt/extra-addons-customize
       - "/etc/localtime:/etc/localtime:ro"
     entrypoint: "/usr/bin/odoo -c /etc/odoo/odoo.conf"
-    environment:
-      - HOST=mydb
-      - USER=${DB_USER}
-      - PASSWORD=${DB_PASSWD}
   db:
     container_name: ${DB_HOST}
     image: ${DB_IMAGE}:${DB_TAG}

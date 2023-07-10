@@ -1,4 +1,4 @@
-FROM odoo:16.0
+FROM odoo:14.0
 
 LABEL MAINTAINER Eduardo Cortez Paz <ecortez@sc.com.gt>
 USER root
