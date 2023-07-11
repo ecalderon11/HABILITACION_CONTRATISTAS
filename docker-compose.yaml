@@ -1,37 +1,22 @@
 version: '3'
 services:
-  web:
-    container_name: ${WEB_HOST}
-    image: ${WEB_IMAGE_NAME}:${WEB_IMAGE_TAG}
-    build: ./
+  odoo:
+    image: odoo:16.0
+    container_name: odoo
+    env_file: .env
     depends_on:
-      - db
+      - postgres
     ports:
-      - "${WEB_PORT}:8069"
+      - "127.0.0.1:8069:8069"
     volumes:
-      - odoo-acc-web-data:/var/lib/odoo
-      - ./config:/etc/odoo
+      - data:/var/lib/odoo
       - ./addons:/mnt/extra-addons
-      - ./addons-customize:/mnt/extra-addons-customize
-      - "/etc/localtime:/etc/localtime:ro"
-    entrypoint: "/usr/bin/odoo -c /etc/odoo/odoo.conf"
-    environment:
-      - HOST=mydb
-      - USER=${DB_USER}
-      - PASSWORD=${DB_PASSWD}
-  db:
-    container_name: ${DB_HOST}
-    image: ${DB_IMAGE}:${DB_TAG}
-    environment:
-      - POSTGRES_DB=${DB_NAME}
-      - POSTGRES_PASSWORD=${DB_PASSWD}
-      - POSTGRES_USER=${DB_USER}
-      - PGDATA=/var/lib/postgresql/data/pgdata
-    ports:
-      - "${DB_PORT}:5432"
+  postgres:
+    image: postgres:13
+    env_file: .env
     volumes:
-      - odoo-acc-db-data:/var/lib/postgresql/data/pgdata
-      - "/etc/localtime:/etc/localtime:ro"
+      - db:/var/lib/postgresql/data/pgdata
+
 volumes:
-  odoo-acc-db-data:
-  odoo-acc-web-data:
+  data:
+  db:

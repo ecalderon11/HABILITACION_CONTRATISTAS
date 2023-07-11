@@ -1,0 +1,37 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="verificacion_form_view">
+            <field name="name">verificacion.form</field>
+            <field name="model">contrataciones.verificacion</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="candidato_id"/>
+                            <field name="estado"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="verificacion_tree_view">
+            <field name="name">verificacion.tree</field>
+            <field name="model">contrataciones.verificacion</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="candidato_id"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+       <record model="ir.actions.act_window" id="verificacion_action">
+            <field name="name">Verificacion</field>
+            <field name="res_model">contrataciones.verificacion</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_verificacion" name="Verificación" parent="menu_habilitacion_contratistas"/>
+    </data>
+</odoo>

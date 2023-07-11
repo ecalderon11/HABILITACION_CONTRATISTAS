@@ -1,0 +1,5 @@
+<odoo>
+    <data>
+        <menuitem id="menu_habilitacion_contratistas" name="Habilitación contratistas"/>
+    </data>
+</odoo>
