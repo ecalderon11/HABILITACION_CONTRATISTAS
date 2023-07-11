@@ -4,12 +4,7 @@ class Verificacion(models.Model):
     _name = 'contrataciones.verificacion'
     _description = 'Verificacion de contratación'
 
-    candidato_id = fields.Many2one('contrataciones.candidato', 
-            'dpi',
-            string='Candidato', 
-            ondelete='cascade', 
-            delegate=True,
-            required=True)
+    candidato_id = fields.Many2one('contrataciones.candidato', 'Candidato')
     estado = fields.Selection([('proceso', 'En proceso'), ('aprobado', 'Aprobado')], 
             string='Estado', 
             default='proceso',
