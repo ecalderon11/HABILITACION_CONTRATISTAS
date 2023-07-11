@@ -117,18 +117,3 @@ class Candidato(models.Model):
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido1 or ''} {candidato.apellido2 or ''}"
             result.append((candidato.id, name))
         return result
-    
-    def _name_search(self, name='', args=None, operator='ilike', limit=100, name_get_uid=None):
-        if args is None:
-            args = []
-
-        ids = []
-        if len(name) == 2:
-            ids = list(self._search([('dpi', 'ilike', name)] + args, limit=limit))
-
-        search_domain = [('name', operator, name)]
-        if ids:
-            search_domain.append(('id', 'not in', ids))
-        ids += list(self._search(search_domain + args, limit=limit))
-
-        return ids

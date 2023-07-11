@@ -1,5 +1,17 @@
 <odoo>
     <data>
+        <record id="view_employee_filter" model="ir.ui.view">
+            <field name="name">candidato.search</field>
+            <field name="model">contrataciones.candidato</field>
+            <field name="arch" type="xml">
+                <search string="Candidato">
+                    <field name="nombre" string="Candidato" filter_domain="['|', '|', ('nombre', 'ilike', self), ('apellido1', 'ilike', self), ('apellido2', 'ilike', self)]"/>
+                    <field name="email" string="Email" filter_domain="['|', ('email1', 'ilike', self), ('email2', 'ilike', self)]"/>
+                    <field name="dpi" string="DPI" filter_domain="[('dpi', 'ilike', self)]"/>
+                </search>
+             </field>
+        </record>
+
         <record model="ir.ui.view" id="candidato_form_view">
             <field name="name">candidato.form</field>
             <field name="model">contrataciones.candidato</field>
