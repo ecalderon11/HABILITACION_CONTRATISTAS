@@ -2,6 +2,9 @@ import re
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import datetime
+import logging
+_logger = logging.getLogger(__name__)
+
 
 class Candidato(models.Model):
     _name = 'contrataciones.candidato'
@@ -61,7 +64,23 @@ class Candidato(models.Model):
         return super(Candidato, self).write(vals)
     
     @api.model
-    def search_records(self, search_term):
-        domain = ['|', '|', ('dpi', 'ilike', search_term), ('nombre', 'ilike', search_term), ('apellido1', 'ilike', search_term)]
-        records = self.search(domain)
-        return records
+    def name_search(self, name, args=None, operator='ilike', limit=100):
+        args = args or []
+        recs = self.browse()
+        if not recs:
+            recs = self.search([('dpi', operator, name)] + args, limit=limit)
+        if not recs:
+            recs = self.search([('nombre', operator, name)] + args, limit=limit)
+        if not recs:
+            recs = self.search([('apellido1', operator, name)] + args, limit=limit)
+        if not recs:
+            recs = self.search([('apellido2', operator, name)] + args, limit=limit)
+        return recs.name_get()
+    
+    @api.model
+    def name_get(self):
+        result = []
+        for candidato in self:
+            name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido1 or ''} {candidato.apellido2 or ''}"
+            result.append((candidato.id, name))
+        return result
