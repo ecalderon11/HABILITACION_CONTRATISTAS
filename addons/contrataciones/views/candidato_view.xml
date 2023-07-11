@@ -1,33 +1,87 @@
 <odoo>
     <data>
+        <record id="view_employee_filter" model="ir.ui.view">
+            <field name="name">candidato.search</field>
+            <field name="model">contrataciones.candidato</field>
+            <field name="arch" type="xml">
+                <search string="Candidato">
+                    <field name="nombre" string="Candidato" filter_domain="['|', '|', ('nombre', 'ilike', self), ('apellido1', 'ilike', self), ('apellido2', 'ilike', self)]"/>
+                    <field name="email" string="Email" filter_domain="['|', ('email1', 'ilike', self), ('email2', 'ilike', self)]"/>
+                    <field name="dpi" string="DPI" filter_domain="[('dpi', 'ilike', self)]"/>
+                </search>
+             </field>
+        </record>
+
         <record model="ir.ui.view" id="candidato_form_view">
             <field name="name">candidato.form</field>
             <field name="model">contrataciones.candidato</field>
             <field name="arch" type="xml">
                 <form>
-                    <sheet>
+                    <header>
+                    </header>
+                    <sheet>                    
+                        <field name="foto" widget='image' class="oe_avatar" options='{"zoom": true}'/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nombre" placeholder="Nombre del candidato" required="True"/>
+                            </h1>
+                            <h2>
+                                <field name="apellido1" placeholder="Primer apellido"/>
+                                <field name="apellido2" placeholder="Segundo apellido"/>
+                            </h2>
+                            <field name="estado" required="True" placeholder="Estado"/>
+                        </div>
                         <group>
-                            <field name="dpi"/>
-                            <field name="pasaporte"/>
-                            <field name="empresa"/>
-                            <field name="nombre"/>
-                            <field name="apellido1"/>
-                            <field name="apellido2"/>
-                            <field name="foto"/>
-                            <field name="estado"/>
-                            <field name="ingreso"/>
-                            <field name="egreso"/>
-                            <field name="ocupacion"/>
-                            <field name="usuario"/>
-                            <field name="email1"/>
-                            <field name="email2"/>
-                            <field name="telefono"/>
-                            <field name="tipo_sangre"/>
-                            <field name="fecha_nacimiento"/>
-                            <field name="fecha_alta"/>
-                            <field name="direccion"/>
-                            <field name="departamento"/>
-                            <field name="municipio"/>
+                            <group>
+                                <field name="empresa"  required="True"/>
+                                <field name="email1" widget="email"/>
+                                <field name="email2" widget="email"/>
+                                <field name="telefono" widget="phone"/>
+                            </group>
+                            <group>
+                                <field name="dpi" required="True"/>
+                                <field name="usuario"/>
+                                <field name="pasaporte"/>
+                                <field name="fecha_nacimiento"/>
+                            </group>
+                            <notebook>
+                                <page name="personal_information" string="Información personal">
+                                    <group>
+                                        <group string="Domicilio">
+                                            <field name="direccion"/>
+                                            <field name="departamento"/>
+                                            <field name="municipio"/>
+                                        </group>
+                                        <group string="Estado familiar">
+                                            <field name="estadoCivil"/>
+                                            <field name="cantidadhijos"/>
+                                        </group>
+                                        <group string="Educación">
+                                            <field name="nivelestudio"/>
+                                            <field name="ocupacion"/>
+                                        </group>
+                                        <group string="Emergencia">
+                                            <field name="tipo_sangre"/>
+                                            <field name="emergencia_nombre"/>
+                                            <field name="emergencia_telefono" widget="phone"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page name="personal_information" string="Información del proceso actual">
+                                    <group>
+                                        <group string="Fechas">
+                                            <field name="ingreso"/>
+                                            <field name="egreso"/>
+                                            <field name="fecha_alta"/>
+                                        </group>
+                                        <group string="Estado del proceso">
+                                        </group>
+                                    </group>
+                                    <group string="Incidencias">
+                                        <field name="faltas"/>
+                                    </group>
+                                </page>
+                            </notebook>
                         </group>
                     </sheet>
                 </form>
@@ -82,7 +136,6 @@
                     <field name="nombre"/>
                     <field name="apellido1"/>
                     <field name="apellido2"/>
-                    <field name="foto"/>
                     <field name="estado"/>
                     <field name="ingreso"/>
                     <field name="egreso"/>
@@ -102,10 +155,43 @@
             </field>
         </record>
 
+        <record model="ir.ui.view" id="candidato_kanban_view">
+            <field name="name">candidato.kanban</field>
+            <field name="model">contrataciones.candidato</field>
+            <field name="arch" type="xml">
+                <kanban>
+                   <templates>
+                       <t t-name="kanban-box">
+                       <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_hr_kanban_record">
+                            <field name="foto" widget="image" class="o_kanban_image_fill_left" options="{'zoom': true, 'zoom_delay': 1000, 'background': true, 'preventClicks': false}"/>
+                            <div class="oe_kanban_details">
+                               <div class="o_kanban_record_top">
+                                   <div class="o_kanban_record_headings">
+                                       <strong class="o_kanban_record_title">
+                                            <div class="o_inline">
+                                                <field name="nombre"/> <field name="apellido1"/> <field name="apellido2"/> 
+                                            </div>
+                                       </strong>
+                                       <span class="o_kanban_record_subtitle"><field name="empresa"/></span>
+                                   </div>
+                               </div>
+                               <ul>
+                                   <li class="o_text_overflow"><field name="dpi" /></li>
+                                   <li class="o_text_overflow"><field name="email1" /></li>
+                                   <li class="o_force_ltr"><field name="telefono" /></li>
+                               </ul>
+                           </div>
+                       </div>
+                       </t>
+                   </templates>
+                </kanban>
+            </field>
+        </record>
+
         <record model="ir.actions.act_window" id="candidato_action">
             <field name="name">Candidatos</field>
             <field name="res_model">contrataciones.candidato</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">kanban,tree,form</field>
         </record>
 
         <menuitem id="menu_candidato" name="Candidato" parent="menu_habilitacion_contratistas"/>

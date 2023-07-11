@@ -10,8 +10,8 @@ class Candidato(models.Model):
     _name = 'contrataciones.candidato'
     _description = 'Candidato para contratación'
 
-    dpi = fields.Integer(string='DPI', required=True)
-    pasaporte = fields.Integer(string='Pasaporte')
+    dpi = fields.Char(string='DPI', required=True, size=15)
+    pasaporte = fields.Char(string='Pasaporte', size=15)
     empresa = fields.Char(string='Empresa', required=True)
     nombre = fields.Char(string='Nombre', required=True)
     apellido1 = fields.Char(string='Primer apellido')
@@ -36,6 +36,31 @@ class Candidato(models.Model):
     fecha_alta = fields.Date(string='Fecha de alta')
     departamento = fields.Char(string='Departamento')
     municipio = fields.Char(string='Municipio')
+    estadoCivil = fields.Selection([
+        ('soltero', 'Soltero'),
+        ('casado', 'Casado'),
+        ('unido', 'Unido'),
+        ('divorciado', 'Divorciado')
+    ], string='Estado civil')
+    genero = fields.Selection([
+        ('femenino', 'Femenino'),
+        ('masculino', 'Masculino'),
+        ('non', 'No indicado')
+    ], string='Género')
+    cantidadhijos =fields.Integer(string='Cantidad de hijos')
+    nivelestudio = fields.Selection([
+        ('ninguno', 'Ninguno'),
+        ('primaria', 'Primaria'),
+        ('secundaria', 'Secundaria'),
+        ('bachdiv', 'Bachillerato/Diversificado'),
+        ('diplomado', 'Diplomado'),
+        ('universitario', 'Universitario'),
+        ('maestria', 'Maestria'),
+        ('doctorado', 'Doctorado')
+    ], string='Nivel de estudios')
+    faltas = fields.Text(string='Faltas cometidas')
+    emergencia_nombre = fields.Char(string='Contacto')
+    emergencia_telefono =fields.Integer(string='Numero de telefono')
 
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)',
@@ -52,7 +77,15 @@ class Candidato(models.Model):
                     raise ValidationError("El email 1 no tiene un formato válido.")
                 elif not re.match(r"[^@]+@[^@]+\.[^@]+", candidato.email2):
                     raise ValidationError("El email 2 no tiene un formato válido.")
-                
+    
+    @api.constrains('dpi_pasaporte')
+    def _validate_dpi(self):
+        for record in self:
+            if record.dpi and (len(record.dpi) > 15 or not re.match(r'^[0-9]+$', record.dpi)):
+                raise ValidationError("El DPI debe contener 15 caracteres o menos y solo dígitos numéricos.")
+            if record.pasaporte and (len(record.pasaporte) > 15 or not re.match(r'^[0-9]+$', record.pasaporte)):
+                raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
+               
     @api.model
     def create(self, values):
         values['fecha_actualizacion'] = datetime.now()
