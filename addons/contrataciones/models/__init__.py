@@ -1,2 +1,2 @@
 from . import candidato
-from . import prueba
+from . import verificacion

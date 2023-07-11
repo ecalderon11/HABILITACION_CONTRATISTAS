@@ -8,12 +8,63 @@
                     <sheet>
                         <group>
                             <field name="dpi"/>
+                            <field name="pasaporte"/>
+                            <field name="empresa"/>
                             <field name="nombre"/>
-                            <field name="apellido"/>
+                            <field name="apellido1"/>
+                            <field name="apellido2"/>
+                            <field name="foto"/>
+                            <field name="estado"/>
+                            <field name="ingreso"/>
+                            <field name="egreso"/>
+                            <field name="ocupacion"/>
+                            <field name="usuario"/>
+                            <field name="email1"/>
+                            <field name="email2"/>
                             <field name="telefono"/>
-                            <field name="correo"/>
-                            <field name="direccion"/>
+                            <field name="tipo_sangre"/>
                             <field name="fecha_nacimiento"/>
+                            <field name="fecha_alta"/>
+                            <field name="direccion"/>
+                            <field name="departamento"/>
+                            <field name="municipio"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="candidato_search_view">
+            <field name="name">candidato.search</field>
+            <field name="model">contrataciones.candidato</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="dpi"/>
+                            <field name="pasaporte"/>
+                            <field name="empresa"/>
+                            <field name="nombre"/>
+                            <field name="apellido1"/>
+                            <field name="apellido2"/>
+                            <field name="estado"/>
+                            <field name="ingreso"/>
+                            <field name="egreso"/>
+                            <field name="ocupacion"/>
+                            <field name="usuario"/>
+                            <field name="email1"/>
+                            <field name="email2"/>
+                            <field name="telefono"/>
+                            <field name="tipo_sangre"/>
+                            <field name="fecha_nacimiento"/>
+                            <field name="fecha_alta"/>
+                            <field name="direccion"/>
+                            <field name="departamento"/>
+                            <field name="municipio"/>
+                            <group expand="0" string="Agrupar por">
+                                <filter string="Estado" name="estado" context="{'group_by': 'estado'}"/>
+                                <filter string="Ocupacion" name="ocupacion" context="{'group_by': 'ocupacion'}"/>
+                            </group>
                         </group>
                     </sheet>
                 </form>
@@ -26,12 +77,27 @@
             <field name="arch" type="xml">
                 <tree>
                     <field name="dpi"/>
+                    <field name="pasaporte"/>
+                    <field name="empresa"/>
                     <field name="nombre"/>
-                    <field name="apellido"/>
+                    <field name="apellido1"/>
+                    <field name="apellido2"/>
+                    <field name="foto"/>
+                    <field name="estado"/>
+                    <field name="ingreso"/>
+                    <field name="egreso"/>
+                    <field name="ocupacion"/>
+                    <field name="fecha_actualizacion"/>
+                    <field name="usuario"/>
+                    <field name="email1"/>
+                    <field name="email2"/>
                     <field name="telefono"/>
-                    <field name="correo"/>
-                    <field name="direccion"/>
+                    <field name="tipo_sangre"/>
                     <field name="fecha_nacimiento"/>
+                    <field name="fecha_alta"/>
+                    <field name="direccion"/>
+                    <field name="departamento"/>
+                    <field name="municipio"/>
                 </tree>
             </field>
         </record>
@@ -42,6 +108,6 @@
             <field name="view_mode">tree,form</field>
         </record>
 
-        <menuitem name="Candidato" id="menu_candidato" action="candidato_action"/>
+        <menuitem id="menu_candidato" name="Candidato" parent="menu_habilitacion_contratistas"/>
     </data>
 </odoo>

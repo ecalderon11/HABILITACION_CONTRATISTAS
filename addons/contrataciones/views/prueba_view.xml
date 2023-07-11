@@ -1,8 +1,8 @@
 <odoo>
     <data>
-        <record model="ir.ui.view" id="prueba_form_view">
-            <field name="name">prueba.form</field>
-            <field name="model">contrataciones.prueba</field>
+        <record model="ir.ui.view" id="verificacion_form_view">
+            <field name="name">verificacion.form</field>
+            <field name="model">contrataciones.verificacion</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
@@ -15,9 +15,9 @@
             </field>
         </record>
 
-        <record model="ir.ui.view" id="prueba_tree_view">
-            <field name="name">prueba.tree</field>
-            <field name="model">contrataciones.prueba</field>
+        <record model="ir.ui.view" id="verificacion_tree_view">
+            <field name="name">verificacion.tree</field>
+            <field name="model">contrataciones.verificacion</field>
             <field name="arch" type="xml">
                 <tree>
                     <field name="candidato_id"/>
@@ -26,12 +26,12 @@
             </field>
         </record>
 
-       <record model="ir.actions.act_window" id="prueba_action">
-            <field name="name">Pruebas</field>
-            <field name="res_model">contrataciones.prueba</field>
+       <record model="ir.actions.act_window" id="verificacion_action">
+            <field name="name">Verificacion</field>
+            <field name="res_model">contrataciones.verificacion</field>
             <field name="view_mode">tree,form</field>
         </record>
 
-        <menuitem name="Prueba" id="menu_prueba" action="prueba_action"/>
+        <menuitem id="menu_verificacion" name="Verificación" parent="menu_habilitacion_contratistas"/>
     </data>
 </odoo>
