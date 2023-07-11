@@ -5,9 +5,9 @@
             <field name="model">contrataciones.candidato</field>
             <field name="arch" type="xml">
                 <search string="Candidato">
-                    <field name="nombre" string="Candidato" filter_domain="['|', '|', ('nombre', 'ilike', self), ('apellido1', 'ilike', self), ('apellido2', 'ilike', self)]"/>
-                    <field name="email" string="Email" filter_domain="['|', ('email1', 'ilike', self), ('email2', 'ilike', self)]"/>
                     <field name="dpi" string="DPI" filter_domain="[('dpi', 'ilike', self)]"/>
+                    <field name="nombre" string="Candidato" filter_domain="['|', '|', ('nombre', 'ilike', self), ('apellido1', 'ilike', self), ('apellido2', 'ilike', self)]"/>
+                    <field name="email1" string="Email" filter_domain="['|', ('email1', 'ilike', self), ('email2', 'ilike', self)]"/>
                 </search>
              </field>
         </record>
@@ -18,8 +18,9 @@
             <field name="arch" type="xml">
                 <form>
                     <header>
+                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"/>
                     </header>
-                    <sheet>                    
+                    <sheet>    
                         <field name="foto" widget='image' class="oe_avatar" options='{"zoom": true}'/>
                         <div class="oe_title">
                             <h1>
@@ -72,53 +73,31 @@
                                         <group string="Fechas">
                                             <field name="ingreso"/>
                                             <field name="egreso"/>
-                                            <field name="fecha_alta"/>
                                         </group>
                                         <group string="Estado del proceso">
                                         </group>
                                     </group>
-                                    <group string="Incidencias">
-                                        <field name="faltas"/>
-                                    </group>
                                 </page>
                             </notebook>
-                        </group>
+                        </group>  
                     </sheet>
                 </form>
             </field>
         </record>
 
-        <record model="ir.ui.view" id="candidato_search_view">
-            <field name="name">candidato.search</field>
-            <field name="model">contrataciones.candidato</field>
+        <record model="ir.ui.view" id="incidencia_form_view">
+            <field name="name">incidencia.form</field>
+            <field name="model">contrataciones.incidencia</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <group>
-                            <field name="dpi"/>
-                            <field name="pasaporte"/>
-                            <field name="empresa"/>
-                            <field name="nombre"/>
-                            <field name="apellido1"/>
-                            <field name="apellido2"/>
-                            <field name="estado"/>
-                            <field name="ingreso"/>
-                            <field name="egreso"/>
-                            <field name="ocupacion"/>
-                            <field name="usuario"/>
-                            <field name="email1"/>
-                            <field name="email2"/>
-                            <field name="telefono"/>
-                            <field name="tipo_sangre"/>
-                            <field name="fecha_nacimiento"/>
-                            <field name="fecha_alta"/>
-                            <field name="direccion"/>
-                            <field name="departamento"/>
-                            <field name="municipio"/>
-                            <group expand="0" string="Agrupar por">
-                                <filter string="Estado" name="estado" context="{'group_by': 'estado'}"/>
-                                <filter string="Ocupacion" name="ocupacion" context="{'group_by': 'ocupacion'}"/>
-                            </group>
+                        <group name="tiempo_penalizacion" string="Tiempo de penalización">
+                            <field name="tiempo_penalizacion"/>
+                            <field name="fecha_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
+                        </group>
+                        <group name="falta" string="Falta">
+                            <field name="razon"/>
+                            <field name="detalle"/>
                         </group>
                     </sheet>
                 </form>

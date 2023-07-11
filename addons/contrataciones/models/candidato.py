@@ -33,7 +33,6 @@ class Candidato(models.Model):
     direccion = fields.Char(string='Direccion')
     tipo_sangre = fields.Char(string='Tipo de sangre')
     fecha_nacimiento = fields.Date(string='Fecha de nacimiento')
-    fecha_alta = fields.Date(string='Fecha de alta')
     departamento = fields.Char(string='Departamento')
     municipio = fields.Char(string='Municipio')
     estadoCivil = fields.Selection([
@@ -58,7 +57,13 @@ class Candidato(models.Model):
         ('maestria', 'Maestria'),
         ('doctorado', 'Doctorado')
     ], string='Nivel de estudios')
-    faltas = fields.Text(string='Faltas cometidas')
+    falta_razon = fields.Char(string='Razon')
+    falta_detalle = fields.Text(string='Detalle')
+    falta_tiempo = fields.Selection([
+        ('indefinido', 'Indefinido'),
+        ('definido', 'Definido')
+    ], string='Tiempo de penalización', default='indefinido')
+    fecha_alta = fields.Date(string='Fecha de alta')
     emergencia_nombre = fields.Char(string='Contacto')
     emergencia_telefono =fields.Integer(string='Numero de telefono')
 
@@ -117,3 +122,23 @@ class Candidato(models.Model):
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido1 or ''} {candidato.apellido2 or ''}"
             result.append((candidato.id, name))
         return result
+    
+    def action_crear_incidencia(self):
+        self.ensure_one()
+        self.falta_razon = ''
+        self.falta_detalle = ''
+        self.falta_tiempo = False
+        self.fecha_alta = False
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Crear incidencia',
+            'res_model': 'contrataciones.incidencia',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'context': {
+                'default_model_id': self._name,
+                'default_record_id': self.id,
+            },
+        }
