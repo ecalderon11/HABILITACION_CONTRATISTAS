@@ -33,7 +33,6 @@ class Candidato(models.Model):
     direccion = fields.Char(string='Direccion')
     tipo_sangre = fields.Char(string='Tipo de sangre')
     fecha_nacimiento = fields.Date(string='Fecha de nacimiento')
-    fecha_alta = fields.Date(string='Fecha de alta')
     departamento = fields.Char(string='Departamento')
     municipio = fields.Char(string='Municipio')
     estadoCivil = fields.Selection([
@@ -58,9 +57,10 @@ class Candidato(models.Model):
         ('maestria', 'Maestria'),
         ('doctorado', 'Doctorado')
     ], string='Nivel de estudios')
-    faltas = fields.Text(string='Faltas cometidas')
+    fecha_alta = fields.Date(string='Fecha de alta')
     emergencia_nombre = fields.Char(string='Contacto')
     emergencia_telefono =fields.Integer(string='Numero de telefono')
+    incidencias_ids = fields.One2many('contrataciones.incidencia', 'candidato_id', string='Incidencias')
 
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)',
@@ -117,3 +117,18 @@ class Candidato(models.Model):
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido1 or ''} {candidato.apellido2 or ''}"
             result.append((candidato.id, name))
         return result
+    
+    def action_crear_incidencia(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Crear incidencia',
+            'res_model': 'contrataciones.incidencia',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'context': {
+                'default_model_id': self._name,
+                'default_candidato_id': self.id,
+            },
+        }
