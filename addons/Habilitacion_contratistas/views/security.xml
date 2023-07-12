@@ -12,20 +12,11 @@
             <field name="name">RRHH</field>
         </record>
 
-        <!-- Asignar los grupos a los modelos -->
-        <record model="ir.model.access" id="access_candidato_administrador">
+        <!-- Permiso para el grupo de administradores -->
+        <record model="ir.model.access" id="access_candidato_admin">
             <field name="name">Access Candidato Administrador</field>
             <field name="model_id" ref="model_candidato"/>
             <field name="group_id" ref="group_administrador"/>
-            <field name="perm_read" eval="True"/>
-            <field name="perm_write" eval="True"/>
-            <field name="perm_create" eval="True"/>
-            <field name="perm_unlink" eval="True"/>
-        </record>
-        <record model="ir.model.access" id="access_candidato_gestor_contratacion">
-            <field name="name">Access Candidato Gestor Contratación</field>
-            <field name="model_id" ref="model_candidato"/>
-            <field name="group_id" ref="group_gestor_contratacion"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>
             <field name="perm_create" eval="True"/>
@@ -40,6 +31,26 @@
             <field name="perm_create" eval="True"/>
             <field name="perm_unlink" eval="True"/>
         </record>
+        <!-- Permiso para el grupo de Gestor -->
+        <record model="ir.model.access" id="access_candidato_gestor">
+            <field name="name">Access Candidato Gestor</field>
+            <field name="model_id" ref="model_candidato"/>
+            <field name="group_id" ref="group_gestor_contratacion"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_candidato_gestor">
+            <field name="name">Access Candidato Gestor</field>
+            <field name="model_id" ref="model_prueba_providencia"/>
+            <field name="group_id" ref="group_gestor_contratacion"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <!-- Permiso para el grupo de RRHH -->
         <record model="ir.model.access" id="access_prueba_providencia_rrhh">
             <field name="name">Access Prueba Providencia RRHH</field>
             <field name="model_id" ref="model_prueba_providencia"/>
