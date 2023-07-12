@@ -57,15 +57,10 @@ class Candidato(models.Model):
         ('maestria', 'Maestria'),
         ('doctorado', 'Doctorado')
     ], string='Nivel de estudios')
-    falta_razon = fields.Char(string='Razon')
-    falta_detalle = fields.Text(string='Detalle')
-    falta_tiempo = fields.Selection([
-        ('indefinido', 'Indefinido'),
-        ('definido', 'Definido')
-    ], string='Tiempo de penalización', default='indefinido')
     fecha_alta = fields.Date(string='Fecha de alta')
     emergencia_nombre = fields.Char(string='Contacto')
     emergencia_telefono =fields.Integer(string='Numero de telefono')
+    incidencias_ids = fields.One2many('contrataciones.incidencia', 'candidato_id', string='Incidencias')
 
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)',
@@ -125,11 +120,6 @@ class Candidato(models.Model):
     
     def action_crear_incidencia(self):
         self.ensure_one()
-        self.falta_razon = ''
-        self.falta_detalle = ''
-        self.falta_tiempo = False
-        self.fecha_alta = False
-
         return {
             'type': 'ir.actions.act_window',
             'name': 'Crear incidencia',
@@ -139,6 +129,6 @@ class Candidato(models.Model):
             'target': 'new',
             'context': {
                 'default_model_id': self._name,
-                'default_record_id': self.id,
+                'default_candidato_id': self.id,
             },
         }

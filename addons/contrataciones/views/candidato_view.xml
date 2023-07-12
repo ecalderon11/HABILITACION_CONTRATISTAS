@@ -78,6 +78,16 @@
                                         </group>
                                     </group>
                                 </page>
+                                <page name="incidencias" string="Incidencias">
+                                    <field name="incidencias_ids">
+                                        <tree>
+                                            <field name="tiempo_penalizacion" readonly="1"/>
+                                            <field name="fecha_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}" readonly="1"/>
+                                            <field name="razon" readonly="1"/>
+                                            <field name="detalle" readonly="1"/>
+                                        </tree>
+                                    </field>
+                                </page>
                             </notebook>
                         </group>  
                     </sheet>
@@ -126,7 +136,6 @@
                     <field name="telefono"/>
                     <field name="tipo_sangre"/>
                     <field name="fecha_nacimiento"/>
-                    <field name="fecha_alta"/>
                     <field name="direccion"/>
                     <field name="departamento"/>
                     <field name="municipio"/>
