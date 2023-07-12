@@ -31,6 +31,8 @@ class Candidato(models.Model):
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
     estado          = fields.Selection([
                         ('activo', 'Activo'),
+                        ('providencia_solicitada', 'Providencia solicitada'),
+                        ('providencia_aprobada', 'Providencia aprobada'),
                         ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True)

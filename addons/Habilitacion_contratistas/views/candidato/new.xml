@@ -9,7 +9,6 @@
                     <sheet>
                         <group>
                             <field name="candidato_id"/>
-                            <field name="estado"/>
                         </group>
                     </sheet>
                 </form>
