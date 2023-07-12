@@ -1,33 +1,94 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
-from .verificacion import NumberIsLessThan
+from datetime import datetime
+from .verificacion import *
 
 class Candidato(models.Model):
     _name = 'candidato'
     _description = 'Candidato'
-    dpi         = fields.Char(string='DPI', required=True, size=15)
-    nombre      = fields.Char(string='Nombre', required=True)
-    apellido_1  = fields.Char(string='Primer apellido')
-    apellido_2  = fields.Char(string='Segundo apellido')
-    email_1     = fields.Char(string='Email 1')
-    email_2     = fields.Char(string='Email 2')
-    estado      = fields.Selection([
+    dpi             = fields.Char(string='DPI', required=True, size=15)
+    pasaporte       = fields.Char(string='Pasaporte', size=15)
+    usuario         = fields.Char(string='Usuario')
+    nombre          = fields.Char(string='Nombre', required=True)
+    apellido_1      = fields.Char(string='Primer apellido')
+    apellido_2      = fields.Char(string='Segundo apellido')
+    email_1         = fields.Char(string='Email 1')
+    email_2         = fields.Char(string='Email 2')
+    nombre_empresa  = fields.Char(string='Empresa', required=True)
+    ocupacion       = fields.Char(string='Ocupacion')
+    telefono        = fields.Char(string='Telefono', size=15)
+    direccion       = fields.Char(string='Direccion')
+    departamento    = fields.Char(string='Departamento')
+    municipio       = fields.Char(string='Municipio')
+    tipo_sangre     = fields.Char(string='Tipo de sangre')
+    emerg_nombre    = fields.Char(string='Contacto de emergencia')
+    emerg_telefono  = fields.Char(string='Telefono de emergencia', size=15)
+    fecha_nac       = fields.Date(string='Fecha de nacimiento')
+    fecha_ingreso   = fields.Date(string='Fecha ingreso')
+    fecha_egreso    = fields.Date(string='Fecha egreso')
+    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True)
+    foto            = fields.Image(string='Fotografia', max_width=500, max_height=500)
+    cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
+    estado          = fields.Selection([
                         ('activo', 'Activo'),
                         ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
-                    ], string='Estado', default='activo', required=True)
+                    ], string='Estado', default='activo', readonly=True)
+    estado_civil    = fields.Selection([
+                        ('soltero', 'Soltero'),
+                        ('casado', 'Casado'),
+                        ('unido', 'Unido'),
+                        ('divorciado', 'Divorciado'),
+                        ('non', 'No indicado')
+                    ], string='Estado civil', default='non', required=True)
+    genero          = fields.Selection([
+                        ('femenino', 'Femenino'),
+                        ('masculino', 'Masculino'),
+                        ('non', 'No indicado')
+                    ], string='Género', default='non', required=True)
+    nivel_estudio   = fields.Selection([
+                        ('ninguno', 'Ninguno'),
+                        ('primaria', 'Primaria'),
+                        ('secundaria', 'Secundaria'),
+                        ('bachdiv', 'Bachillerato/Diversificado'),
+                        ('diplomado', 'Diplomado'),
+                        ('universitario', 'Universitario'),
+                        ('maestria', 'Maestria'),
+                        ('doctorado', 'Doctorado'),
+                        ('non', 'No indicado')
+                    ], string='Nivel de estudios', default='non', required=True)
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
+        ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
+        ('usuario_uniq', 'unique (usuario)', 'El usuario a ingresar ya existe.'),
     ]
-    
+
+    #---------- Verificaciones -----------
+    @api.constrains('EmailCorrect')
+    def _check_correo_format(self):
+        for candidato in self:
+            if candidato.email1 and not EmailCorrect(candidato.email1):
+                    raise ValidationError("El email 1 no tiene un formato válido.")
+            if candidato.email2 and not EmailCorrect(candidato.email2):
+                    raise ValidationError("El email 2 no tiene un formato válido.")
     @api.constrains('NumberIsLessThan')
     def _validate_dpi(self):
         for record in self:
-            if record.dpi and NumberIsLessThan(record.dpi, 15):
+            if record.dpi and not NumberIsLessThan(record.dpi, 15):
                 raise ValidationError("El DPI debe contener 15 caracteres o menos y solo dígitos numéricos.")
-            if record.pasaporte and NumberIsLessThan(record.pasaporte, 15):
+            if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
+    #---------- On create/modify -----------
+    def write(self, vals):
+        vals['fecha_modif'] = datetime.now()
+        return super(Candidato, self).write(vals)
+    @api.model
+    def create(self, values):
+        values['fecha_modif'] = datetime.now()
+        return super(Candidato, self).create(values)
+
+    #---------- Barra de busqueda -----------
     @api.model
     def name_search(self, name, args=None, operator='ilike', limit=100):
         args = args or []
@@ -41,7 +102,6 @@ class Candidato(models.Model):
         if not recs:
             recs = self.search([('apellido_2', operator, name)] + args, limit=limit)
         return recs.name_get()
-    
     @api.model
     def name_get(self):
         result = []
