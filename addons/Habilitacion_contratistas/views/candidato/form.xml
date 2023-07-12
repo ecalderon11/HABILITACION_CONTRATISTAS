@@ -1,0 +1,25 @@
+<odoo>
+    <data>
+        <!-- Vista del formulario de Candidato -->
+        <record model="ir.ui.view" id="view_candidato_form">
+            <field name="name">candidato.form</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <form string="Candidato">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nombre" placeholder="Nombre del candidato" required="True"/>
+                            </h1>
+                            <h2>
+                                <field name="apellido_1" placeholder="Primer apellido"/>
+                                <field name="apellido_2" placeholder="Segundo apellido"/>
+                            </h2>
+                            <field name="estado" required="True" placeholder="Estado"/>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

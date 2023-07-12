@@ -1,12 +1,12 @@
 <odoo>
     <data>
-        <!-- Acción para ver la lista de Prueba providencia -->
+        <!-- Vista de busqueda de Prueba providencia -->
         <record model="ir.ui.view" id="view_prueba_tree">
             <field name="name">providencia.tree</field>
             <field name="model">prueba.providencia</field>
             <field name="arch" type="xml">
                 <tree>
-                    <field name="nombre"/>
+                    <field name="candidato_id"/>
                     <field name="estado"/>
                 </tree>
             </field>

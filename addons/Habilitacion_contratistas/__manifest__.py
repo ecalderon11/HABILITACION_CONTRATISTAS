@@ -6,8 +6,10 @@
     'author': 'Energuate',
     'depends': ['base', 'hr'],
     'data': [
-        'views/views_candidato.xml',
-        'views/views_providencia.xml',
+        'views/candidato/form.xml',
+        'views/candidato/search.xml',
+        'views/candidato/new.xml',
+        'views/providencia/search.xml',
         'views/menu.xml',
         'views/security.xml',
     ],

@@ -36,15 +36,18 @@
         <!-- Barra para candidato -->
         <menuitem   id="menu_candidato" 
                     name="Candidato" 
-                    parent="menu_habilitacion_contratistas"/>
+                    parent="menu_habilitacion_contratistas"
+                    groups="group_administrador,group_gestor_contratacion"/>
         <menuitem   id="menu_candidato_buscar" 
                     name="Buscar" 
                     parent="menu_candidato" 
-                    action="action_candidato_buscar"/>
+                    action="action_candidato_buscar"
+                    groups="group_administrador,group_gestor_contratacion"/>
         <menuitem   id="menu_candidato_nuevo" 
                     name="Nuevo" 
                     parent="menu_candidato" 
-                    action="action_candidato_nuevo"/>
+                    action="action_candidato_nuevo"
+                    groups="group_administrador"/>
         <menuitem   id="menu_candidato_ver" 
                     name="Ver todos" 
                     parent="menu_candidato" 
