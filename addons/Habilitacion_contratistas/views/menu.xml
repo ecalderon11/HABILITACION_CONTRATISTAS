@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_habilitacion_contratistas" name="Habilitación de contratistas" sequence="10"/>
+        <menuitem id="menu_candidato" name="Candidato" parent="menu_habilitacion_contratistas" action="action_candidato"/>
+        <menuitem id="menu_prueba_providencia" name="Prueba providencia" parent="menu_habilitacion_contratistas" action="action_prueba_providencia"/>
+    </data>
+</odoo>
