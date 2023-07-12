@@ -38,7 +38,7 @@
 
         <!-- Vista de búsqueda de Candidato -->
         <record model="ir.ui.view" id="view_candidato_search">
-            <field name="name">prueba.providencia.form</field>
+            <field name="name">providencia.form</field>
             <field name="model">prueba.providencia</field>
             <field name="arch" type="xml">
                 <form>

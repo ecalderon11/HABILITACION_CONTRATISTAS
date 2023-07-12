@@ -22,5 +22,3 @@ class PruebaProvidencia(models.Model):
                         ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', required=True)
-
-    # Definir los campos del modelo aquí
