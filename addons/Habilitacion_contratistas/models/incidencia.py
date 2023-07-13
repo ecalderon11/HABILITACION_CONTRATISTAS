@@ -17,11 +17,11 @@ class Incidencia(models.Model):
     #---------- On create/modify -----------
     @api.model
     def create(self, values):
-        if values['tiempo_penalizacion'] == 'definido' and values['fecha_penalizacion'] == False:
-            raise ValidationError('Dado que la penalización es definida, se debe de especificar una fecha máxima de esta.')
-        candidato_id = values.get('candidato_id')
-        if candidato_id:
-            candidato = self.env['candidato'].browse(candidato_id)
+        if values.get('tiempo_penalizacion') == 'definido' and not values.get('fecha_penalizacion'):
+            raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
+        incidencia = super(Incidencia, self).create(values)
+        candidato = incidencia.candidato_id
+        if candidato:
             candidato.estado = 'lista_negra'
             candidato.fecha_modif = datetime.now()
-        return super(Incidencia, self).create(values)
+        return incidencia

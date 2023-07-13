@@ -23,6 +23,13 @@ class PruebaProvidencia(models.Model):
             candidato.fecha_modif = datetime.now()
         return super(PruebaProvidencia, self).create(values)
     
+    #---------- On unlink (delete) -----------
+    def unlink(self):
+        candidatos = self.mapped('candidato_id')
+        res = super(PruebaProvidencia, self).unlink()
+        candidatos.write({'estado': 'providencia_rechazada'})
+        return res
+    
     #---------- On change in search -----------
     @api.depends('candidato_id')
     def _compute_candidato_estado(self):
@@ -36,6 +43,6 @@ class PruebaProvidencia(models.Model):
         if self.candidato_id:
             if self.candidato_id.estado != 'activo':
                 estado = dict(self.env['candidato'].fields_get(allfields=['estado'])['estado']['selection']).get(self.candidato_id.estado)
-                self.candidato_estado = f"Este candidato no puede ser seleccionado dado que su estado es {estado}."
+                self.candidato_estado = f"Este candidato no puede ser seleccionado dado que su estado es: {estado}."
             else:
                 self.candidato_estado = 'Apto para su aprobación. (Se recomienda verificar sus datos antes de guardar los datos)'

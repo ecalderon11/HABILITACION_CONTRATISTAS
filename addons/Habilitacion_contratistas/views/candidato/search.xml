@@ -1,7 +1,7 @@
 <odoo>
     <data>
         <!-- Barra de busqueda de Candidato -->
-        <record id="view_employee_filter" model="ir.ui.view">
+        <record model="ir.ui.view" id="view_employee_filter">
             <field name="name">candidato.search</field>
             <field name="model">candidato</field>
             <field name="arch" type="xml">
@@ -18,12 +18,14 @@
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <tree>
+                    <field name="dpi"/>
                     <field name="nombre"/>
                     <field name="apellido_1"/>
                     <field name="apellido_2"/>
                     <field name="email_1"/>
                     <field name="email_2"/>
                     <field name="estado"/>
+                    <button name="unlink" type="object" string="Eliminar" icon="fa-trash-o"/>
                 </tree>
             </field>
         </record>

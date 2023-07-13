@@ -33,6 +33,7 @@ class Candidato(models.Model):
                         ('activo', 'Activo'),
                         ('providencia_solicitada', 'Providencia solicitada'),
                         ('providencia_aprobada', 'Providencia aprobada'),
+                        ('providencia_rechazada', 'Providencia rechazada'),
                         ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True)
