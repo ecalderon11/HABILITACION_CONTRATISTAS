@@ -5,10 +5,9 @@ from datetime import datetime
 class PruebaProvidencia(models.Model):
     _name = 'prueba.providencia'
     _description = 'Prueba providencia'
-    candidato_id    = fields.Many2one('candidato', 'Candidato')
-    candidato_estado = fields.Char(string='Estado del candidato', compute='_compute_candidato_estado')
-
-    _sql_constraints = [
+    candidato_id        = fields.Many2one('candidato', 'Candidato')
+    candidato_estado    = fields.Char(string='Estado del candidato', compute='_compute_candidato_estado')
+    _sql_constraints    = [
         ('candidato_id_uniq', 'unique (candidato_id)', 'El candidato ya esta ingresado.'),
     ]
 
