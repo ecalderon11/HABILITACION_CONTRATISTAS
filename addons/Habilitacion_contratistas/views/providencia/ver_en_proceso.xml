@@ -14,8 +14,8 @@
                     <field name="apellido_2"/>
                     <field name="email_1"/>
                     <field name="telefono"/>
-                    <button name="aprobar_providencia" type="object" string="Aprobar" icon="fa-trash-o"/>                
-                    <button name="rechazar_providencia" type="object" string="Rechazar" icon="fa-trash-o"/>                
+                    <button name="aprobar_providencia" type="object" string="Aprobar" icon="fa-check"/>                
+                    <button name="rechazar_providencia" type="object" string="Rechazar" icon="fa-times"/>                
                 </tree>
             </field>
         </record>
