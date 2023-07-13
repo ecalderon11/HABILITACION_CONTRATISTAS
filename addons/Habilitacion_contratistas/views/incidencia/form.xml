@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <!-- Vista del formulario de Incidencia -->
+        <record model="ir.ui.view" id="incidencia_form_view">
+            <field name="name">incidencia.form</field>
+            <field name="model">incidencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group name="tiempo_penalizacion" string="Tiempo de penalización">
+                            <field name="tiempo_penalizacion"/>
+                            <field name="fecha_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
+                        </group>
+                        <group name="falta" string="Falta">
+                            <field name="razon"/>
+                            <field name="detalle"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

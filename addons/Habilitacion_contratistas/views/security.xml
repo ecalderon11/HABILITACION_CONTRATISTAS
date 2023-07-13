@@ -13,7 +13,7 @@
         </record>
 
         <!-- Permiso para el modelo Candidato-->
-        <record model="ir.model.access" id="access_candidato_admin">
+        <record model="ir.model.access" id="access_admin_candidato">
             <field name="name">Access Candidato Administrador</field>
             <field name="model_id" ref="model_candidato"/>
             <field name="group_id" ref="group_administrador"/>
@@ -22,7 +22,7 @@
             <field name="perm_create" eval="True"/>
             <field name="perm_unlink" eval="True"/>
         </record>
-        <record model="ir.model.access" id="access_candidato_gestor">
+        <record model="ir.model.access" id="access_gestor_candidato">
             <field name="name">Access Candidato Gestor</field>
             <field name="model_id" ref="model_candidato"/>
             <field name="group_id" ref="group_gestor_contratacion"/>
@@ -32,7 +32,7 @@
             <field name="perm_unlink" eval="True"/>
         </record>
         <!-- Permiso para el modelo Prueba Providencia-->
-        <record model="ir.model.access" id="access_prueba_providencia_administrador">
+        <record model="ir.model.access" id="access_administrador_prueba_providencia">
             <field name="name">Access Prueba Providencia Administrador</field>
             <field name="model_id" ref="model_prueba_providencia"/>
             <field name="group_id" ref="group_administrador"/>
@@ -41,8 +41,8 @@
             <field name="perm_create" eval="True"/>
             <field name="perm_unlink" eval="True"/>
         </record>
-        <record model="ir.model.access" id="access_prueba_providencia_gestor">
-            <field name="name">Access Candidato Gestor</field>
+        <record model="ir.model.access" id="access_gestor_prueba_providencia">
+            <field name="name">Access Prueba Providencia Gestor</field>
             <field name="model_id" ref="model_prueba_providencia"/>
             <field name="group_id" ref="group_gestor_contratacion"/>
             <field name="perm_read" eval="True"/>
@@ -50,13 +50,32 @@
             <field name="perm_create" eval="True"/>
             <field name="perm_unlink" eval="True"/>
         </record>
-        <record model="ir.model.access" id="access_prueba_providencia_rrhh">
+        <record model="ir.model.access" id="access_rrhh_prueba_providencia">
             <field name="name">Access Prueba Providencia RRHH</field>
             <field name="model_id" ref="model_prueba_providencia"/>
             <field name="group_id" ref="group_rrhh"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>
             <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <!-- Permiso para el modelo Incidencia-->
+        <record model="ir.model.access" id="access_admin_incidencia">
+            <field name="name">Access Incidencia Administrador</field>
+            <field name="model_id" ref="model_incidencia"/>
+            <field name="group_id" ref="group_administrador"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_gestor_incidencia">
+            <field name="name">Access Incidencia Gestor</field>
+            <field name="model_id" ref="model_incidencia"/>
+            <field name="group_id" ref="group_gestor_contratacion"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
             <field name="perm_unlink" eval="True"/>
         </record>
     </data>

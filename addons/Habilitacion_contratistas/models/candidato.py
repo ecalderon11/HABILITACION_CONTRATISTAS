@@ -59,6 +59,7 @@ class Candidato(models.Model):
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
+    incidencias_ids = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
@@ -111,3 +112,19 @@ class Candidato(models.Model):
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
             result.append((candidato.id, name))
         return result
+    
+    #---------- Incidencia -----------
+    def action_crear_incidencia(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Crear incidencia',
+            'res_model': 'incidencia',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'context': {
+                'default_model_id': self._name,
+                'default_candidato_id': self.id,
+            },
+        }
