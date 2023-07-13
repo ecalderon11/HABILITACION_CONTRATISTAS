@@ -2,11 +2,17 @@
     <data>
         <!-- Vista de busqueda de Prueba providencia -->
         <record model="ir.ui.view" id="view_prueba_tree">
-            <field name="name">providencia.tree</field>
-            <field name="model">prueba.providencia</field>
+            <field name="name">candidato.arbol2</field>
+            <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <tree>
-                    <field name="candidato_id"/>
+                    <field name="dpi"/>
+                    <field name="nombre"/>
+                    <field name="apellido_1"/>
+                    <field name="apellido_2"/>
+                    <field name="email_1"/>
+                    <field name="email_2"/>
+                    <field name="estado"/>
                 </tree>
             </field>
         </record>

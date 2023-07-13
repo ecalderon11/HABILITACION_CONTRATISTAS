@@ -14,7 +14,7 @@
         </record>
         <!-- Vista de busqueda de Candidato -->
         <record model="ir.ui.view" id="view_candidato_tree">
-            <field name="name">candidato.tree</field>
+            <field name="name">candidato.arbol1</field>
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <tree>
