@@ -21,6 +21,7 @@
                             </h2>
                             <hr size="2px"/>
                             <b>Estado del candidato:  </b><field name="estado" required="True" placeholder="Estado"/>
+                            <hr size="2px"/>
                         </div>
                         <group>
                             <group>
@@ -69,31 +70,12 @@
                                     </group>
                                 </page>
                                 <page name="incidencias" string="Incidencias">
-                                    <field name="incidencias_ids">
-                                        <kanban>
-                                            <templates>
-                                                <t t-name="kanban-box">
-                                                    <div class="o_thread_message_root">
-                                                        <div class="o_thread_message_content">
-                                                            <group class="o_thread_message_title">
-                                                                <group string="Razon">
-                                                                    <b><field name="razon"/></b>
-                                                                </group>
-                                                                <div string="Tiempo de penalización">
-                                                                    <i><field name="tiempo_penalizacion"/>
-                                                                    <span attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}">
-                                                                            - <field name="fecha_penalizacion"/>
-                                                                    </span></i>
-                                                                </div>
-                                                            </group>
-                                                            <div class="o_thread_message_text">
-                                                                <field name="detalle"/>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </t>
-                                            </templates>
-                                        </kanban>
+                                    <field name="incidencias_ids" readonly="True">
+                                        <tree>
+                                            <field name="razon"/>
+                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text" string="Tiempo y Fecha Penalización" options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
+                                            <field name="detalle"/>
+                                        </tree>
                                     </field>
                                 </page>
                             </notebook>

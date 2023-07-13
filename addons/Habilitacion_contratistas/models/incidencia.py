@@ -13,6 +13,7 @@ class Incidencia(models.Model):
                             ('definido', 'Definido'), 
                             ('indefinido', 'Indefinido')
                         ], string='Tiempo de Penalización', required=True)
+    tiempo_fecha_penalizacion = fields.Char(string='Tiempo y Fecha Penalización', compute='_compute_tiempo_fecha_penalizacion')
 
     #---------- On create/modify -----------
     @api.model
@@ -25,3 +26,15 @@ class Incidencia(models.Model):
             candidato.estado = 'lista_negra'
             candidato.fecha_modif = datetime.now()
         return incidencia
+    
+    #--------- Mostrar tiempo de incidencia --------
+    @api.depends('tiempo_penalizacion', 'fecha_penalizacion')
+    def _compute_tiempo_fecha_penalizacion(self):
+        for incidencia in self:
+            tiempo_penalizacion = incidencia.tiempo_penalizacion
+            fecha_penalizacion = incidencia.fecha_penalizacion
+            if tiempo_penalizacion == 'definido':
+                incidencia.tiempo_fecha_penalizacion = fecha_penalizacion
+            else:
+                tiempo_display_name = dict(incidencia.fields_get(allfields=['tiempo_penalizacion'])['tiempo_penalizacion']['selection']).get(incidencia.tiempo_penalizacion)
+                incidencia.tiempo_fecha_penalizacion = tiempo_display_name
