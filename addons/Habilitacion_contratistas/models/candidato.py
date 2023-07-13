@@ -127,3 +127,10 @@ class Candidato(models.Model):
                 'default_candidato_id': self.id,
             },
         }
+
+    #---------- On aprobar/rechazar proviencia -----------
+    def aprobar_providencia(self):
+        self.write({'estado': 'providencia_aprobada'})
+        
+    def rechazar_providencia(self):
+        self.write({'estado': 'providencia_rechazada'})
