@@ -26,7 +26,7 @@ class Candidato(models.Model):
     fecha_nac       = fields.Date(string='Fecha de nacimiento')
     fecha_ingreso   = fields.Date(string='Fecha ingreso')
     fecha_egreso    = fields.Date(string='Fecha egreso')
-    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True)
+    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True, default=fields.Datetime.now)
     foto            = fields.Image(string='Fotografia', max_width=500, max_height=500)
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
     estado          = fields.Selection([
@@ -61,6 +61,8 @@ class Candidato(models.Model):
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
     incidencias_ids = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
+    contratista_id  = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
+    contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
@@ -68,14 +70,14 @@ class Candidato(models.Model):
     ]
 
     #---------- Verificaciones -----------
-    @api.constrains('EmailCorrect')
+    @api.constrains('email_1', 'email_2')
     def _check_correo_format(self):
         for candidato in self:
-            if candidato.email1 and not EmailCorrect(candidato.email1):
+            if candidato.email_1 and not EmailCorrect(candidato.email_1):
                     raise ValidationError("El email 1 no tiene un formato válido.")
-            if candidato.email2 and not EmailCorrect(candidato.email2):
+            if candidato.email_2 and not EmailCorrect(candidato.email_2):
                     raise ValidationError("El email 2 no tiene un formato válido.")
-    @api.constrains('NumberIsLessThan')
+    @api.constrains('dpi', 'pasaporte')
     def _validate_dpi(self):
         for record in self:
             if record.dpi and not NumberIsLessThan(record.dpi, 15):
@@ -84,13 +86,9 @@ class Candidato(models.Model):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
     #---------- On create/modify -----------
-    def write(self, vals):
-        vals['fecha_modif'] = datetime.now()
-        return super(Candidato, self).write(vals)
-    @api.model
-    def create(self, values):
+    def write(self, values):
         values['fecha_modif'] = datetime.now()
-        return super(Candidato, self).create(values)
+        return super(Candidato, self).write(values)
 
     #---------- Barra de busqueda -----------
     @api.model
@@ -105,9 +103,9 @@ class Candidato(models.Model):
             recs = self.search([('apellido_1', operator, name)] + args, limit=limit)
         if not recs:
             recs = self.search([('apellido_2', operator, name)] + args, limit=limit)
-        return recs.name_get()
+        return recs.getFullName()
     @api.model
-    def name_get(self):
+    def getFullName(self):
         result = []
         for candidato in self:
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
@@ -129,3 +127,10 @@ class Candidato(models.Model):
                 'default_candidato_id': self.id,
             },
         }
+
+    #---------- On aprobar/rechazar proviencia -----------
+    def aprobar_providencia(self):
+        self.write({'estado': 'providencia_aprobada'})
+        
+    def rechazar_providencia(self):
+        self.write({'estado': 'providencia_rechazada'})

@@ -6,6 +6,8 @@ class Incidencia(models.Model):
     _name = 'incidencia'
     _description = 'Incidencia'
     candidato_id        = fields.Many2one('candidato', 'Candidato')
+    usuario_id          = fields.Many2one('res.users', string='Usuario', readonly=True, default=lambda self: self.env.user)
+    fec_creacion        = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
     razon               = fields.Char(string='Razón', required=True)
     detalle             = fields.Text(string='Detalle', required=True)
     fecha_penalizacion  = fields.Date(string='Fecha Penalización')

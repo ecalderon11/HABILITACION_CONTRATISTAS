@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <!-- Vista de busqueda de Prueba providencia -->
+        <record model="ir.ui.view" id="view_providencia_ver_en_proceso">
+            <field name="name">providencia.en_proceso</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="contratista_id"/>
+                    <field name="contratista_fec"/>
+                    <field name="dpi"/>
+                    <field name="nombre"/>
+                    <field name="apellido_1"/>
+                    <field name="apellido_2"/>
+                    <field name="email_1"/>
+                    <field name="telefono"/>
+                    <button name="aprobar_providencia" type="object" string="Aprobar" icon="fa-check"/>                
+                    <button name="rechazar_providencia" type="object" string="Rechazar" icon="fa-times"/>                
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>
