@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <!-- Vista de creacion de Candidato -->
+        <record model="ir.ui.view" id="view_candidato_search">
+            <field name="name">providencia.form</field>
+            <field name="model">prueba.providencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="candidato_id"/>
+                            <field name="candidato_estado" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
