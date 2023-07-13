@@ -61,6 +61,8 @@ class Candidato(models.Model):
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
     incidencias_ids = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
+    contratista_id  = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
+    contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),

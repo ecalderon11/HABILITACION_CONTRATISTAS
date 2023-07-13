@@ -1,17 +1,5 @@
 <odoo>
     <data>
-        <!-- Barra de busqueda de Candidato -->
-        <record model="ir.ui.view" id="view_employee_filter">
-            <field name="name">candidato.search</field>
-            <field name="model">candidato</field>
-            <field name="arch" type="xml">
-                <search string="Candidato">
-                    <field name="dpi" string="DPI" filter_domain="[('dpi', 'ilike', self)]"/>
-                    <field name="nombre" string="Candidato" filter_domain="['|', '|', ('nombre', 'ilike', self), ('apellido_1', 'ilike', self), ('apellido_2', 'ilike', self)]"/>
-                    <field name="email_1" string="Email" filter_domain="['|', ('email_1', 'ilike', self), ('email_2', 'ilike', self)]"/>
-                </search>
-             </field>
-        </record>
         <!-- Vista de busqueda de Candidato -->
         <record model="ir.ui.view" id="view_candidato_tree">
             <field name="name">candidato.arbol1</field>

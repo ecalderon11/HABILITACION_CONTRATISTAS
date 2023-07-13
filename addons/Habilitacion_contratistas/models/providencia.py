@@ -21,6 +21,8 @@ class PruebaProvidencia(models.Model):
                 raise ValidationError('No se puede solicitar la prueba providencia para el candidato con estado diferente de "Activo".')
             candidato.estado = 'providencia_solicitada'
             candidato.fecha_modif = datetime.now()
+            candidato.contratista_fec = datetime.now()
+            candidato.contratista_id = self.env.user
         return super(PruebaProvidencia, self).create(values)
     
     #---------- On unlink (delete) -----------
