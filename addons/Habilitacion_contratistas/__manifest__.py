@@ -8,8 +8,8 @@
     'data': [
         'views/incidencia/form.xml',
         'views/candidato/form.xml',
-        'views/candidato/search.xml',
         'views/candidato/new.xml',
+        'views/candidato/ver_todos.xml',
         'views/providencia/ver_en_proceso.xml',
         'views/providencia/ver_rechazadas.xml',
         'views/menu.xml',

@@ -1,8 +1,8 @@
 <odoo>
     <data>
         <!-- Vista de busqueda de Candidato -->
-        <record model="ir.ui.view" id="view_candidato_tree">
-            <field name="name">candidato.arbol1</field>
+        <record model="ir.ui.view" id="view_candidatos_ver_todos">
+            <field name="name">candidato.todos</field>
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <tree>
