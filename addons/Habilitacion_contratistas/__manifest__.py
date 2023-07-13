@@ -6,6 +6,7 @@
     'author': 'Energuate',
     'depends': ['base', 'hr'],
     'data': [
+        'views/incidencia/form.xml',
         'views/candidato/form.xml',
         'views/candidato/search.xml',
         'views/candidato/new.xml',

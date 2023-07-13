@@ -6,6 +6,9 @@
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <form string="Candidato">
+                    <header>
+                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"/>
+                    </header>
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
                         <div class="oe_title">
@@ -18,6 +21,7 @@
                             </h2>
                             <hr size="2px"/>
                             <b>Estado del candidato:  </b><field name="estado" required="True" placeholder="Estado"/>
+                            <hr size="2px"/>
                         </div>
                         <group>
                             <group>
@@ -64,6 +68,15 @@
                                         <group string="Estado del proceso">
                                         </group>
                                     </group>
+                                </page>
+                                <page name="incidencias" string="Incidencias">
+                                    <field name="incidencias_ids" readonly="True">
+                                        <tree>
+                                            <field name="razon"/>
+                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text" string="Tiempo y Fecha Penalización" options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
+                                            <field name="detalle"/>
+                                        </tree>
+                                    </field>
                                 </page>
                             </notebook>
                         </group>
