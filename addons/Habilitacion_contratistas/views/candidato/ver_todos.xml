@@ -5,7 +5,7 @@
             <field name="name">candidato.todos</field>
             <field name="model">candidato</field>
             <field name="arch" type="xml">
-                <tree>
+                <tree delete="false" create="false">
                     <field name="dpi"/>
                     <field name="nombre"/>
                     <field name="apellido_1"/>
