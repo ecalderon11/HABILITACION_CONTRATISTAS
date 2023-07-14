@@ -14,9 +14,11 @@ class Contratista(models.Model):
         candidato_id = values.get('candidato_id')
         if candidato_id:
             candidato = self.env['candidato'].browse(candidato_id)
-            candidato.estado = 'autorizacion_solicitada'
-            candidato.contratista_act = self.env.user
-            candidato.fecha_modif = candidato.contratista_fec = datetime.now()
-            record = super(Contratista, self).create(values)
-            return record
-        raise ValidationError("Ingrese un DPI valido de un candidato registrado.")
+            if candidato.estado == 'activo':
+                candidato.estado = 'autorizacion_solicitada'
+                candidato.contratista_act = self.env.user
+                candidato.fecha_modif = candidato.contratista_fec = datetime.now()
+                record = super(Contratista, self).create(values)
+                return record
+            raise ValidationError("Registro de candidato no válido. Comuníquese con el administrador para más información.")
+        raise ValidationError("Ingrese un DPI válido de un candidato registrado. Comuníquese con el administrador para más información.")
