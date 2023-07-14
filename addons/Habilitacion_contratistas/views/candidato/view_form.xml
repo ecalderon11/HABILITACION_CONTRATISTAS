@@ -1,5 +1,24 @@
 <odoo>
     <data>
+        <!-- Vista del formulario de Incidencia -->
+        <record model="ir.ui.view" id="view_incidencia_form">
+            <field name="name">incidencia.form</field>
+            <field name="model">incidencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group name="tiempo_penalizacion" string="Tiempo de penalización">
+                            <field name="tiempo_penalizacion"/>
+                            <field name="fec_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
+                        </group>
+                        <group name="falta" string="Falta">
+                            <field name="razon"/>
+                            <field name="detalle"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
         <!-- Vista del formulario de Candidato -->
         <record model="ir.ui.view" id="view_candidato_form">
             <field name="name">candidato.form</field>
@@ -65,6 +84,17 @@
                                         <group string="Estado del proceso">
                                         </group>
                                     </group>
+                                </page>
+                                <page name="incidencias" string="Incidencias">
+                                    <field name="incidencia_id" readonly="True">
+                                        <tree>
+                                            <field name="usuario"/>
+                                            <field name="fec_creacion"/>
+                                            <field name="razon"/>
+                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text" string="Tiempo y Fecha Penalización" options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
+                                            <field name="detalle"/>
+                                        </tree>
+                                    </field>
                                 </page>
                             </notebook>
                         </group>
