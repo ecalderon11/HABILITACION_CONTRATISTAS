@@ -58,10 +58,11 @@ class Candidato(models.Model):
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
-    contratista_id  = fields.One2many('contratista', 'candidato_id', string='Contratistas')
-    contratista_act = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
-    contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
-    documento_adjunto = fields.Binary(string='Adjuntar Documento')
+    incidencia_id       = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
+    contratista_id      = fields.One2many('contratista', 'candidato_id', string='Contratistas')
+    contratista_act     = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
+    contratista_fec     = fields.Datetime(string='Fecha de Solicitud', readonly=True)
+    documento_adjunto   = fields.Binary(string='Adjuntar Documento')
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
@@ -84,6 +85,10 @@ class Candidato(models.Model):
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
+    #---------- On create/modify -----------
+    def write(self, vals):
+        vals['fecha_modif'] = datetime.now()
+        return super(Candidato, self).write(vals)
 
     #---------- Busqueda -----------
     @api.model
@@ -108,6 +113,25 @@ class Candidato(models.Model):
             result.append((candidato.id, name))
         return result
 
+    #---------- Incidencia -----------
+    def action_crear_incidencia(self):
+        self.ensure_one()
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_form').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Crear incidencia',
+            'res_model': 'incidencia',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'context': {
+                'default_model_id': self._name,
+                'default_candidato_id': self.id,
+            },
+        }
+    
     #---------- GESTOR - aprobar/rechazar -----------
     def gestor_aprobar_form(self):
         self.ensure_one()
