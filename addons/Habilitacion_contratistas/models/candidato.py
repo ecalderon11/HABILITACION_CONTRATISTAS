@@ -31,10 +31,8 @@ class Candidato(models.Model):
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
     estado          = fields.Selection([
                         ('activo', 'Activo'),
+                        ('autorizacion_solicitada', 'Autorización solicitada'),
                         ('providencia_solicitada', 'Providencia solicitada'),
-                        ('providencia_aprobada', 'Providencia aprobada'),
-                        ('providencia_rechazada', 'Providencia rechazada'),
-                        ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True)
     estado_civil    = fields.Selection([
@@ -60,8 +58,8 @@ class Candidato(models.Model):
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
-    incidencias_ids = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
-    contratista_id  = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
+    contratista_id  = fields.One2many('contratista', 'candidato_id', string='Contratistas')
+    contratista_act = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
     contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
@@ -85,52 +83,36 @@ class Candidato(models.Model):
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
-    #---------- On create/modify -----------
-    def write(self, values):
-        values['fecha_modif'] = datetime.now()
-        return super(Candidato, self).write(values)
 
-    #---------- Barra de busqueda -----------
+    #---------- Busqueda -----------
     @api.model
-    def name_search(self, name, args=None, operator='ilike', limit=100):
+    def name_search(self, name, args=None, operator='=', limit=100):
         args = args or []
         recs = self.browse()
         if not recs:
             recs = self.search([('dpi', operator, name)] + args, limit=limit)
-        if not recs:
-            recs = self.search([('nombre', operator, name)] + args, limit=limit)
-        if not recs:
-            recs = self.search([('apellido_1', operator, name)] + args, limit=limit)
-        if not recs:
-            recs = self.search([('apellido_2', operator, name)] + args, limit=limit)
-        return recs.getFullName()
+        return recs.getFullName(name)
+    def getFullName(self, name):
+        result = []
+        for candidato in self:
+            if candidato.dpi == name:
+                name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+                result.append((candidato.id, name))
+        return result
     @api.model
-    def getFullName(self):
+    def name_get(self):
         result = []
         for candidato in self:
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
             result.append((candidato.id, name))
         return result
-    
-    #---------- Incidencia -----------
-    def action_crear_incidencia(self):
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'Crear incidencia',
-            'res_model': 'incidencia',
-            'view_mode': 'form',
-            'view_type': 'form',
-            'target': 'new',
-            'context': {
-                'default_model_id': self._name,
-                'default_candidato_id': self.id,
-            },
-        }
 
-    #---------- On aprobar/rechazar proviencia -----------
-    def aprobar_providencia(self):
-        self.write({'estado': 'providencia_aprobada'})
-        
-    def rechazar_providencia(self):
-        self.write({'estado': 'providencia_rechazada'})
+    #---------- GESTOR - aprobar/rechazar -----------
+    def gestor_aprobar(self):
+        self.write({'estado': 'providencia_solicitada'})
+    def gestor_rechazar(self):
+        self.write({'estado': 'activo'})
+    def providencia_aprobar(self):
+        self.write({'estado': 'activo'})
+    def providencia_rechazar(self):
+        self.write({'estado': 'activo'})

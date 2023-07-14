@@ -6,14 +6,22 @@
     'author': 'Energuate',
     'depends': ['base', 'hr'],
     'data': [
-        'views/incidencia/form.xml',
-        'views/candidato/form.xml',
-        'views/candidato/new.xml',
-        'views/candidato/ver_todos.xml',
-        'views/providencia/ver_en_proceso.xml',
-        'views/providencia/ver_rechazadas.xml',
-        'views/menu.xml',
         'views/security.xml',
+        'views/menu.xml',
+
+        'views/contratista/view_buscar_candidatos.xml',
+        'views/contratista/menu.xml',
+
+        'views/gestor/view_ver_autorizables.xml',
+        'views/gestor/menu.xml',
+
+        'views/rrhh/view_ver_autorizables.xml',
+        'views/rrhh/menu.xml',
+
+        'views/candidato/filtro.xml',
+        'views/candidato/view_form.xml',
+        'views/candidato/view_ver_todos.xml',
+        'views/candidato/menu.xml',
     ],
     'installable': True,
     'application': True,
