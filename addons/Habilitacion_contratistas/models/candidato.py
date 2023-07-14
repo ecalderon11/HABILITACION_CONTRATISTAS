@@ -61,6 +61,7 @@ class Candidato(models.Model):
     contratista_id  = fields.One2many('contratista', 'candidato_id', string='Contratistas')
     contratista_act = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
     contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
+    documento_adjunto = fields.Binary(string='Adjuntar Documento')
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
@@ -108,11 +109,51 @@ class Candidato(models.Model):
         return result
 
     #---------- GESTOR - aprobar/rechazar -----------
-    def gestor_aprobar(self):
+    def gestor_aprobar_form(self):
+        self.ensure_one()
+        view_id = self.env.ref('Habilitacion_contratistas.view_gestor_aprobar').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Evidencia para la aprobación',
+            'res_model': 'candidato',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'view_id': view_id,
+            'res_id': self.id,
+        }
+    def gestor_aprobar_subir(self):
+        self.ensure_one()
+        documento = self.documento_adjunto
+        #CODIGO DE OPENKM
         self.write({'estado': 'providencia_solicitada'})
+        return {'type': 'ir.actions.act_window_close'}
     def gestor_rechazar(self):
         self.write({'estado': 'activo'})
-    def providencia_aprobar(self):
+
+    #---------- PROVIDENCIA - aprobar/rechazar -----------
+    def providencia_aprobar_form(self):
+        self.ensure_one()
+        view_id = self.env.ref('Habilitacion_contratistas.view_providencia_aprobar').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Evidencia para la aprobación',
+            'res_model': 'candidato',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'view_id': view_id,
+            'res_id': self.id,
+        }
+    def providencia_aprobar_subir(self):
+        self.ensure_one()
+        documento = self.documento_adjunto
+        #CODIGO DE OPENKM
         self.write({'estado': 'activo'})
+        return {'type': 'ir.actions.act_window_close'}
     def providencia_rechazar(self):
         self.write({'estado': 'activo'})
