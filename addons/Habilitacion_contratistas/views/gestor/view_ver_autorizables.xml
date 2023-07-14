@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <!-- Vista de busqueda de candidatos autorizables -->
+        <record model="ir.ui.view" id="view_gestor_ver_autorizables">
+            <field name="name">gestor.ver.autorizables</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="contratista_act"/>
+                    <field name="contratista_fec"/>
+                    <field name="dpi"/>
+                    <field name="nombre"/>
+                    <field name="apellido_1"/>
+                    <field name="apellido_2"/>
+                    <field name="email_1"/>
+                    <field name="telefono"/>
+                    <button name="aprobar_providencia" type="object" string="Aprobar" icon="fa-check"/>                
+                    <button name="rechazar_providencia" type="object" string="Rechazar" icon="fa-times"/> 
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>

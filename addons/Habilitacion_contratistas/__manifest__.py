@@ -12,6 +12,9 @@
         'views/contratista/view_buscar_candidatos.xml',
         'views/contratista/menu.xml',
 
+        'views/gestor/view_ver_autorizables.xml',
+        'views/gestor/menu.xml',
+
         'views/candidato/filtro.xml',
         'views/candidato/view_form.xml',
         'views/candidato/view_ver_todos.xml',

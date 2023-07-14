@@ -31,9 +31,8 @@ class Candidato(models.Model):
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
     estado          = fields.Selection([
                         ('activo', 'Activo'),
+                        ('autorizacion_solicitada', 'Autorización solicitada'),
                         ('providencia_solicitada', 'Providencia solicitada'),
-                        ('providencia_aprobada', 'Providencia aprobada'),
-                        ('providencia_rechazada', 'Providencia rechazada'),
                         ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True)
@@ -60,7 +59,9 @@ class Candidato(models.Model):
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
-    contratista_id = fields.One2many('contratista', 'candidato_id', string='Contratistas')
+    contratista_id  = fields.One2many('contratista', 'candidato_id', string='Contratistas')
+    contratista_act = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
+    contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
@@ -92,7 +93,6 @@ class Candidato(models.Model):
         if not recs:
             recs = self.search([('dpi', operator, name)] + args, limit=limit)
         return recs.getFullName(name)
-    
     def getFullName(self, name):
         result = []
         for candidato in self:
@@ -107,3 +107,9 @@ class Candidato(models.Model):
             name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
             result.append((candidato.id, name))
         return result
+
+    #---------- GESTOR - aprobar/rechazar -----------
+    def aprobar_providencia(self):
+        self.write({'estado': 'providencia_solicitada'})
+    def rechazar_providencia(self):
+        self.write({'estado': 'activo'})

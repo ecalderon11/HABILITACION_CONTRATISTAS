@@ -11,7 +11,7 @@
                     <field name="apellido_1"/>
                     <field name="apellido_2"/>
                     <field name="email_1"/>
-                    <field name="email_2"/>
+                    <field name="telefono"/>
                     <field name="estado"/>
                 </tree>
             </field>

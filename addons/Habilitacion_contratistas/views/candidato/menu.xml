@@ -19,7 +19,7 @@
         <menuitem   id="menu_candidato" 
                     name="Candidato" 
                     parent="menu_principal"
-                    groups="group_administrador,group_gestor_contratacion"/>
+                    groups="group_administrador"/>
         <menuitem   id="menu_candidato_todos" 
                     name="Ver todos" 
                     parent="menu_candidato" 
