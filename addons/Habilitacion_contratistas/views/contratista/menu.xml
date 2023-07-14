@@ -18,8 +18,7 @@
         <!-- Barra para contratista -->
         <menuitem   id="menu_contratista" 
                     name="Contratista" 
-                    parent="menu_principal"
-                    groups="group_administrador,group_contratista"/>
+                    parent="menu_principal"/>
         <menuitem   id="menu_contratista_buscar_candidato" 
                     name="Buscar candidato" 
                     parent="menu_contratista" 
