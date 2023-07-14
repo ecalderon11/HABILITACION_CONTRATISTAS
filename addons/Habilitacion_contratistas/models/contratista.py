@@ -6,8 +6,8 @@ class Contratista(models.Model):
     _name = 'contratista'
     _description = 'Solicitudes de candidatos hechas por el contratista'
     candidato_id        = fields.Many2one('candidato', 'Candidato')
-    usuario             = fields.Many2one('res.users', string='Usuario', readonly=True, default=lambda self: self.env.user)
-    fecha_realizacion   = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
+    usuario             = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
+    fecha_realizacion   = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
 
     @api.model
     def create(self, values):

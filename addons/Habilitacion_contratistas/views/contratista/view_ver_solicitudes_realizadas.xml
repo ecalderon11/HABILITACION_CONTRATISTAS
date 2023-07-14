@@ -1,0 +1,16 @@
+<odoo>
+    <data>
+        <!-- Vista de búsqueda de solicitudes realizadas por el candidato -->
+        <record model="ir.ui.view" id="view_contratista_ver_solicitudes">
+            <field name="name">contratista.ver.solicitudes</field>
+            <field name="model">contratista</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="usuario"/>
+                    <field name="fecha_realizacion"/>
+                    <field name="candidato_id"/>
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>

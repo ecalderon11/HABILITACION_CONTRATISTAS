@@ -9,7 +9,9 @@
         'views/security.xml',
         'views/menu.xml',
 
+        'views/contratista/view_ver_solicitudes_realizadas.xml',
         'views/contratista/view_buscar_candidatos.xml',
+        'views/contratista/filtro.xml',
         'views/contratista/menu.xml',
 
         'views/gestor/view_ver_autorizables.xml',
@@ -18,9 +20,9 @@
         'views/providencia/view_ver_autorizables.xml',
         'views/providencia/menu.xml',
 
-        'views/candidato/filtro.xml',
         'views/candidato/view_form.xml',
         'views/candidato/view_ver_todos.xml',
+        'views/candidato/filtro.xml',
         'views/candidato/menu.xml',
     ],
     'installable': True,
