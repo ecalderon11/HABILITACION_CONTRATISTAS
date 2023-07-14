@@ -83,3 +83,27 @@ class Candidato(models.Model):
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
+
+    #---------- Busqueda -----------
+    @api.model
+    def name_search(self, name, args=None, operator='=', limit=100):
+        args = args or []
+        recs = self.browse()
+        if not recs:
+            recs = self.search([('dpi', operator, name)] + args, limit=limit)
+        return recs.getFullName(name)
+    
+    def getFullName(self, name):
+        result = []
+        for candidato in self:
+            if candidato.dpi == name:
+                name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+                result.append((candidato.id, name))
+        return result
+    @api.model
+    def name_get(self):
+        result = []
+        for candidato in self:
+            name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+            result.append((candidato.id, name))
+        return result

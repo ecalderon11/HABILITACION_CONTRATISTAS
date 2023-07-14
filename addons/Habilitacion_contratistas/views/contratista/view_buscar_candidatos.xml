@@ -8,7 +8,7 @@
                 <form>
                     <sheet>
                         <group>
-                            <field name="candidato_id"/>                        
+                            <field name="candidato_id" filter="1" operator="ilike" string="DPI del candidato" default="False"/>                        
                         </group>
                     </sheet>
                 </form>
