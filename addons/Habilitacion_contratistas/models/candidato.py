@@ -134,3 +134,37 @@ class Candidato(models.Model):
         
     def rechazar_providencia(self):
         self.write({'estado': 'providencia_rechazada'})
+
+    #---------- Contratista ----------------
+
+    # Método para buscar el candidato por DPI
+    def search_candidato(self):
+        self.ensure_one()
+        candidato = self.search([('dpi', '=', self.dpi)])
+        if candidato:
+            return {
+                'type': 'ir.actions.act_window',
+                'res_model': 'candidato',
+                'res_id': candidato.id,
+                'view_mode': 'form',
+                'target': 'current',
+            }
+
+    # Método para editar el candidato
+    def edit_candidato(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'candidato',
+            'res_id': self.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
+
+    # Método para cambiar el estado del candidato
+    def change_estado(self):
+        self.ensure_one()
+        if self.estado == 'activo':
+            self.write({'estado': 'inactivo'})
+        else:
+            self.write({'estado': 'activo'})

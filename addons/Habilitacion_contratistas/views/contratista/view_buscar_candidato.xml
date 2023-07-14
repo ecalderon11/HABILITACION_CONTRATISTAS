@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <!-- Vista de búsqueda del candidato por DPI -->
+        <record model="ir.ui.view" id="view_contratista_buscar_candiato">
+            <field name="name">contratista.buscar.candiato</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <form string="Buscar Candidato">
+                    <sheet>
+                        <div>
+                            <group>
+                                <field name="dpi" string="DPI"/>
+                                <button name="search_candidato" string="Buscar" type="object" class="oe_highlight"/>
+                            </group>
+                        </div>
+                        <notebook>
+                            <page string="Candidato">
+                                <field name="dpi"/>
+                                <field name="nombre"/>
+                                <field name="apellido_1"/>
+                                <field name="apellido_2"/>
+                                <field name="estado"/>
+                                <button name="edit_candidato" string="Editar" type="object" class="oe_highlight"/>
+                                <button name="change_estado" string="Cambiar Estado" type="object" class="oe_highlight"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

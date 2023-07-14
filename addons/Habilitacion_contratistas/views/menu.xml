@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <!-- Menu para contratista -->
+        <record model="ir.actions.act_window" id="action_contratista_buscar_candidato">
+            <field name="name">Buscar candidato</field>
+            <field name="res_model">candidato</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_contratista_buscar_candiato"/>
+        </record>
         <!-- Menu para candidato -->
         <record model="ir.actions.act_window" id="action_candidato_nuevo">
             <field name="name">Nuevo Candidato</field>
@@ -41,6 +48,16 @@
         <menuitem   id="menu_habilitacion_contratistas" 
                     name="Habilitación de contratistas" 
                     sequence="10"/>
+        <!-- Barra para contratista -->
+        <menuitem   id="menu_contratista" 
+                    name="Contratista" 
+                    parent="menu_habilitacion_contratistas"
+                    groups="group_administrador,group_contratista"/>
+        <menuitem   id="menu_contratista_buscar_candidato" 
+                    name="Buscar candidato" 
+                    parent="menu_contratista" 
+                    action="action_contratista_buscar_candidato"
+                    groups="group_administrador,group_gestor_contratacion"/>
         <!-- Barra para candidato -->
         <menuitem   id="menu_candidato" 
                     name="Candidato" 

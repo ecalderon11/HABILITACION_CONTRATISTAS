@@ -7,6 +7,7 @@
     'depends': ['base', 'hr'],
     'data': [
         'views/incidencia/form.xml',
+        'views/contratista/view_buscar_candidato.xml',
         'views/candidato/form.xml',
         'views/candidato/new.xml',
         'views/candidato/ver_todos.xml',
