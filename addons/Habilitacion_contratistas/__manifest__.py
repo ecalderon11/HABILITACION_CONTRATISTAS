@@ -15,6 +15,9 @@
         'views/gestor/view_ver_autorizables.xml',
         'views/gestor/menu.xml',
 
+        'views/rrhh/view_ver_autorizables.xml',
+        'views/rrhh/menu.xml',
+
         'views/candidato/filtro.xml',
         'views/candidato/view_form.xml',
         'views/candidato/view_ver_todos.xml',

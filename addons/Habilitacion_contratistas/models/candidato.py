@@ -33,7 +33,6 @@ class Candidato(models.Model):
                         ('activo', 'Activo'),
                         ('autorizacion_solicitada', 'Autorización solicitada'),
                         ('providencia_solicitada', 'Providencia solicitada'),
-                        ('inactivo', 'Inactivo'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True)
     estado_civil    = fields.Selection([
@@ -109,7 +108,11 @@ class Candidato(models.Model):
         return result
 
     #---------- GESTOR - aprobar/rechazar -----------
-    def aprobar_providencia(self):
+    def gestor_aprobar(self):
         self.write({'estado': 'providencia_solicitada'})
-    def rechazar_providencia(self):
+    def gestor_rechazar(self):
+        self.write({'estado': 'activo'})
+    def providencia_aprobar(self):
+        self.write({'estado': 'activo'})
+    def providencia_rechazar(self):
         self.write({'estado': 'activo'})

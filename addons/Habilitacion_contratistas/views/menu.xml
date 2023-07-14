@@ -5,11 +5,5 @@
         <menuitem   id="menu_principal" 
                     name="Habilitación de contratistas" 
                     sequence="10"/>
-                    
-        <!-- Barra para providencia -->
-        <menuitem   id="menu_providencia" 
-                    name="Providencia" 
-                    parent="menu_principal" 
-                    groups="group_administrador,group_rrhh"/>
     </data>
 </odoo>
