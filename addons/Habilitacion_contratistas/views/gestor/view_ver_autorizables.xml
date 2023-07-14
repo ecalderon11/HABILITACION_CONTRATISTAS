@@ -1,5 +1,22 @@
 <odoo>
     <data>
+        <!-- Vista para subir la evidencia necesaria -->
+        <record model="ir.ui.view" id="view_gestor_aprobar">
+            <field name="name">gestor.aprobar</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group name="evidencia" string="Evidencia">
+                            <field name="documento_adjunto" required="1"/>
+                        </group>
+                        <footer>
+                            <button name="gestor_aprobar_subir" string="Guardar" type="object" class="btn-primary"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
         <!-- Vista de busqueda de candidatos autorizables -->
         <record model="ir.ui.view" id="view_gestor_ver_autorizables">
             <field name="name">gestor.ver.autorizables</field>
@@ -14,7 +31,7 @@
                     <field name="apellido_2"/>
                     <field name="email_1"/>
                     <field name="telefono"/>
-                    <button name="gestor_aprobar" type="object" string="Aprobar" icon="fa-check"/>                
+                    <button name="gestor_aprobar_form" type="object" string="Aprobar" icon="fa-check"/>                
                     <button name="gestor_rechazar" type="object" string="Rechazar" icon="fa-times"/> 
                 </tree>
             </field>
