@@ -60,9 +60,7 @@ class Candidato(models.Model):
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
-    incidencias_ids = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
-    contratista_id  = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
-    contratista_fec = fields.Datetime(string='Fecha de Solicitud', readonly=True)
+    contratista_id = fields.One2many('contratista', 'candidato_id', string='Contratistas')
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
@@ -85,86 +83,3 @@ class Candidato(models.Model):
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
-    #---------- On create/modify -----------
-    def write(self, values):
-        values['fecha_modif'] = datetime.now()
-        return super(Candidato, self).write(values)
-
-    #---------- Barra de busqueda -----------
-    @api.model
-    def name_search(self, name, args=None, operator='ilike', limit=100):
-        args = args or []
-        recs = self.browse()
-        if not recs:
-            recs = self.search([('dpi', operator, name)] + args, limit=limit)
-        if not recs:
-            recs = self.search([('nombre', operator, name)] + args, limit=limit)
-        if not recs:
-            recs = self.search([('apellido_1', operator, name)] + args, limit=limit)
-        if not recs:
-            recs = self.search([('apellido_2', operator, name)] + args, limit=limit)
-        return recs.getFullName()
-    @api.model
-    def getFullName(self):
-        result = []
-        for candidato in self:
-            name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
-            result.append((candidato.id, name))
-        return result
-    
-    #---------- Incidencia -----------
-    def action_crear_incidencia(self):
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'Crear incidencia',
-            'res_model': 'incidencia',
-            'view_mode': 'form',
-            'view_type': 'form',
-            'target': 'new',
-            'context': {
-                'default_model_id': self._name,
-                'default_candidato_id': self.id,
-            },
-        }
-
-    #---------- On aprobar/rechazar proviencia -----------
-    def aprobar_providencia(self):
-        self.write({'estado': 'providencia_aprobada'})
-        
-    def rechazar_providencia(self):
-        self.write({'estado': 'providencia_rechazada'})
-
-    #---------- Contratista ----------------
-
-    # Método para buscar el candidato por DPI
-    def search_candidato(self):
-        self.ensure_one()
-        candidato = self.search([('dpi', '=', self.dpi)])
-        if candidato:
-            return {
-                'type': 'ir.actions.act_window',
-                'res_model': 'candidato',
-                'res_id': candidato.id,
-                'view_mode': 'form',
-                'target': 'current',
-            }
-
-    # Método para editar el candidato
-    def edit_candidato(self):
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_window',
-            'res_model': 'candidato',
-            'res_id': self.id,
-            'view_mode': 'form',
-            'target': 'current',
-        }
-
-    # Método para cambiar el estado del candidato
-    def change_estado(self):
-        self.ensure_one()
-        if self.estado == 'activo':
-            self.write({'estado': 'inactivo'})
-        else:
-            self.write({'estado': 'activo'})

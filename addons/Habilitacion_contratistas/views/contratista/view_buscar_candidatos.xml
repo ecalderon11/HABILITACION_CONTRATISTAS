@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+        <!-- Vista de búsqueda del candidato por DPI -->
+        <record model="ir.ui.view" id="view_contratista_buscar_candidatos">
+            <field name="name">contratista.buscar.candidatos</field>
+            <field name="model">contratista</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="candidato_id"/>                        
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
