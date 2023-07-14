@@ -8,12 +8,12 @@
                 <form>
                     <sheet>
                         <group name="tiempo_penalizacion" string="Tiempo de penalización">
-                            <field name="tiempo_penalizacion"/>
+                            <field name="tiempo_penalizacion" required="True"/>
                             <field name="fec_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
                         </group>
                         <group name="falta" string="Falta">
-                            <field name="razon"/>
-                            <field name="detalle"/>
+                            <field name="razon" required="True"/>
+                            <field name="detalle" required="True"/>
                         </group>
                     </sheet>
                 </form>
@@ -25,6 +25,9 @@
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <form string="Candidato">
+                    <header>
+                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"/>
+                    </header>
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
                         <div class="oe_title">
@@ -91,7 +94,7 @@
                                             <field name="usuario"/>
                                             <field name="fec_creacion"/>
                                             <field name="razon"/>
-                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text" string="Tiempo y Fecha Penalización" options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
+                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
                                             <field name="detalle"/>
                                         </tree>
                                     </field>

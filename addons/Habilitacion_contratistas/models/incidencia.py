@@ -10,26 +10,28 @@ class Incidencia(models.Model):
     fec_creacion        = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
     razon               = fields.Char(string='Razón', required=True)
     detalle             = fields.Text(string='Detalle', required=True)
-    fec_penalizacion    = fields.Date(string='Fecha Penalización')
+    fec_penalizacion    = fields.Date(string='Fecha de alta')
     tiempo_penalizacion = fields.Selection([
                             ('definido', 'Definido'), 
                             ('indefinido', 'Indefinido')
                         ], string='Tiempo de Penalización', required=True)
-    tiempo_fecha_penalizacion = fields.Char(string='Tiempo y Fecha Penalización', compute='_compute_tiempo_fecha_penalizacion')
+    tiempo_fecha_penalizacion = fields.Char(string='Fecha de alta', compute='_compute_tiempo_fecha_penalizacion')
 
     #---------- On create/modify -----------
     @api.model
     def create(self, values):
         if values.get('tiempo_penalizacion') == 'definido' and not values.get('fec_penalizacion'):
             raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
-        candidato_id = values.get('candidato_id')
-        candidato = self.env['candidato'].browse(candidato_id)
-        record = []
+        elif values.get('fec_penalizacion'):
+            fec_penalizacion = datetime.strptime(values.get('fec_penalizacion'), '%Y-%m-%d')
+            if fec_penalizacion <= datetime.now():
+                raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
+        incidencia = super(Incidencia, self).create(values)
+        candidato = incidencia.candidato_id
         if candidato:
             candidato.estado = 'lista_negra'
             candidato.fecha_modif = datetime.now()
-            record = super(Incidencia, self).create(values)
-        return record
+        return incidencia
     
     #--------- Mostrar tiempo de incidencia --------
     @api.depends('tiempo_penalizacion', 'fec_penalizacion')

@@ -85,6 +85,10 @@ class Candidato(models.Model):
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
+    #---------- On create/modify -----------
+    def write(self, vals):
+        vals['fecha_modif'] = datetime.now()
+        return super(Candidato, self).write(vals)
 
     #---------- Busqueda -----------
     @api.model
@@ -122,8 +126,6 @@ class Candidato(models.Model):
             'view_mode': 'form',
             'view_type': 'form',
             'target': 'new',
-            'view_id': view_id,
-            'res_id': self.id,
             'context': {
                 'default_model_id': self._name,
                 'default_candidato_id': self.id,
