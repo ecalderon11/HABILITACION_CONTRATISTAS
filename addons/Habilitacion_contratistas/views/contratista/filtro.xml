@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <!-- Filtro de busqueda de contratista -->
+        <record model="ir.ui.view" id="view_contratista_filtro">
+            <field name="name">contratista.filtro</field>
+            <field name="model">contratista</field>
+            <field name="arch" type="xml">
+                <search string="contratista">
+                    <field name="usuario" string="Contratista" filter_domain="[('usuario', 'ilike', self)]"/>
+                </search>
+             </field>
+        </record>
+    </data>
+</odoo>

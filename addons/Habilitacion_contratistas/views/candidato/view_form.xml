@@ -39,8 +39,6 @@
                                 <field name="apellido_2" placeholder="Segundo apellido"/>
                             </h2>
                             <hr size="2px"/>
-                            <b>Estado del candidato:  </b><field name="estado" required="True" placeholder="Estado"/>
-                            <hr size="2px"/>
                         </div>
                         <group>
                             <group>
