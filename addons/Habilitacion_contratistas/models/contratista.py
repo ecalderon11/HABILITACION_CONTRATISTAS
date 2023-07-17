@@ -1,4 +1,4 @@
-from odoo import models, fields, api, _
+from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import datetime
 
@@ -8,12 +8,74 @@ class Contratista(models.Model):
     candidato_id        = fields.Many2one('candidato', 'Candidato')
     usuario             = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     fecha_realizacion   = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
-    dpi_search          = fields.Char(string='DPI', required=True, size=15)
+    dpi_search          = fields.Char(string='DPI', size=15)
+    estado              = fields.Selection([
+                            ('creado', 'Creado'),
+                            ('enviado', 'Enviado'),
+                            ('denegado_repeticion', 'Denegado por repetición'),
+                            ('denegado_inexistencia', 'Denegado por inexistencia'),
+                            ('denegado_lista_negra', 'Denegado por lista negra'),
+                        ], string='Estado', default='creado', readonly=True)
 
-
+    @api.model
+    def eliminar_registros_vacios(self):
+        registros_vacios = self.search([('id', '!=', self.id), ('estado', '=', 'creado')])
+        registros_vacios.unlink()
+    
+    def create_request(self):
+        candidato_obj = self.env['candidato']
+        candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
+        if candidato:
+            if candidato.estado == 'activo':
+                self.eliminar_registros_vacios()
+                candidato.write({
+                    'estado': 'autorizacion_solicitada',
+                    'contratista_act': self.env.user.id,
+                    'fecha_modif': datetime.now(),
+                    'contratista_fec': datetime.now()
+                })
+                self.estado = 'enviado'
+                self.fecha_realizacion = datetime.now()
+                self.candidato_id = candidato
+                return {
+                    'type': 'ir.actions.client',
+                    'tag': 'display_notification',
+                    'params': {
+                        'title': 'Éxito',
+                        'message': 'La solicitud se ha enviado correctamente',
+                        'sticky': False
+                    }
+                }
+            else:
+                if candidato.estado == 'lista_negra':
+                    self.write({ 'estado': 'lista_negra' })
+                else:
+                    self.write({ 'estado': 'denegado_repeticion' })
+                return {
+                    'type': 'ir.actions.client',
+                    'tag': 'display_notification',
+                    'params': {
+                        'title': 'Registro de candidato no válido',
+                        'message': 'Comuníquese con el administrador para más información.',
+                        'sticky': False
+                    }
+                }
+        else:
+            self.write({ 'estado': 'denegado_inexistencia' })
+            raise {
+                    'type': 'ir.actions.client',
+                    'tag': 'display_notification',
+                    'params': {
+                        'title': 'DPI inválido',
+                        'message': 'Comuníquese con el administrador para más información.',
+                        'sticky': False
+                    }
+                }
+    
     def action_open_candidato(self):
         candidato_obj = self.env['candidato']
         candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
+        self.eliminar_registros_vacios()
         if candidato:
             return {
                 'type': 'ir.actions.act_window',
@@ -22,7 +84,7 @@ class Contratista(models.Model):
                 'res_id': candidato.id,
                 'view_mode': 'form',
                 'view_type': 'form',
-                'target': 'current',
+                'target': 'new',
             }
         else:
             return {
@@ -31,7 +93,7 @@ class Contratista(models.Model):
                 'res_model': 'candidato',
                 'view_mode': 'form',
                 'view_type': 'form',
-                'target': 'current',
+                'target': 'new',
                 'context': {
                     'default_dpi': self.dpi_search,
                 },
