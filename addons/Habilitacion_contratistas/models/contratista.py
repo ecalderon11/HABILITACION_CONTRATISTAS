@@ -62,7 +62,7 @@ class Contratista(models.Model):
                 }
         else:
             self.write({ 'estado': 'denegado_inexistencia' })
-            raise {
+            return {
                     'type': 'ir.actions.client',
                     'tag': 'display_notification',
                     'params': {
@@ -75,6 +75,7 @@ class Contratista(models.Model):
     def action_open_candidato(self):
         candidato_obj = self.env['candidato']
         candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
+        self.write({ 'candidato_id': candidato })
         self.eliminar_registros_vacios()
         if candidato:
             return {
