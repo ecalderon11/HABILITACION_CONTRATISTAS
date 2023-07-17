@@ -25,6 +25,8 @@ class Contratista(models.Model):
     def create_request(self):
         candidato_obj = self.env['candidato']
         candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
+        if not candidato:
+            candidato = candidato_obj.search([('dpi_formatted', '=', self.dpi_search)], limit=1)
         if candidato:
             if candidato.estado == 'activo':
                 self.eliminar_registros_vacios()
@@ -75,6 +77,8 @@ class Contratista(models.Model):
     def action_open_candidato(self):
         candidato_obj = self.env['candidato']
         candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
+        if not candidato:
+            candidato = candidato_obj.search([('dpi_formatted', '=', self.dpi_search)], limit=1)
         self.write({ 'candidato_id': candidato })
         self.eliminar_registros_vacios()
         if candidato:

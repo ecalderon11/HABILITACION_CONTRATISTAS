@@ -25,7 +25,7 @@
                 <tree delete="false" create="false">
                     <field name="contratista_act"/>
                     <field name="contratista_fec"/>
-                    <field name="dpi"/>
+                    <field name="dpi_formatted"/>
                     <field name="nombre"/>
                     <field name="apellido_1"/>
                     <field name="apellido_2"/>
