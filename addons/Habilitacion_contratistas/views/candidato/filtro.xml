@@ -6,7 +6,7 @@
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <search string="Candidato">
-                    <field name="dpi" string="DPI" filter_domain="[('dpi', 'ilike', self)]"/>
+                    <field name="dpi" string="DPI" filter_domain="['|', ('dpi', 'ilike', self), ('dpi_formatted', 'ilike', self)]"/>
                     <field name="nombre" string="Candidato" filter_domain="['|', '|', ('nombre', 'ilike', self), ('apellido_1', 'ilike', self), ('apellido_2', 'ilike', self)]"/>
                     <field name="email_1" string="Email" filter_domain="['|', ('email_1', 'ilike', self), ('email_2', 'ilike', self)]"/>
                 </search>

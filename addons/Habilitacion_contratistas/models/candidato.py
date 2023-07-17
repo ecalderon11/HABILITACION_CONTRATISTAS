@@ -6,7 +6,8 @@ from .verificacion import *
 class Candidato(models.Model):
     _name = 'candidato'
     _description = 'Candidato'
-    dpi             = fields.Char(string='DPI', required=True, size=15)
+    dpi             = fields.Char(string='DPI', required=True)
+    dpi_formatted   = fields.Char(string='DPI', compute='_compute_dpi_format', store=True)
     pasaporte       = fields.Char(string='Pasaporte', size=15)
     usuario         = fields.Char(string='Usuario')
     nombre          = fields.Char(string='Nombre', required=True)
@@ -69,6 +70,15 @@ class Candidato(models.Model):
         ('usuario_uniq', 'unique (usuario)', 'El usuario a ingresar ya existe.'),
     ]
 
+    @api.depends('dpi')
+    def _compute_dpi_format(self):
+        for record in self:
+            value = record.dpi
+            if value and len(value) >= 13:
+                formatted_value = '{} {} {}'.format(value[:4], value[4:9], value[9:])
+                record.dpi_formatted = formatted_value
+            else:
+                record.dpi_formatted = value
     #---------- Verificaciones -----------
     @api.constrains('email_1', 'email_2')
     def _check_correo_format(self):
@@ -80,8 +90,8 @@ class Candidato(models.Model):
     @api.constrains('dpi', 'pasaporte')
     def _validate_dpi(self):
         for record in self:
-            if record.dpi and not NumberIsLessThan(record.dpi, 15):
-                raise ValidationError("El DPI debe contener 15 caracteres o menos y solo dígitos numéricos.")
+            if record.dpi and not NumberIs(record.dpi, 13):
+                raise ValidationError("El DPI debe contener 13 caracteres y solo dígitos numéricos.")
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
 
@@ -97,21 +107,24 @@ class Candidato(models.Model):
         recs = self.browse()
         if not recs:
             recs = self.search([('dpi', operator, name)] + args, limit=limit)
+        if not recs:
+            recs = self.search([('dpi_formatted', operator, name)] + args, limit=limit)
         return recs.getFullName(name)
     def getFullName(self, name):
         result = []
         for candidato in self:
             if candidato.dpi == name:
-                name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+                name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
                 result.append((candidato.id, name))
         return result
     @api.model
     def name_get(self):
         result = []
         for candidato in self:
-            name = f"{candidato.dpi or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+            name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
             result.append((candidato.id, name))
         return result
+
 
     #---------- Incidencia -----------
     def action_crear_incidencia(self):
