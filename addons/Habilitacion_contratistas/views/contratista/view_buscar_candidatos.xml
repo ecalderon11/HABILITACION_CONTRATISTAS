@@ -8,7 +8,8 @@
                 <form>
                     <sheet>
                         <group>
-                            <field name="candidato_id" filter="1" operator="ilike" string="DPI del candidato" default="False"/>                        
+                            <field name="dpi_search"/>
+                            <button name="action_open_candidato" type="object" string="Abrir Candidato" class="oe_highlight"/>
                         </group>
                     </sheet>
                 </form>

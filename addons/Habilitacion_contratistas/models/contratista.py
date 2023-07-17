@@ -8,17 +8,31 @@ class Contratista(models.Model):
     candidato_id        = fields.Many2one('candidato', 'Candidato')
     usuario             = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     fecha_realizacion   = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
+    dpi_search          = fields.Char(string='DPI', required=True, size=15)
 
-    @api.model
-    def create(self, values):
-        candidato_id = values.get('candidato_id')
-        if candidato_id:
-            candidato = self.env['candidato'].browse(candidato_id)
-            if candidato.estado == 'activo':
-                candidato.estado = 'autorizacion_solicitada'
-                candidato.contratista_act = self.env.user
-                candidato.fecha_modif = candidato.contratista_fec = datetime.now()
-                record = super(Contratista, self).create(values)
-                return record
-            raise ValidationError("Registro de candidato no válido. Comuníquese con el administrador para más información.")
-        raise ValidationError("Ingrese un DPI válido de un candidato registrado. Comuníquese con el administrador para más información.")
+
+    def action_open_candidato(self):
+        candidato_obj = self.env['candidato']
+        candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
+        if candidato:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Candidato',
+                'res_model': 'candidato',
+                'res_id': candidato.id,
+                'view_mode': 'form',
+                'view_type': 'form',
+                'target': 'current',
+            }
+        else:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Nuevo candidato',
+                'res_model': 'candidato',
+                'view_mode': 'form',
+                'view_type': 'form',
+                'target': 'current',
+                'context': {
+                    'default_dpi': self.dpi_search,
+                },
+            }
