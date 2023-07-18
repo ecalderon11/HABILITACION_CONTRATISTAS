@@ -14,6 +14,6 @@ class CandidatoDocumento(models.Model):
     fecha_creacion      = fields.Datetime(string='Fecha de creacion', readonly=True, default=fields.Datetime.now)
     estado              = fields.Selection([
                             ('autorizacion', 'Documento de autorización'),
-                            ('providencia', 'Documento de prueba de prvidencia'),
+                            ('providencia', 'Documento de prueba de providencia'),
                             ('lista_negra', 'Documento de lista negra')
                         ], string='Estado', readonly=True)
