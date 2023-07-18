@@ -24,6 +24,9 @@
         'views/candidato/view_ver_todos.xml',
         'views/candidato/filtro.xml',
         'views/candidato/menu.xml',
+
+        'views/documento/view_documento_ver_documentos_subidos.xml',
+        'views/documento/menu.xml',
     ],
     'installable': True,
     'application': True,

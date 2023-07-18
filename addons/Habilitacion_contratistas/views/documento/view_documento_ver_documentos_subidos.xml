@@ -1,0 +1,18 @@
+<odoo>
+  <data>
+        <!-- Vista de búsqueda de solicitudes realizadas por el candidato -->
+        <record model="ir.ui.view" id="view_documento_ver_documentos_subidos">
+            <field name="name">candidato_documento.ver.documentos</field>
+            <field name="model">candidato_documento</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="autor" widget="many2one_avatar_user"/>
+                    <field name="fecha_creacion"/>
+                    <field name="estado" widget="selection_readonly"/>
+                    <field name="ruta"/>
+                    <field name="candidato_id"/>
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>
