@@ -27,24 +27,26 @@ class Contratista(models.Model):
         candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
         if not candidato:
             candidato = candidato_obj.search([('dpi_formatted', '=', self.dpi_search)], limit=1)
+        self.unlink()
+        self.create({
+            'estado': 'enviado',
+        })
+        self.write({ 'candidato_id': candidato.id })
+        self.eliminar_registros_vacios()
         if candidato:
             if candidato.estado == 'activo':
-                self.eliminar_registros_vacios()
                 candidato.write({
                     'estado': 'autorizacion_solicitada',
                     'contratista_act': self.env.user.id,
                     'fecha_modif': datetime.now(),
                     'contratista_fec': datetime.now()
                 })
-                self.estado = 'enviado'
-                self.fecha_realizacion = datetime.now()
-                self.candidato_id = candidato
                 return {
                     'type': 'ir.actions.client',
                     'tag': 'display_notification',
                     'params': {
-                        'title': 'Éxito',
-                        'message': 'La solicitud se ha enviado correctamente',
+                        'title': 'Solicitud enviada',
+                        'message': 'Se ha enviado la solicitud del candidato indicado.',
                         'sticky': False
                     }
                 }
@@ -79,9 +81,9 @@ class Contratista(models.Model):
         candidato = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
         if not candidato:
             candidato = candidato_obj.search([('dpi_formatted', '=', self.dpi_search)], limit=1)
-        self.write({ 'candidato_id': candidato })
         self.eliminar_registros_vacios()
         if candidato:
+            self.write({ 'candidato_id': candidato.id })
             return {
                 'type': 'ir.actions.act_window',
                 'name': 'Candidato',

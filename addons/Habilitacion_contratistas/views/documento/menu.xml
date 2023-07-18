@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu para documentos de candidato -->
+        <record model="ir.actions.act_window" id="action_documento_ver_documentos_subidos">
+            <field name="name">Documentos subidos</field>
+            <field name="res_model">candidato_documento</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_documento_ver_documentos_subidos"/>
+        </record>
+
+        <!-- Barra para documentos -->
+        <menuitem   id="menu_documento" 
+                    name="Documentos" 
+                    parent="menu_principal"/>
+        <menuitem   id="menu_documento_ver_documentos_subidos" 
+                    name="Ver documentos subidos" 
+                    parent="menu_documento" 
+                    action="action_documento_ver_documentos_subidos"
+                    groups="group_administrador,group_gestor,group_rrhh"/>
+    </data>
+</odoo>

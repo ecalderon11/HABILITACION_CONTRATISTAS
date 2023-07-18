@@ -2,6 +2,8 @@ from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import datetime
 from .verificacion import *
+import os
+import base64
 
 class Candidato(models.Model):
     _name = 'candidato'
@@ -59,6 +61,7 @@ class Candidato(models.Model):
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
                     ], string='Nivel de estudios', default='non', required=True)
+    documento_id        = fields.One2many('candidato_documento', 'candidato_id', string='Candidato_documento')
     incidencia_id       = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     contratista_id      = fields.One2many('contratista', 'candidato_id', string='Contratistas')
     contratista_act     = fields.Many2one('res.users', string='Contratista solicitante', readonly=True)
@@ -163,8 +166,20 @@ class Candidato(models.Model):
         }
     def gestor_aprobar_subir(self):
         self.ensure_one()
-        documento = self.documento_adjunto
+        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/tmp/'
+        if not os.path.exists(tmp_folder):
+            os.makedirs(tmp_folder)
+        #CAMBIAR LA GENERACION DEL NOMBRE
+        file_path = os.path.join(tmp_folder, 'tmp.pdf')
+        with open(file_path, 'wb') as file:
+            file.write(base64.b64decode(self.documento_adjunto))
         #CODIGO DE OPENKM
+        ruta = "ruta del archivo"
+        nuevo_registro= self.env['candidato_documento'].create({
+            'candidato_id': self.id,
+            'ruta': ruta,
+            'estado': 'autorizacion'
+        })
         self.write({'estado': 'providencia_solicitada'})
         return {'type': 'ir.actions.act_window_close'}
     def gestor_rechazar(self):
@@ -188,8 +203,20 @@ class Candidato(models.Model):
         }
     def providencia_aprobar_subir(self):
         self.ensure_one()
-        documento = self.documento_adjunto
+        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/tmp/'
+        if not os.path.exists(tmp_folder):
+            os.makedirs(tmp_folder)
+        #CAMBIAR LA GENERACION DEL NOMBRE
+        file_path = os.path.join(tmp_folder, 'tmp.pdf')
+        with open(file_path, 'wb') as file:
+            file.write(base64.b64decode(self.documento_adjunto))
         #CODIGO DE OPENKM
+        ruta = "ruta del archivo"
+        nuevo_registro= self.env['candidato_documento'].create({
+            'candidato_id': self.id,
+            'ruta': ruta,
+            'estado': 'providencia'
+        })
         self.write({'estado': 'activo'})
         return {'type': 'ir.actions.act_window_close'}
     def providencia_rechazar(self):
