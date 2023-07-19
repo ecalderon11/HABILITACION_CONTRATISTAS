@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu para contratista -->
+        <record model="ir.actions.act_window" id="action_contratista_buscar_candidatos">
+            <field name="name">Buscar candidato</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_contratista_buscar_candidatos"/>
+        </record>
+        <record model="ir.actions.act_window" id="action_contratista_ver_solicitudes">
+            <field name="name">Log de solicitudes</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_contratista_ver_solicitudes"/>
+        </record>
+
+        <!-- Barra para contratista -->
+        <menuitem   id="menu_contratista" 
+                    name="Contratista" 
+                    parent="menu_principal"/>
+        <menuitem   id="menu_contratista_buscar_candidato" 
+                    name="Buscar candidato" 
+                    parent="menu_contratista" 
+                    action="action_contratista_buscar_candidatos"
+                    groups="group_administrador,group_contratista"/>
+        <menuitem   id="menu_contratista_ver_solicitudes" 
+                    name="Ver solicitudes" 
+                    parent="menu_contratista" 
+                    action="action_contratista_ver_solicitudes"
+                    groups="group_administrador,group_rrhh"/>
+    </data>
+</odoo>

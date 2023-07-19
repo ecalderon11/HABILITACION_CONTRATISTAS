@@ -17,6 +17,10 @@
         'views/candidato/view_form.xml',
         'views/candidato/filtro.xml',
         'views/candidato/menu.xml',
+
+        'views/contratista/view_ver_solicitudes_realizadas.xml',
+        'views/contratista/view_buscar_candidatos.xml',
+        'views/contratista/menu.xml',
     ],
     'installable': True,
     'application': True,

@@ -1,6 +1,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import datetime
+from ..code.verificacion import *
 
 class Candidato(models.Model):
     _name           = 'candidato'
@@ -82,6 +83,56 @@ class Candidato(models.Model):
                 'default_candidato_id': self.id,
             },
         }
+    
+    @api.depends('dpi')
+    def _compute_dpi_format(self):
+        for record in self:
+            value = record.dpi
+            if value and len(value) >= 13:
+                record.dpi_formatted = '{} {} {}'.format(value[:4], value[4:9], value[9:])
+            else:
+                record.dpi_formatted = value
+
+    #---------- Verificaciones -----------
+    @api.constrains('email_1', 'email_2')
+    def _check_correo_format(self):
+        for candidato in self:
+            if candidato.email_1 and not EmailCorrect(candidato.email_1):
+                    raise ValidationError("El email 1 no tiene un formato válido.")
+            if candidato.email_2 and not EmailCorrect(candidato.email_2):
+                    raise ValidationError("El email 2 no tiene un formato válido.")
+    @api.constrains('dpi', 'pasaporte')
+    def _validate_dpi(self):
+        for record in self:
+            if record.dpi and not NumberIs(record.dpi, 13):
+                raise ValidationError("El DPI debe contener 13 caracteres y solo dígitos numéricos.")
+            if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
+                raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
+
+    #---------- Busqueda -----------
+    @api.model
+    def name_search(self, name, args=[], operator='=', limit=100):
+        recs = self.browse()
+        if not recs:
+            recs = self.search([('dpi', operator, name)] + args, limit=limit)
+        if not recs:
+            recs = self.search([('dpi_formatted', operator, name)] + args, limit=limit)
+        return recs.getFullName(name)
+    def getFullName(self, name):
+        result = []
+        for candidato in self:
+            if candidato.dpi == name:
+                name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+                result.append((candidato.id, name))
+        return result
+
+    @api.model
+    def name_get(self):
+        result = []
+        for candidato in self:
+            name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
+            result.append((candidato.id, name))
+        return result
 
 class Incidencia(models.Model):
     _name = 'incidencia'
