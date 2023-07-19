@@ -9,6 +9,7 @@ class Candidato(models.Model):
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
     incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     dpi             = fields.Char(string='DPI', required=True)
+    dpi_search      = fields.Char(string='DPI')
     dpi_formatted   = fields.Char(string='DPI', compute='_compute_dpi_format', store=True)
     nombre          = fields.Char(string='Nombre', required=True)
     nombre_empresa  = fields.Char(string='Empresa', required=True)
@@ -34,6 +35,7 @@ class Candidato(models.Model):
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
     estado          = fields.Selection([
                         ('activo', 'Activo'),
+                        ('en_proceso', 'En proceso'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True, required=True)
     estado_civil    = fields.Selection([
@@ -133,6 +135,7 @@ class Candidato(models.Model):
             name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
             result.append((candidato.id, name))
         return result
+    
 
 class Incidencia(models.Model):
     _name = 'incidencia'

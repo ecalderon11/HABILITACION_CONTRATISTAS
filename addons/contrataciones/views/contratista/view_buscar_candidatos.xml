@@ -5,10 +5,16 @@
             <field name="name">contratista.buscar.candidatos</field>
             <field name="model">solicitud</field>
             <field name="arch" type="xml">
-                <form >
+                <form delete="false" string="Buscar candidato">
                     <sheet>
-                        <b>DPI: </b>
-                    </sheet>
+                        <group>
+                            <field name="dpi_search" required="True"/>
+                        </group>
+                        <button name="candidato_buscar" type="object" string="Buscar Candidato" class="btn-primary"/>
+                        <br/>
+                        <br/>
+                        <button name="autorizacion_solicitar" type="object" string="Solicitar autorización" class="btn-primary"/>
+                    </sheet>                
                 </form>
             </field>
         </record>
