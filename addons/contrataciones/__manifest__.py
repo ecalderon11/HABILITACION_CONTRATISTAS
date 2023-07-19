@@ -8,10 +8,15 @@
     'data': [
         'security/Groups.xml',
         'security/Candidato.xml',
-        'security/Contratista.xml',
         'security/Solicitud.xml',
+        'security/Documento.xml',
         
         'views/menu_principal.xml',
+
+        'views/candidato/view_ver_todos.xml',
+        'views/candidato/view_form.xml',
+        'views/candidato/filtro.xml',
+        'views/candidato/menu.xml',
     ],
     'installable': True,
     'application': True,

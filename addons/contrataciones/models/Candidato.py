@@ -1,14 +1,127 @@
-from odoo import models, fields
+from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+from datetime import datetime
 
 class Candidato(models.Model):
     _name           = 'candidato'
     _description    = 'Modelo del candidato'
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
+    incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     dpi             = fields.Char(string='DPI', required=True)
+    dpi_formatted   = fields.Char(string='DPI', compute='_compute_dpi_format', store=True)
     nombre          = fields.Char(string='Nombre', required=True)
-    pasaporte       = fields.Char(string='Pasaporte', size=13)
+    nombre_empresa  = fields.Char(string='Empresa', required=True)
     usuario         = fields.Char(string='Usuario')
     apellido_1      = fields.Char(string='Primer apellido')
     apellido_2      = fields.Char(string='Segundo apellido')
     email_1         = fields.Char(string='Email 1')
     email_2         = fields.Char(string='Email 2')
+    telefono        = fields.Char(string='Telefono')
+    pasaporte       = fields.Char(string='Pasaporte')
+    ocupacion       = fields.Char(string='Ocupacion')
+    direccion       = fields.Char(string='Direccion')
+    departamento    = fields.Char(string='Departamento')
+    municipio       = fields.Char(string='Municipio')
+    tipo_sangre     = fields.Char(string='Tipo de sangre')
+    emerg_nombre    = fields.Char(string='Contacto de emergencia')
+    emerg_telefono  = fields.Char(string='Telefono de emergencia')
+    fecha_nac       = fields.Date(string='Fecha de nacimiento')
+    fecha_ingreso   = fields.Date(string='Fecha ingreso')
+    fecha_egreso    = fields.Date(string='Fecha egreso')
+    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True)
+    foto            = fields.Image(string='Fotografia', max_width=500, max_height=500)
+    cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
+    estado          = fields.Selection([
+                        ('activo', 'Activo'),
+                        ('lista_negra', 'En lista negra')
+                    ], string='Estado', default='activo', readonly=True, required=True)
+    estado_civil    = fields.Selection([
+                        ('soltero', 'Soltero'),
+                        ('casado', 'Casado'),
+                        ('unido', 'Unido'),
+                        ('divorciado', 'Divorciado'),
+                        ('non', 'No indicado')
+                    ], string='Estado civil', default='non', required=True)
+    genero          = fields.Selection([
+                        ('femenino', 'Femenino'),
+                        ('masculino', 'Masculino'),
+                        ('non', 'No indicado')
+                    ], string='Género', default='non', required=True)
+    nivel_estudio   = fields.Selection([
+                        ('ninguno', 'Ninguno'),
+                        ('primaria', 'Primaria'),
+                        ('secundaria', 'Secundaria'),
+                        ('bachdiv', 'Bachillerato/Diversificado'),
+                        ('diplomado', 'Diplomado'),
+                        ('universitario', 'Universitario'),
+                        ('maestria', 'Maestria'),
+                        ('doctorado', 'Doctorado'),
+                        ('non', 'No indicado')
+                    ], string='Nivel de estudios', default='non', required=True)
+    _sql_constraints = [
+        ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
+        ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
+        ('usuario_uniq', 'unique (usuario)', 'El usuario a ingresar ya existe.'),
+    ]
+
+    #---------- Incidencia -----------
+    def action_crear_incidencia(self):
+        self.ensure_one()
+        view_id = self.env.ref('contrataciones.view_incidencia_form').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Crear incidencia',
+            'res_model': 'incidencia',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'target': 'new',
+            'context': {
+                'default_model_id': self._name,
+                'default_candidato_id': self.id,
+            },
+        }
+
+class Incidencia(models.Model):
+    _name = 'incidencia'
+    _description = 'Incidencias registradas al candidato'
+    candidato_id        = fields.Many2one('candidato', 'Candidato')
+    autor               = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
+    fec_creacion        = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
+    razon               = fields.Char(string='Razón', required=True)
+    detalle             = fields.Text(string='Detalle', required=True)
+    fec_penalizacion    = fields.Date(string='Fecha de alta')
+    tiempo_penalizacion = fields.Selection([
+                            ('definido', 'Definido'), 
+                            ('indefinido', 'Indefinido')
+                        ], string='Tiempo de Penalización', required=True)
+    tiempo_fecha_penalizacion = fields.Char(string='Fecha de alta', compute='_compute_tiempo_fecha_penalizacion')
+
+    
+    #--------- Creacion de incidencia --------
+    @api.model
+    def create(self, values):
+        if values.get('tiempo_penalizacion') == 'definido' and not values.get('fec_penalizacion'):
+            raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
+        elif values.get('fec_penalizacion'):
+            fec_penalizacion = datetime.strptime(values.get('fec_penalizacion'), '%Y-%m-%d')
+            if fec_penalizacion <= datetime.now():
+                raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
+        incidencia = super(Incidencia, self).create(values)
+        candidato = incidencia.candidato_id
+        if candidato:
+            candidato.estado = 'lista_negra'
+            candidato.fecha_modif = datetime.now()
+        return incidencia
+    
+    #--------- Mostrar tiempo de incidencia --------
+    @api.depends('tiempo_penalizacion', 'fec_penalizacion')
+    def _compute_tiempo_fecha_penalizacion(self):
+        for incidencia in self:
+            tiempo_penalizacion = incidencia.tiempo_penalizacion
+            if tiempo_penalizacion == 'definido':
+                incidencia.tiempo_fecha_penalizacion = incidencia.fec_penalizacion
+            else:
+                tiempo_display_name = dict(incidencia.fields_get(allfields=['tiempo_penalizacion'])['tiempo_penalizacion']['selection']).get(incidencia.tiempo_penalizacion)
+                incidencia.tiempo_fecha_penalizacion = tiempo_display_name
