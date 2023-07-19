@@ -1,3 +1,3 @@
-from . import candidato
-from . import incidencia
-from . import verificacion
+from . import Candidato
+from . import Documento
+from . import Solicitud
