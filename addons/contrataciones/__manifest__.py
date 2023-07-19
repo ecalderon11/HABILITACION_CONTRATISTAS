@@ -21,6 +21,9 @@
         'views/contratista/view_ver_solicitudes_realizadas.xml',
         'views/contratista/view_buscar_candidatos.xml',
         'views/contratista/menu.xml',
+
+        'views/gestor/view_ver_autorizables.xml',
+        'views/gestor/menu.xml',
     ],
     'installable': True,
     'application': True,

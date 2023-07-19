@@ -9,8 +9,8 @@ class Solicitud(models.Model):
     uid             = fields.Char(string='UID')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
     estado          = fields.Selection([
-                        ('aprovacion', 'Aprobación'),
+                        ('autorizacion', 'Autorización'),
                         ('providencia', 'Providencia'),
                         ('finalizada', 'Finalizada'),
                         ('rechazada', 'Rechazada'),
-                    ], string='Estado', default='aprovacion', readonly=True)
+                    ], string='Estado', default='autorizacion', readonly=True)

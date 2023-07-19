@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+        <!-- Vista de busqueda de candidatos autorizables -->
+        <record model="ir.ui.view" id="view_gestor_ver_autorizables">
+            <field name="name">gestor.ver.autorizables</field>
+            <field name="model">solicitud</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="contratista" widget="many2one_avatar_user"/>
+                    <field name="candidato_id"/>
+                    <field name="fecha_solicitud"/>
+                    <button string="Aprobar" icon="fa-check"/>                
+                    <button string="Rechazar" icon="fa-times"/> 
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>
