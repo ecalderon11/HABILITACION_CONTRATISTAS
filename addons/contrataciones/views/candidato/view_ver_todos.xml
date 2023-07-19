@@ -11,6 +11,7 @@
                     <field name="apellido_1"/>
                     <field name="apellido_2"/>
                     <field name="email_1"/>
+                    <field name="estado"/>
                 </tree>
             </field>
         </record>

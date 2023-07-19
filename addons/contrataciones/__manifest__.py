@@ -24,6 +24,9 @@
 
         'views/gestor/view_ver_autorizables.xml',
         'views/gestor/menu.xml',
+
+        'views/providencia/view_ver_autorizables.xml',
+        'views/providencia/menu.xml',
     ],
     'installable': True,
     'application': True,
