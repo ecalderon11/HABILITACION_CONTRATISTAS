@@ -1,10 +1,11 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
+from ..code.verificacion import *
 
 class Solicitud(models.Model):
     _name           = 'solicitud'
     _description    = 'Solicitudes realizadas'    
-    candidato_id    = fields.Many2one('candidato', 'Candidato', required=True)
+    candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
     uid             = fields.Char(string='UID', readonly=True)
@@ -15,51 +16,74 @@ class Solicitud(models.Model):
                         ('providencia', 'Providencia'),
                         ('finalizada', 'Finalizada'),
                         ('rechazada', 'Rechazada'),
-                    ], string='Estado', default='autorizacion', readonly=True)
+                    ], string='Estado', default='rechazada', readonly=True)
+    
 
-
-    def candidato_buscar(self):
-        candidato_obj = self.env['candidato']
-        cand = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
-        if not cand:
-            cand = candidato_obj.search([('dpi_formatted', '=', self.dpi_search)], limit=1)
+    def contratista_buscarCandidato(self):
+        dpi_search = self.dpi_search
+        if not EvaluateDPI(dpi_search):
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Formato inválido',
+                    'message': 'Ingrese un formato de DPI válido.',
+                    'sticky': False
+                }
+            }
+        candidato = self.env['candidato'].search([('dpi', '=', self.dpi_search)])
         view_id = self.env.ref('contrataciones.view_candidato_form').id
-        if cand:
+        if candidato:
+            if candidato.estado == 'activo':
+                return {
+                    'type': 'ir.actions.act_window',
+                    'name': 'Candidato',
+                    'res_model': 'candidato',
+                    'res_id': candidato.id,
+                    'view_mode': 'form',
+                    'view_id': view_id,
+                    'target': 'new',
+                }
             return {
-                'type': 'ir.actions.act_window',
-                'name': 'Candidato',
-                'res_model': 'candidato',
-                'res_id': cand.id,
-                'view_mode': 'form',
-                'view_id': view_id,
-                'target': 'current',
-                'context': {
-                    'form_view_initial_mode': 'edit',
-                },
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Búsqueda denegada',
+                    'message': 'El candidato a buscar no se puede solicitar. Comuníquese con el administrador para más información.',
+                    'sticky': False
+                }
             }
-        else:
-            return {
-                'type': 'ir.actions.act_window',
-                'name': 'Nuevo candidato',
-                'res_model': 'candidato',
-                'view_mode': 'form',
-                'view_id': view_id,
-                'target': 'current',
-                'context': {
-                    'default_dpi': self.dpi_search,
-                },
-            }
-    def autorizacion_solicitar(self):
-        candidato_obj = self.env['candidato']
-        cand = candidato_obj.search([('dpi', '=', self.dpi_search)], limit=1)
-        if not cand:
-            cand = candidato_obj.search([('dpi_formatted', '=', self.dpi_search)], limit=1)
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Formulario del Modelo',
+            'res_model': 'candidato',
+            'view_mode': 'form',
+            'view_id': view_id,
+            'target': 'new',
+            'context': {
+                'default_dpi': self.dpi_search,
+            },
+        }
+    def contratista_solicitarCandidato(self):
         self.eliminar_registros_vacios()
-        if cand:
-            if cand.estado == 'activo':
-                cand.write({'estado': 'en_proceso'})
+        dpi_search = self.dpi_search
+        if not EvaluateDPI(dpi_search):
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Formato inválido',
+                    'message': 'Ingrese un formato de DPI válido.',
+                    'sticky': False
+                }
+            }
+        candidato = self.env['candidato'].search([('dpi', '=', self.dpi_search)])
+        if candidato:
+            if candidato.estado == 'activo':
+                candidato.write({'estado': 'en_proceso'})
                 self.write({
-                    'candidato_id': cand,
+                    'candidato_id': candidato,
+                    'estado': 'autorizacion',
                     'uid': "UID"
                 })
                 return {
@@ -77,21 +101,26 @@ class Solicitud(models.Model):
                     'tag': 'display_notification',
                     'params': {
                         'title': 'Registro de candidato no válido',
-                        'message': 'Comuníquese con el administrador para más información.',
+                        'message': 'El candidato ya ha sido ingresado a solicitud o existe alguna restricción con él. Comuníquese con el administrador para más información.',
                         'sticky': False
                     }
                 }
-        else:
-            return {
-                    'type': 'ir.actions.client',
-                    'tag': 'display_notification',
-                    'params': {
-                        'title': 'DPI inválido',
-                        'message': 'Comuníquese con el administrador para más información.',
-                        'sticky': False
-                    }
+        return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Candidato inexistente',
+                    'message': 'Verifique el número de DPI o intente ingresar el candidato.',
+                    'sticky': False
                 }
+            }
     @api.model
     def eliminar_registros_vacios(self):
         registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
         registros_vacios.unlink()
+
+
+    def gestor_aprobar(self):
+        self.write({'estado': 'providencia'})
+    def gestor_rechazar(self):
+        self.write({'estado': 'rechazada'})

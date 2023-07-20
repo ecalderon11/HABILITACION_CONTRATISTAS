@@ -19,3 +19,8 @@ def EmailCorrect(email):
     if re.match(r"[^@]+@[^@]+\.[^@]+", email):
         return True
     return False
+
+def EvaluateDPI(dpi):
+    if not NumberIs(dpi, 13):
+        return False
+    return True

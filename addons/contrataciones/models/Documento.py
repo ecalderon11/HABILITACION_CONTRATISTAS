@@ -15,4 +15,6 @@ class Ruta(models.Model):
     _description    = 'Rutas de documentos'
     documento_id    = fields.Many2one('documento', 'Documento')
     ruta            = fields.Char(string='Ruta', required=True)
+    openkm_uid      = fields.Char(string='OpenKM UID')
+    campo           = fields.Char(string='Campo')
 

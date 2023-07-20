@@ -127,14 +127,6 @@ class Candidato(models.Model):
                 name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
                 result.append((candidato.id, name))
         return result
-
-    @api.model
-    def name_get(self):
-        result = []
-        for candidato in self:
-            name = f"{candidato.dpi_formatted or ''} - {candidato.nombre or ''} {candidato.apellido_1 or ''} {candidato.apellido_2 or ''}"
-            result.append((candidato.id, name))
-        return result
     
 
 class Incidencia(models.Model):

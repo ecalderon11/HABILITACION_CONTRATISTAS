@@ -5,6 +5,7 @@
     'version': '1.3.0',
     'category': 'Human Resources',
     'author': 'Energuate',
+    'depends': ['base'], 
     'data': [
         'security/Groups.xml',
         'security/Candidato.xml',
@@ -17,6 +18,8 @@
         'views/candidato/view_form.xml',
         'views/candidato/filtro.xml',
         'views/candidato/menu.xml',
+
+        'views/solicitud/view_form.xml',
 
         'views/contratista/view_ver_solicitudes_realizadas.xml',
         'views/contratista/view_buscar_candidatos.xml',
