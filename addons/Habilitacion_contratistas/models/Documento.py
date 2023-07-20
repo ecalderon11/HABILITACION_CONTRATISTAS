@@ -39,6 +39,8 @@ class Documento(models.Model):
     def guardar_documento(self):
         for ruta in self.rutas_id:
             #CODIGO DE OPENKM
+            #Los archivos estan en /mnt/extra-addons/Habilitacion_contratistas/tmp/
+            #Su nombre esta en ruta.nombre_archivo
             ruta.write({
                 #AQUI SOBREESCRIBIR LOS CAMPOS
                 'ruta': 'RUTA',
@@ -65,13 +67,15 @@ class Ruta(models.Model):
     ruta            = fields.Char(string='Ruta')
     openkm_uid      = fields.Char(string='OpenKM UID')
     campo           = fields.Char(string='Campo')
+    nombre_archivo  = fields.Char(string='Nombre del archivo')
 
     @api.model
     def create(self, vals):
         tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/tmp/'
         if not os.path.exists(tmp_folder):
             os.makedirs(tmp_folder)
-        file_path = os.path.join(tmp_folder, str(uuid.uuid4()) + '.pdf')
+        vals["nombre_archivo"] = str(uuid.uuid4())
+        file_path = os.path.join(tmp_folder, vals["nombre_archivo"] + '.pdf')
         with open(file_path, 'wb') as file:
             file.write(base64.b64decode(vals["archivo"]))
         vals["archivo"] = False
