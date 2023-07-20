@@ -18,6 +18,8 @@
         'views/candidato/view_form.xml',
         'views/candidato/filtro.xml',
         'views/candidato/menu.xml',
+        
+        'views/documento/view_subir_documento.xml',
 
         'views/solicitud/view_form.xml',
 
