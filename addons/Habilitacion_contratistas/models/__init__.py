@@ -1,4 +1,3 @@
-from . import candidato
-from . import contratista
-from . import incidencia
-from . import candidato_documento
+from . import Candidato
+from . import Documento
+from . import Solicitud

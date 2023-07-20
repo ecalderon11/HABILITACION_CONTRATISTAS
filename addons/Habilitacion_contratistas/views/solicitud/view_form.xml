@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_solicitud_form">
+            <field name="name">solicitud.form</field>
+            <field name="model">solicitud</field>
+            <field name="arch" type="xml">
+                 <form>
+                    <field name="fecha_solicitud"/>
+                    <field name="candidato_id" options="{'no_open': True}">
+                        <form>
+                            <!-- Define los campos que deseas mostrar en el formulario interno -->
+                            <field name="nombre"/>
+                            <field name="apellido_1"/>
+                            <!-- Agrega más campos según tus necesidades -->
+                        </form>
+                    </field>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

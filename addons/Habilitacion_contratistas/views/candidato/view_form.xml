@@ -89,7 +89,7 @@
                                 <page name="incidencias" string="Incidencias">
                                     <field name="incidencia_id" readonly="True">
                                         <tree>
-                                            <field name="usuario"/>
+                                            <field name="autor"/>
                                             <field name="fec_creacion"/>
                                             <field name="razon"/>
                                             <field name="tiempo_fecha_penalizacion" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>

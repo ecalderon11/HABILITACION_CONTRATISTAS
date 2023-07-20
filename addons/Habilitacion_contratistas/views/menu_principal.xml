@@ -4,6 +4,7 @@
         <!-- Barra inicial -->
         <menuitem   id="menu_principal" 
                     name="Habilitación de contratistas" 
-                    sequence="10"/>
+                    sequence="1"
+        />
     </data>
 </odoo>
