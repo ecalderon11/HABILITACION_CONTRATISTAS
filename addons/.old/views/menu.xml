@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <data>
-        <!-- Barra inicial -->
-        <menuitem   id="menu_principal" 
-                    name="Habilitación de contratistas" 
-                    sequence="10"/>
-    </data>
-</odoo>

@@ -32,7 +32,7 @@ class Solicitud(models.Model):
                 }
             }
         candidato = self.env['candidato'].search([('dpi', '=', self.dpi_search)])
-        view_id = self.env.ref('contrataciones.view_candidato_form').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_candidato_form').id
         if candidato:
             if candidato.estado == 'activo':
                 return {
@@ -121,7 +121,7 @@ class Solicitud(models.Model):
 
 
     def gestor_aprobar(self):
-        view_id = self.env.ref('contrataciones.view_subir_documento').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id
         if not view_id:
             raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
         return {
@@ -129,14 +129,33 @@ class Solicitud(models.Model):
             'name': 'Documento de validación',
             'res_model': 'documento',
             'view_mode': 'form',
-            'target': 'new',
+            'target': 'current',
             'view_id': view_id,
             'context': {
                 'default_estado': self.estado,
                 'default_solicitud_id': self.id
             }
-        }
-    
+        } 
     def gestor_rechazar(self):
+        self.candidato_id.write({'estado': 'activo'})
+        self.write({'estado': 'rechazada'})
+
+    def providencia_aprobar(self):
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Documento de validación',
+            'res_model': 'documento',
+            'view_mode': 'form',
+            'target': 'current',
+            'view_id': view_id,
+            'context': {
+                'default_estado': self.estado,
+                'default_solicitud_id': self.id
+            }
+        } 
+    def providencia_rechazar(self):
         self.candidato_id.write({'estado': 'activo'})
         self.write({'estado': 'rechazada'})

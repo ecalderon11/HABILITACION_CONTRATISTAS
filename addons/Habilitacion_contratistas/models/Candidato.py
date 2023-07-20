@@ -70,7 +70,7 @@ class Candidato(models.Model):
     #---------- Incidencia -----------
     def action_crear_incidencia(self):
         self.ensure_one()
-        view_id = self.env.ref('contrataciones.view_incidencia_form').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_form').id
         if not view_id:
             raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
         return {
