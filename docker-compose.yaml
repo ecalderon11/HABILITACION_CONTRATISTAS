@@ -1,22 +1,25 @@
 version: '3'
 services:
   odoo:
-    image: odoo:16.0
-    container_name: odoo
+    image: i_odoo_habilitacion_contratista:16.0
+    container_name: h_odoo_habilitacion_contratistas
     env_file: .env
     depends_on:
       - postgres
     ports:
-      - "127.0.0.1:8069:8069"
+      - "${WEB_PORT}:8069"
     volumes:
-      - data:/var/lib/odoo
+      - odoo-habilitacion-contratistas-web-data:/var/lib/odoo
       - ./addons:/mnt/extra-addons
   postgres:
-    image: postgres:13
+    image: i_postgres_habilitacion_contratista:13
+    container_name: h_postgres_habilitacion_contratista
     env_file: .env
+    ports:
+      - "${DB_PORT}:5432"
     volumes:
-      - db:/var/lib/postgresql/data/pgdata
+      - odoo-habilitacion-contratistas-db-data:/var/lib/postgresql/data/pgdata
 
 volumes:
-  data:
-  db:
+  odoo-habilitacion-contratistas-db-data:
+  odoo-habilitacion-contratistas-web-data:
