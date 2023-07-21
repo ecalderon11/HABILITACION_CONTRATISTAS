@@ -5,8 +5,7 @@
             <field name="model">solicitud</field>
             <field name="arch" type="xml">
                  <form>
-                    <field name="fecha_solicitud"/>
-                    <field name="candidato_id" options="{'no_open': True}">
+                    <field name="candidato_id">
                         <form>
                             <!-- Define los campos que deseas mostrar en el formulario interno -->
                             <field name="nombre"/>
