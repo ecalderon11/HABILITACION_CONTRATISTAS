@@ -5,9 +5,15 @@
         <record model="ir.actions.act_window" id="action_rrhh_ver_autorizables">
             <field name="name">Aprobar providencia</field>
             <field name="res_model">solicitud</field>
-            <field name="view_mode">tree</field>
+            <field name="view_mode">tree,form</field>
             <field name="domain">[('estado','=','providencia')]</field> 
-            <field name="view_id" ref="view_rrhh_ver_autorizables"/>
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_rrhh_ver_autorizables')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
+                        ]"
+            />
         </record>
 
         <!-- Barra para rrhh -->

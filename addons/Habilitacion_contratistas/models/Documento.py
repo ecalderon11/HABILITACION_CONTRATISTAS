@@ -56,7 +56,15 @@ class Documento(models.Model):
                 pass
         if self.estado == 'autorizacion':
             self.solicitud_id.estado = 'providencia'
-        return {'type': 'ir.actions.act_window_close'}
+        return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Documentos guardados',
+                    'message': 'Los documentos han sido guardados con éxito.',
+                    'sticky': False
+                }
+            }
 
 
 class Ruta(models.Model):
