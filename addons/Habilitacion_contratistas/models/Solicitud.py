@@ -4,13 +4,15 @@ from ..code.verificacion import *
 
 class Solicitud(models.Model):
     _name           = 'solicitud'
-    _description    = 'Solicitudes realizadas'    
+    _description    = 'Solicitudes realizadas' 
+    _inherit        = 'candidato'   
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
     uid             = fields.Char(string='UID', readonly=True)
     dpi_search      = fields.Char(string='DPI')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
+    fecha_providenc = fields.Datetime(string='Fecha de prueba')
     estado          = fields.Selection([
                         ('autorizacion', 'Autorización'),
                         ('providencia', 'Providencia'),
@@ -119,6 +121,15 @@ class Solicitud(models.Model):
         registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
         registros_vacios.unlink()
 
+    @api.model
+    def fields_view_get(self, view_id=None, view_type='form', toolbar=False, submenu=False):
+        res = super(Solicitud, self).fields_view_get(view_id=view_id, view_type=view_type, toolbar=toolbar, submenu=submenu)
+        if view_type == 'tree' and view_id == self.env.ref('Habilitacion_contratistas.view_rrhh_ver_autorizables').id:
+            doc = etree.XML(res['arch'])
+            for node in doc.xpath("//button[@name='gestor_aprobar']"):
+                node.set('attrs', "{'invisible': [('fecha_providenc', '=', False)]}")
+            res['arch'] = etree.tostring(doc)
+        return res
 
     def gestor_aprobar(self):
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id

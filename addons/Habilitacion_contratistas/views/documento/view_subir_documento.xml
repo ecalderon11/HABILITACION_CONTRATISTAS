@@ -24,8 +24,7 @@
             <field name="arch" type="xml">
                  <form>
                     <header>
-                        <button name="guardar_documento" string="Guardar" type="object" class="btn-primary"/>
-                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                        <button name="guardar_documento" string="Aprobar" type="object" class="btn-primary"/>
                     </header>
                     <sheet>
                         <group>

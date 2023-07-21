@@ -24,10 +24,20 @@ class Candidato(models.Model):
     direccion       = fields.Char(string='Direccion')
     departamento    = fields.Char(string='Departamento')
     municipio       = fields.Char(string='Municipio')
-    tipo_sangre     = fields.Char(string='Tipo de sangre')
+    tipo_sangre    = fields.Selection([
+                        ('ap', 'A+'),
+                        ('an', 'A-'),
+                        ('bp', 'B+'),
+                        ('bn', 'B-'),
+                        ('abp', 'AB+'),
+                        ('abn', 'AB-'),
+                        ('op', 'O+'),
+                        ('on', 'O-'),
+                        ('non', 'No indicado')
+                    ], string='Tipo de sangre', default='non', required=True)
     emerg_nombre    = fields.Char(string='Contacto de emergencia')
     emerg_telefono  = fields.Char(string='Telefono de emergencia')
-    fecha_nac       = fields.Date(string='Fecha de nacimiento')
+    fecha_nac       = fields.Date(string='Fecha de nacimiento', required=True)
     fecha_ingreso   = fields.Date(string='Fecha ingreso')
     fecha_egreso    = fields.Date(string='Fecha egreso')
     fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True)
