@@ -1,6 +1,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from ..code.verificacion import *
+from datetime import *
 
 class Solicitud(models.Model):
     _name           = 'solicitud'
@@ -121,17 +122,33 @@ class Solicitud(models.Model):
         registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
         registros_vacios.unlink()
 
-    @api.model
-    def fields_view_get(self, view_id=None, view_type='form', toolbar=False, submenu=False):
-        res = super(Solicitud, self).fields_view_get(view_id=view_id, view_type=view_type, toolbar=toolbar, submenu=submenu)
-        if view_type == 'tree' and view_id == self.env.ref('Habilitacion_contratistas.view_rrhh_ver_autorizables').id:
-            doc = etree.XML(res['arch'])
-            for node in doc.xpath("//button[@name='gestor_aprobar']"):
-                node.set('attrs', "{'invisible': [('fecha_providenc', '=', False)]}")
-            res['arch'] = etree.tostring(doc)
-        return res
+    def providencia_programar(self):
+        view_id = self.env.ref('Habilitacion_contratistas.view_providencia_programar').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Documento de validación',
+            'res_model': 'solicitud',
+            'view_mode': 'form',
+            'target': 'new',
+            'view_id': view_id,
+            'res_id': self.id,
+        } 
+    def providencia_agendar(self):
+        fecha = datetime.strptime(self.fecha_providenc.strftime('%Y-%m-%d'), '%Y-%m-%d')
+        if fecha > datetime.now():
+            return {'type': 'ir.actions.act_window_close'}
+        raise ValidationError("La fecha debe ser mayor que la fecha actual.")
+    
+    def write(self, vals):
+        if 'fecha_providenc' in vals:
+            fecha = datetime.strptime(vals['fecha_providenc'].split()[0], '%Y-%m-%d')
+            if fecha <= datetime.now():
+                vals['fecha_providenc'] = False
+        return super(Solicitud, self).write(vals)
 
-    def gestor_aprobar(self):
+    def aprobar(self):
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id
         if not view_id:
             raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
@@ -147,26 +164,6 @@ class Solicitud(models.Model):
                 'default_solicitud_id': self.id
             }
         } 
-    def gestor_rechazar(self):
-        self.candidato_id.write({'estado': 'activo'})
-        self.write({'estado': 'rechazada'})
-
-    def providencia_aprobar(self):
-        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id
-        if not view_id:
-            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'Documento de validación',
-            'res_model': 'documento',
-            'view_mode': 'form',
-            'target': 'current',
-            'view_id': view_id,
-            'context': {
-                'default_estado': self.estado,
-                'default_solicitud_id': self.id
-            }
-        } 
-    def providencia_rechazar(self):
+    def rechazar(self):
         self.candidato_id.write({'estado': 'activo'})
         self.write({'estado': 'rechazada'})

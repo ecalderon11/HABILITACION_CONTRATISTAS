@@ -1,6 +1,20 @@
 <odoo>
     <data>
         <!-- Vista de busqueda de candidatos autorizables -->
+        <record model="ir.ui.view" id="view_providencia_programar">
+            <field name="name">providencia.programar_fecha</field>
+            <field name="model">solicitud</field>
+            <field name="arch" type="xml">
+                <form delete="false" create="false">
+                    <sheet>
+                        <group>
+                            <field name="fecha_providenc" required="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- Vista de busqueda de candidatos autorizables -->
         <record model="ir.ui.view" id="view_rrhh_ver_autorizables">
             <field name="name">rrhh.ver.autorizables</field>
             <field name="model">solicitud</field>
@@ -10,8 +24,9 @@
                     <field name="candidato_id"/>
                     <field name="fecha_solicitud"/>
                     <field name="fecha_providenc"/>
-                    <button name="gestor_aprobar" type="object" string="Aprobar" icon="fa-check"/>                
-                    <button name="gestor_rechazar" type="object" string="Rechazar" icon="fa-times"/> 
+                    <button name="aprobar" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('fecha_providenc', '=', False)]}"/>      
+                    <button name="providencia_programar" type="object" string="Programar fecha" icon="fa-calendar-check-o"/>                          
+                    <button name="rechazar" type="object" string="Rechazar" icon="fa-times"/> 
                 </tree>
             </field>
         </record>

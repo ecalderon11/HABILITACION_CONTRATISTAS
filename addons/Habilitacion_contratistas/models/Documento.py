@@ -56,6 +56,9 @@ class Documento(models.Model):
                 pass
         if self.estado == 'autorizacion':
             self.solicitud_id.estado = 'providencia'
+        elif self.estado == 'providencia':
+            self.solicitud_id.estado = 'finalizada'
+            self.solicitud_id.candidato_id.estado = 'activo'
         return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
