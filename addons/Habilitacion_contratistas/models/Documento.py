@@ -88,3 +88,7 @@ class Ruta(models.Model):
             file.write(base64.b64decode(vals["archivo"]))
         vals["archivo"] = False
         return super(Ruta, self).create(vals)
+    
+    def descargar_archivo(self):
+        #Codigo para descargar
+        raise ValidationError(":D")

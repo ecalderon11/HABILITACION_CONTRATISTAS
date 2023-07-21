@@ -30,7 +30,7 @@
                                                 <field name="nombre_archivo"/>
                                             </tree>
                                             <form>
-                                                <button string="Descargar" class="oe_highlight"/>
+                                                <button name="descargar_archivo" type="object" string="Descargar" class="oe_highlight"/>
                                             </form>
                                         </field>
                                     </form>
