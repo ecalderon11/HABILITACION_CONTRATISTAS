@@ -110,7 +110,7 @@ class Solicitud(models.Model):
                     'tag': 'display_notification',
                     'params': {
                         'title': 'Solicitud enviada',
-                        'message': 'Se ha enviado la solicitud del candidato indicado.'+ path_folder,
+                        'message': 'Se ha enviado la solicitud del candidato indicado.',
                         'sticky': False
                     }
                 }
