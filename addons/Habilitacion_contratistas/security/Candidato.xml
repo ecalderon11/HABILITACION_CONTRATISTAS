@@ -31,5 +31,15 @@
             <field name="perm_create" eval="False"/>
             <field name="perm_unlink" eval="False"/>
         </record>
+        <!-- Permiso para el modelo Municipio-->
+        <record model="ir.model.access" id="access_admin_municipio">
+            <field name="name">Access Municipio Administrador</field>
+            <field name="model_id" ref="model_municipio"/>
+            <field name="group_id" ref="group_administrador"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
     </data>
 </odoo>

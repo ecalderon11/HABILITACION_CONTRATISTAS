@@ -6,6 +6,7 @@ from ..code.verificacion import *
 class Candidato(models.Model):
     _name           = 'candidato'
     _description    = 'Modelo del candidato'
+    municipio_id    = fields.Many2one('municipio', 'Municipio')
     departamento_id = fields.Many2one('departamento', 'Departamento')
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
     incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
@@ -23,8 +24,6 @@ class Candidato(models.Model):
     pasaporte       = fields.Char(string='Pasaporte')
     ocupacion       = fields.Char(string='Ocupacion')
     direccion       = fields.Char(string='Direccion')
-    departamento    = fields.Char(string='Departamento')
-    municipio       = fields.Char(string='Municipio')
     tipo_sangre    = fields.Selection([
                         ('ap', 'A+'),
                         ('an', 'A-'),
