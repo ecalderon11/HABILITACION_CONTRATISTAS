@@ -32,11 +32,11 @@
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
                         <div class="oe_title">
                             <h1>
-                                <field name="nombre" placeholder="Nombre del candidato" required="True"/>
+                                Nombre: <field name="nombre" placeholder="Nombre del candidato" required="True"/>
                             </h1>
                             <h2>
-                                <field name="apellido_1" placeholder="Primer apellido"/>
-                                <field name="apellido_2" placeholder="Segundo apellido"/>
+                                Apellido 1: <field name="apellido_1" placeholder="Primer apellido"/>
+                                Apellido 2: <field name="apellido_2" placeholder="Segundo apellido"/>
                             </h2>
                             <hr size="2px"/>
                         </div>
