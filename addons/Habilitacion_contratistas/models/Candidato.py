@@ -6,6 +6,7 @@ from ..code.verificacion import *
 class Candidato(models.Model):
     _name           = 'candidato'
     _description    = 'Modelo del candidato'
+    departamento_id = fields.Many2one('departamento', 'Departamento')
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
     incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     dpi             = fields.Char(string='DPI', required=True)

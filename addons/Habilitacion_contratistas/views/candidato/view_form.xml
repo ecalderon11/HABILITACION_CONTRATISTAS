@@ -58,6 +58,16 @@
                                     <group>
                                         <group string="Domicilio">
                                             <field name="direccion"/>
+                                            <field name="departamento_id"/>
+                                            <notebook>
+                                                <page string="Municipios">
+                                                    <field name="departamento_id" widget="one2many_list">
+                                                        <tree>
+                                                            <field name="municipio_id" widget="one2many_list"/>
+                                                        </tree>
+                                                    </field>
+                                                </page>
+                                            </notebook>
                                             <field name="departamento"/>
                                             <field name="municipio"/>
                                         </group>

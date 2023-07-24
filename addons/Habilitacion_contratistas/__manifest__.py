@@ -10,6 +10,9 @@
         'security/Candidato.xml',
         'security/Solicitud.xml',
         'security/Documento.xml',
+
+        'data/departamento.csv',
+        'data/municipio.csv',
         
         'views/menu_principal.xml',
 

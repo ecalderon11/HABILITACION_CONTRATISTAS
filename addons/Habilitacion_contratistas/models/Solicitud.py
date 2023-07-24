@@ -6,7 +6,6 @@ from datetime import *
 class Solicitud(models.Model):
     _name           = 'solicitud'
     _description    = 'Solicitudes realizadas' 
-    _inherit        = 'candidato'   
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
