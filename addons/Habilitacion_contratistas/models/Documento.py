@@ -2,7 +2,10 @@ from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 import os
 import base64
-import uuid
+from ..code.OKMDocuments import *
+
+
+document_api = OkmDocument('DR002637', '$Abc123+', 'http://10.240.66.28:8080/OpenKM')
 
 class Documento(models.Model):
     _name           = 'documento'
@@ -38,15 +41,20 @@ class Documento(models.Model):
     
     def guardar_documento(self):
         for ruta in self.rutas_id:
-            #CODIGO DE OPENKM
+
             #Los archivos estan en /mnt/extra-addons/Habilitacion_contratistas/tmp/
             #Su nombre esta en ruta.nombre_archivo
+            path_src_file = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/' + ruta.nombre_archivo 
+            path_dst = self.solicitud_id.path_folder
+
+            uuid_file = document_api.uploadDocument(path_src_file, path_dst, ruta.nombre_archivo )
+            
             ruta.write({
                 #AQUI SOBREESCRIBIR LOS CAMPOS
-                'ruta': 'RUTA',
-                'openkm_uid': 'OPENKM'
+                'ruta': path_dst + ruta.nombre_archivo,
+                'openkm_uid': uuid_file
             })
-        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/tmp/'
+        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/'
         for filename in os.listdir(tmp_folder):
             file_path = os.path.join(tmp_folder, filename)
             try:
@@ -82,16 +90,27 @@ class Ruta(models.Model):
 
     @api.model
     def create(self, vals):
-        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/tmp/'
+        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/'
         if not os.path.exists(tmp_folder):
             os.makedirs(tmp_folder)
-        vals["nombre_archivo"] = str(uuid.uuid4())
-        file_path = os.path.join(tmp_folder, vals["nombre_archivo"] + '.pdf')
+        record = super(Ruta, self).create(vals)
+        record.nombre_archivo = record.documento_id.descripcion + ' - '+  vals['campo'] + '.odt'
+
+        file_path = os.path.join(tmp_folder, record.nombre_archivo)
         with open(file_path, 'wb') as file:
             file.write(base64.b64decode(vals["archivo"]))
-        vals["archivo"] = False
-        return super(Ruta, self).create(vals)
+        record.archivo = False
+        return record
     
     def descargar_archivo(self):
+        tmp_folder = '/Habilitacion_contratistas/static/tmp/'
         #Codigo para descargar
-        raise ValidationError(":D")
+        document_api.getDocument(self.openkm_uid, self.nombre_archivo)
+        return {             
+            'type': 'ir.actions.act_url',             
+            'url': tmp_folder + self.nombre_archivo,             
+            'target': 'new',             
+            'download_filename': self.nombre_archivo,         
+        }
+    
+       

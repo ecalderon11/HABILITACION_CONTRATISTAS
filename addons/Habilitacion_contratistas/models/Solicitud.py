@@ -1,15 +1,19 @@
+#from addons.Habilitacion_contratistas.code.OKMDocuments import OkmDocument
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from ..code.verificacion import *
+from ..code.OKMDocuments import *
 from datetime import *
+
+document_api = OkmDocument('DR002637', '$Abc123+', 'http://10.240.66.28:8080/OpenKM')
 
 class Solicitud(models.Model):
     _name           = 'solicitud'
-    _description    = 'Solicitudes realizadas' 
+    _description    = 'Solicitudes realizadas'    
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
-    uid             = fields.Char(string='UID', readonly=True)
+    path_folder     = fields.Char(string='Path Folder', readonly=True)
     dpi_search      = fields.Char(string='DPI')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
@@ -89,17 +93,24 @@ class Solicitud(models.Model):
                     'estado': 'en_proceso',
                     'fecha_ingreso': datetime.now()
                 })
+
+                year = datetime.now().year
+                month = datetime.now().month
+                day = datetime.now().day
+                id_request = 'SOLI'+str(self.id)+'-'+ self.dpi_search #ID_SOLICITUD?
+
+                path_folder = document_api.create_new_folder_request(year, month, day, id_request)
                 self.write({
                     'candidato_id': candidato,
                     'estado': 'autorizacion',
-                    'uid': "UID"
+                    'path_folder': path_folder
                 })
                 return {
                     'type': 'ir.actions.client',
                     'tag': 'display_notification',
                     'params': {
                         'title': 'Solicitud enviada',
-                        'message': 'Se ha enviado la solicitud del candidato indicado.',
+                        'message': 'Se ha enviado la solicitud del candidato indicado.'+ path_folder,
                         'sticky': False
                     }
                 }
