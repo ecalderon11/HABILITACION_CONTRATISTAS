@@ -6,7 +6,6 @@ from datetime import *
 class Solicitud(models.Model):
     _name           = 'solicitud'
     _description    = 'Solicitudes realizadas' 
-    _inherit        = 'candidato'   
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
@@ -23,8 +22,8 @@ class Solicitud(models.Model):
     
 
     def contratista_buscarCandidato(self):
-        dpi_search = self.dpi_search
-        if not EvaluateDPI(dpi_search):
+        municipio = self.env['municipio'].search([('codigo', '=', self.dpi_search[-4:])], limit=1)
+        if not EvaluateDPI(self.dpi_search) or not municipio:
             return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
@@ -65,6 +64,8 @@ class Solicitud(models.Model):
             'target': 'new',
             'context': {
                 'default_dpi': self.dpi_search,
+                'default_departamento_id': municipio.departamento_id.id,
+                'default_municipio_id': municipio.id,
             },
         }
     def contratista_solicitarCandidato(self):

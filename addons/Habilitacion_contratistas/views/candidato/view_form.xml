@@ -58,8 +58,8 @@
                                     <group>
                                         <group string="Domicilio">
                                             <field name="direccion"/>
-                                            <field name="departamento"/>
-                                            <field name="municipio"/>
+                                            <field name="departamento_id"/>
+                                            <field name="municipio_id" domain="[('departamento_id','=',departamento_id)]"/>
                                         </group>
                                         <group string="Estado familiar">
                                             <field name="estado_civil"/>

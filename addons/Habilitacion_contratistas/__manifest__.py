@@ -6,6 +6,9 @@
     'category': 'Human Resources',
     'author': 'Energuate',
     'data': [
+        'data/departamento.csv',
+        'data/municipio.csv',
+        
         'security/Groups.xml',
         'security/Candidato.xml',
         'security/Solicitud.xml',
@@ -31,6 +34,7 @@
 
         'views/providencia/view_ver_autorizables.xml',
         'views/providencia/menu.xml',
+
     ],
     'installable': True,
     'application': True,

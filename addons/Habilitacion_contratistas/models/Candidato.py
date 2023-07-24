@@ -6,6 +6,8 @@ from ..code.verificacion import *
 class Candidato(models.Model):
     _name           = 'candidato'
     _description    = 'Modelo del candidato'
+    municipio_id    = fields.Many2one('municipio', 'Municipio', required=True)
+    departamento_id = fields.Many2one('departamento', 'Departamento', required=True)
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
     incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     dpi             = fields.Char(string='DPI', required=True)
@@ -22,8 +24,6 @@ class Candidato(models.Model):
     pasaporte       = fields.Char(string='Pasaporte')
     ocupacion       = fields.Char(string='Ocupacion')
     direccion       = fields.Char(string='Direccion')
-    departamento    = fields.Char(string='Departamento')
-    municipio       = fields.Char(string='Municipio')
     tipo_sangre    = fields.Selection([
                         ('ap', 'A+'),
                         ('an', 'A-'),
@@ -116,10 +116,22 @@ class Candidato(models.Model):
     @api.constrains('dpi', 'pasaporte')
     def _validate_dpi(self):
         for record in self:
-            if record.dpi and not NumberIs(record.dpi, 13):
-                raise ValidationError("El DPI debe contener 13 caracteres y solo dígitos numéricos.")
+            if record.dpi:
+                if not NumberIs(record.dpi, 13):
+                    raise ValidationError("El DPI debe contener 13 caracteres y solo dígitos numéricos.")
+                if record.municipio_id:
+                    if record.dpi[-4:] != record.municipio_id.codigo:
+                        raise ValidationError('Los últimos 4 dígitos del DPI deben coincidir con el código del municipio.')
+                else:
+                    municipio = self.env['municipio'].search([('codigo', '=', record.dpi[-4:])], limit=1)
+                    if municipio:
+                        record.municipio_id = municipio.id
+                        record.departamento_id = municipio.departamento_id.id
+                    else:
+                        raise ValidationError('No se encontró un municipio con el código correspondiente a los últimos 4 dígitos del DPI.')
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
                 raise ValidationError("El pasaporte debe contener 15 caracteres o menos y solo dígitos numéricos.")
+            
 
     #---------- Busqueda -----------
     @api.model
