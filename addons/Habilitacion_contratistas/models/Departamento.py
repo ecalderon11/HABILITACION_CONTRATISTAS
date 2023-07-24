@@ -1,7 +1,4 @@
 from odoo import models, fields, api
-import csv
-import io
-from ..code.verificacion import *
 
 class Departamento(models.Model):
     _name           = 'departamento'
@@ -21,6 +18,13 @@ class Departamento(models.Model):
             name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
             result.append((departamento.id, name))
         return result
+    @api.model
+    def name_get(self):
+        result = []
+        for departamento in self:
+            name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
+            result.append((departamento.id, name))
+        return result
 
 class Municipio(models.Model):
     _name           = 'municipio'
@@ -32,7 +36,7 @@ class Municipio(models.Model):
         help='Codigo postal de la ciudad o municipio.'
     )
     nombre          = fields.Char(string='Nombre')
-    
+
     @api.model
     def name_search(self, name, args=[], operator='ilike', limit=100):
         recs = self.browse()
@@ -40,6 +44,13 @@ class Municipio(models.Model):
             recs = self.search([('nombre', operator, name)] + args, limit=limit)
         return recs.getFullName(name)
     def getFullName(self, name):
+        result = []
+        for departamento in self:
+            name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
+            result.append((departamento.id, name))
+        return result
+    @api.model
+    def name_get(self):
         result = []
         for departamento in self:
             name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
