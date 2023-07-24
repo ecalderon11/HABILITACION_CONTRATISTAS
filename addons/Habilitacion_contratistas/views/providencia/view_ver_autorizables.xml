@@ -6,11 +6,9 @@
             <field name="model">solicitud</field>
             <field name="arch" type="xml">
                 <form delete="false" create="false">
-                    <sheet>
-                        <group>
-                            <field name="fecha_providenc" required="1"/>
-                        </group>
-                    </sheet>
+                    <group>
+                        <field name="fecha_providenc" required="1"/>
+                    </group>
                 </form>
             </field>
         </record>

@@ -12,6 +12,7 @@ class Solicitud(models.Model):
     uid             = fields.Char(string='UID', readonly=True)
     dpi_search      = fields.Char(string='DPI')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
+    fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
     fecha_providenc = fields.Datetime(string='Fecha de prueba')
     estado          = fields.Selection([
                         ('autorizacion', 'Autorización'),
@@ -84,7 +85,10 @@ class Solicitud(models.Model):
         candidato = self.env['candidato'].search([('dpi', '=', self.dpi_search)])
         if candidato:
             if candidato.estado == 'activo':
-                candidato.write({'estado': 'en_proceso'})
+                candidato.write({
+                    'estado': 'en_proceso',
+                    'fecha_ingreso': datetime.now()
+                })
                 self.write({
                     'candidato_id': candidato,
                     'estado': 'autorizacion',
@@ -136,17 +140,11 @@ class Solicitud(models.Model):
             'view_id': view_id,
             'res_id': self.id,
         } 
-    def providencia_agendar(self):
-        fecha = datetime.strptime(self.fecha_providenc.strftime('%Y-%m-%d'), '%Y-%m-%d')
-        if fecha > datetime.now():
-            return {'type': 'ir.actions.act_window_close'}
-        raise ValidationError("La fecha debe ser mayor que la fecha actual.")
-    
     def write(self, vals):
         if 'fecha_providenc' in vals:
             fecha = datetime.strptime(vals['fecha_providenc'].split()[0], '%Y-%m-%d')
             if fecha <= datetime.now():
-                vals['fecha_providenc'] = False
+                raise ValidationError("La fecha debe ser mayor que la fecha actual.")
         return super(Solicitud, self).write(vals)
 
     def aprobar(self):
@@ -166,5 +164,11 @@ class Solicitud(models.Model):
             }
         } 
     def rechazar(self):
-        self.candidato_id.write({'estado': 'activo'})
-        self.write({'estado': 'rechazada'})
+        self.candidato_id.write({
+            'estado': 'activo',
+            'fecha_egreso': datetime.now()
+        })
+        self.write({
+            'estado': 'rechazada',
+            'fecha_fin_solic': datetime.now()
+        })

@@ -79,10 +79,11 @@
                                 <page name="personal_information" string="Información del proceso actual">
                                     <group>
                                         <group string="Fechas">
-                                            <field name="fecha_ingreso"/>
-                                            <field name="fecha_egreso"/>
+                                            <field name="fecha_ingreso" readonly="True"/>
+                                            <field name="fecha_egreso" readonly="True"/>
                                         </group>
                                         <group string="Estado del proceso">
+                                            <field name="estado" readonly="True"/>
                                         </group>
                                     </group>
                                 </page>
