@@ -159,7 +159,7 @@ class Solicitud(models.Model):
         return super(Solicitud, self).write(vals)
 
     def aprobar(self):
-        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento_aprobar').id
         if not view_id:
             raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
         return {
@@ -175,11 +175,18 @@ class Solicitud(models.Model):
             }
         } 
     def rechazar(self):
-        self.candidato_id.write({
-            'estado': 'activo',
-            'fecha_egreso': datetime.now()
-        })
-        self.write({
-            'estado': 'rechazada',
-            'fecha_fin_solic': datetime.now()
-        })
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento_denegar').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Documento de denegación',
+            'res_model': 'documento',
+            'view_mode': 'form',
+            'target': 'current',
+            'view_id': view_id,
+            'context': {
+                'default_estado': self.estado,
+                'default_solicitud_id': self.id
+            }
+        } 
