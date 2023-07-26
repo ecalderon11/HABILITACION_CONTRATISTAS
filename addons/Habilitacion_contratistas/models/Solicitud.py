@@ -33,14 +33,24 @@ class Solicitud(models.Model):
     def contratista_buscarCandidato(self):
         self.delete_empty_fields()
         dpi_search = self.dpi_search
-        municipio = self.env['municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
-        if not dpi_search or not EvaluateDPI(dpi_search) or not municipio:
+        if not dpi_search or not EvaluateDPI(dpi_search):
             return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
                 'params': {
                     'title': 'Formato inválido',
                     'message': 'Ingrese un formato de DPI válido.',
+                    'sticky': False
+                }
+            }
+        municipio = self.env['municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
+        if not municipio:
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Formato inválido',
+                    'message': 'Los últimos 4 dígitos del DPI no corresponden a ningún municipio registrado.',
                     'sticky': False
                 }
             }
