@@ -20,11 +20,11 @@
         <menuitem   id="menu_rrhh" 
                     name="Providencia" 
                     parent="menu_principal"
-                    groups="group_administrador"/>
+                    groups="group_administrador,group_rrhh"/>
         <menuitem   id="menu_rrhh_ver_candidato" 
                     name="Aprobar providencia" 
                     parent="menu_rrhh" 
                     action="action_rrhh_ver_autorizables"
-                    groups="group_administrador"/>
+                    groups="group_administrador,group_rrhh"/>
     </data>
 </odoo>
