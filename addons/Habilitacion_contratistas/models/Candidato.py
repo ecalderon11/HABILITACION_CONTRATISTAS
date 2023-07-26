@@ -52,7 +52,6 @@ class Candidato(models.Model):
                         ('soltero', 'Soltero'),
                         ('casado', 'Casado'),
                         ('unido', 'Unido'),
-                        ('divorciado', 'Divorciado'),
                         ('non', 'No indicado')
                     ], string='Estado civil', default='non', required=True)
     genero          = fields.Selection([
