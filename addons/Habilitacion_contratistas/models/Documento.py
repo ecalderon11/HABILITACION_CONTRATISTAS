@@ -15,7 +15,7 @@ class Documento(models.Model):
     autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     rutas_id        = fields.One2many('ruta', 'documento_id', string='Ruta')
     estado          = fields.Char(string='Estado', required=True, readonly=True)
-    descripcion     = fields.Text(string='Descripción')
+    descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creacion', readonly=True, default=fields.Datetime.now)
     cantidad_rutas = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
     
@@ -101,7 +101,7 @@ class Ruta(models.Model):
     archivo         = fields.Binary(string='Archivo', required=True)
     ruta            = fields.Char(string='Ruta')
     openkm_uid      = fields.Char(string='OpenKM UID')
-    campo           = fields.Char(string='Campo')
+    campo           = fields.Char(string='Campo', help='Nombre del archivo.')
     nombre_archivo  = fields.Char(string='Nombre del archivo')
 
     @api.model
