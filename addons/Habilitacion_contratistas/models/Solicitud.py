@@ -19,12 +19,12 @@ class Solicitud(models.Model):
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
     fecha_providenc = fields.Datetime(string='Fecha de prueba')
     estado          = fields.Selection([
-                        ('solicitada', 'Solicitada'),
+                        ('buscado', 'Buscado'),
                         ('autorizacion', 'Autorización'),
                         ('providencia', 'Providencia'),
                         ('finalizada', 'Finalizada'),
                         ('rechazada', 'Rechazada'),
-                    ], string='Estado', default='solicitada', readonly=True)
+                    ], string='Estado', default='buscado', readonly=True)
     
     def delete_empty_fields(self):
         registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
