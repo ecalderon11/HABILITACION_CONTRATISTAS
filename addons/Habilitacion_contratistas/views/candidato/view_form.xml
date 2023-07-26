@@ -1,5 +1,27 @@
 <odoo>
     <data>
+        <!-- Vista de municipio-->
+        <record model="ir.ui.view" id="view_municipio_ver_todos">
+            <field name="name">municipio.ver.todos</field>
+            <field name="model">municipio</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Vista de departamentos-->
+        <record model="ir.ui.view" id="view_departamento_ver_todos">
+            <field name="name">departamento.ver.todos</field>
+            <field name="model">departamento</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
         <!-- Vista del formulario de Incidencia -->
         <record model="ir.ui.view" id="view_incidencia_form">
             <field name="name">incidencia.form</field>
@@ -63,8 +85,8 @@
                                     <group>
                                         <group string="Domicilio">
                                             <field name="direccion"/>
-                                            <field name="departamento_id"/>
-                                            <field name="municipio_id" domain="[('departamento_id','=',departamento_id)]"/>
+                                            <field name="departamento_id" options="{'no_open': True}"/>
+                                            <field name="municipio_id" options="{'no_open': True}" domain="[('departamento_id','=',departamento_id)]"/>
                                         </group>
                                         <group string="Estado familiar">
                                             <field name="estado_civil"/>
