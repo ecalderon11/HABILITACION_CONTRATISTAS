@@ -56,7 +56,7 @@ class Solicitud(models.Model):
                 'tag': 'display_notification',
                 'params': {
                     'title': 'Búsqueda denegada',
-                    'message': 'El candidato a buscar no se puede solicitar. Comuníquese con el administrador para más información.',
+                    'message': 'El candidato a buscar no se puede solicitar. Comuníquese con el gestor para más información.',
                     'sticky': False
                 }
             }
@@ -120,7 +120,7 @@ class Solicitud(models.Model):
                     'tag': 'display_notification',
                     'params': {
                         'title': 'Registro de candidato no válido',
-                        'message': 'El candidato ya ha sido ingresado a solicitud o existe alguna restricción con él. Comuníquese con el administrador para más información.',
+                        'message': 'El candidato ya ha sido ingresado a solicitud o existe alguna restricción con él. Comuníquese con el gestor para más información.',
                         'sticky': False
                     }
                 }
