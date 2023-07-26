@@ -31,15 +31,15 @@
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
                         <div class="oe_title">
-                            Nombre: 
+                            <b>Nombre:</b> 
                             <h1>
                                 <field name="nombre" placeholder="Nombre del candidato" required="True"/>
                             </h1>
-                            Apellido 1: 
+                            <b>Apellido 1: </b> 
                             <h2>
                                 <field name="apellido_1" placeholder="Primer apellido"/>
                             </h2>
-                            Apellido 2: 
+                            <b>Apellido 2: </b> 
                             <h2>
                                 <field name="apellido_2" placeholder="Segundo apellido"/>
                             </h2>
