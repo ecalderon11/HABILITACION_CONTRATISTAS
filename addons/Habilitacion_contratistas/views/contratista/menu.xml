@@ -12,6 +12,7 @@
             <field name="name">Log de solicitudes</field>
             <field name="res_model">solicitud</field>
             <field name="view_mode">tree</field>
+            <field name="domain">[('candidato_id','!=',False)]</field> 
             <field name="view_id" ref="view_contratista_ver_solicitudes"/>
         </record>
 

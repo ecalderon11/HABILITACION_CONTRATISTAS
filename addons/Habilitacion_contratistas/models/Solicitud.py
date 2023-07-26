@@ -19,14 +19,19 @@ class Solicitud(models.Model):
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
     fecha_providenc = fields.Datetime(string='Fecha de prueba')
     estado          = fields.Selection([
+                        ('solicitada', 'Solicitada'),
                         ('autorizacion', 'Autorización'),
                         ('providencia', 'Providencia'),
                         ('finalizada', 'Finalizada'),
                         ('rechazada', 'Rechazada'),
-                    ], string='Estado', default='rechazada', readonly=True)
+                    ], string='Estado', default='solicitada', readonly=True)
     
+    def delete_empty_fields(self):
+        registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
+        registros_vacios.unlink()
 
     def contratista_buscarCandidato(self):
+        self.delete_empty_fields()
         municipio = self.env['municipio'].search([('codigo', '=', self.dpi_search[-4:])], limit=1)
         if not EvaluateDPI(self.dpi_search) or not municipio:
             return {
@@ -74,7 +79,7 @@ class Solicitud(models.Model):
             },
         }
     def contratista_solicitarCandidato(self):
-        self.eliminar_registros_vacios()
+        self.delete_empty_fields()
         dpi_search = self.dpi_search
         if not EvaluateDPI(dpi_search):
             return {
@@ -133,10 +138,6 @@ class Solicitud(models.Model):
                     'sticky': False
                 }
             }
-    @api.model
-    def eliminar_registros_vacios(self):
-        registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
-        registros_vacios.unlink()
 
     def providencia_programar(self):
         view_id = self.env.ref('Habilitacion_contratistas.view_providencia_programar').id
