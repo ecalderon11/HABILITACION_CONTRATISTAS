@@ -32,8 +32,9 @@ class Solicitud(models.Model):
 
     def contratista_buscarCandidato(self):
         self.delete_empty_fields()
-        municipio = self.env['municipio'].search([('codigo', '=', self.dpi_search[-4:])], limit=1)
-        if not EvaluateDPI(self.dpi_search) or not municipio:
+        dpi_search = self.dpi_search
+        municipio = self.env['municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
+        if not dpi_search or not EvaluateDPI(dpi_search) or not municipio:
             return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
@@ -43,7 +44,7 @@ class Solicitud(models.Model):
                     'sticky': False
                 }
             }
-        candidato = self.env['candidato'].search([('dpi', '=', self.dpi_search)])
+        candidato = self.env['candidato'].search([('dpi', '=', dpi_search)])
         view_id = self.env.ref('Habilitacion_contratistas.view_candidato_form').id
         if candidato:
             if candidato.estado == 'activo':
@@ -73,7 +74,7 @@ class Solicitud(models.Model):
             'view_id': view_id,
             'target': 'new',
             'context': {
-                'default_dpi': self.dpi_search,
+                'default_dpi': dpi_search,
                 'default_departamento_id': municipio.departamento_id.id,
                 'default_municipio_id': municipio.id,
             },
@@ -81,7 +82,7 @@ class Solicitud(models.Model):
     def contratista_solicitarCandidato(self):
         self.delete_empty_fields()
         dpi_search = self.dpi_search
-        if not EvaluateDPI(dpi_search):
+        if not dpi_search or not EvaluateDPI(dpi_search):
             return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
@@ -91,7 +92,7 @@ class Solicitud(models.Model):
                     'sticky': False
                 }
             }
-        candidato = self.env['candidato'].search([('dpi', '=', self.dpi_search)])
+        candidato = self.env['candidato'].search([('dpi', '=', dpi_search)])
         if candidato:
             if candidato.estado == 'activo':
                 candidato.write({
@@ -102,7 +103,7 @@ class Solicitud(models.Model):
                 year = datetime.now().year
                 month = datetime.now().month
                 day = datetime.now().day
-                id_request = 'SOLI'+str(self.id)+'-'+ self.dpi_search #ID_SOLICITUD?
+                id_request = 'SOLI'+str(self.id)+'-'+ dpi_search #ID_SOLICITUD?
 
                 path_folder = document_api.create_new_folder_request(year, month, day, id_request)
                 self.write({
