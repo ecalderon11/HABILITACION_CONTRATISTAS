@@ -1,30 +1,26 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Departamento(models.Model):
     _name           = 'departamento'
-    _description    = 'Ciudades o municipios'
+    _description    = 'Departamentos'
     municipio_id    = fields.One2many('municipio', 'departamento_id', string='Municipios')
     codigo          = fields.Char(string='Codigo')
     nombre          = fields.Char(string='Nombre')
+
     @api.model
-    def name_search(self, name, args=[], operator='ilike', limit=100):
-        recs = self.browse()
-        if not recs:
-            recs = self.search([('nombre', operator, name)] + args, limit=limit)
-        return recs.getFullName(name)
-    def getFullName(self, name):
+    def name_get(self, id=''):
         result = []
-        for departamento in self:
+        if id:
+            departamento = self.browse(int(id))
             name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
             result.append((departamento.id, name))
+        else:
+            for departamento in self:
+                name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
+                result.append((departamento.id, name))
         return result
-    @api.model
-    def name_get(self):
-        result = []
-        for departamento in self:
-            name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
-            result.append((departamento.id, name))
-        return result
+ 
 
 class Municipio(models.Model):
     _name           = 'municipio'
@@ -38,21 +34,14 @@ class Municipio(models.Model):
     nombre          = fields.Char(string='Nombre')
 
     @api.model
-    def name_search(self, name, args=[], operator='ilike', limit=100):
-        recs = self.browse()
-        if not recs:
-            recs = self.search([('nombre', operator, name)] + args, limit=limit)
-        return recs.getFullName(name)
-    def getFullName(self, name):
+    def name_get(self, id=''):
         result = []
-        for departamento in self:
-            name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
-            result.append((departamento.id, name))
-        return result
-    @api.model
-    def name_get(self):
-        result = []
-        for departamento in self:
-            name = f"{departamento.codigo or ''} - {departamento.nombre or ''}"
-            result.append((departamento.id, name))
+        if id:
+            municipio = self.browse(int(id))
+            name = f"{municipio.codigo or ''} - {municipio.nombre or ''}"
+            result.append((municipio.id, name))
+        else:
+            for municipio in self:
+                name = f"{municipio.codigo or ''} - {municipio.nombre or ''}"
+                result.append((municipio.id, name))
         return result
