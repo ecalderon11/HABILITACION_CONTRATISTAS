@@ -31,18 +31,23 @@
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
                         <div class="oe_title">
+                            <b>Nombre:</b> 
                             <h1>
                                 <field name="nombre" placeholder="Nombre del candidato" required="True"/>
                             </h1>
+                            <b>Apellido 1: </b> 
                             <h2>
                                 <field name="apellido_1" placeholder="Primer apellido"/>
+                            </h2>
+                            <b>Apellido 2: </b> 
+                            <h2>
                                 <field name="apellido_2" placeholder="Segundo apellido"/>
                             </h2>
                             <hr size="2px"/>
                         </div>
                         <group>
                             <group>
-                                <field name="nombre_empresa" required="True"/>
+                                <field name="company_id" required="True"/>
                                 <field name="email_1" widget="email"/>
                                 <field name="email_2" widget="email"/>
                                 <field name="telefono" widget="phone"/>

@@ -8,13 +8,13 @@ class Candidato(models.Model):
     _description    = 'Modelo del candidato'
     municipio_id    = fields.Many2one('municipio', 'Municipio', required=True)
     departamento_id = fields.Many2one('departamento', 'Departamento', required=True)
+    company_id      = fields.Many2one('res.company', string='Compañía')
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
     incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
     dpi             = fields.Char(string='DPI', required=True)
     dpi_search      = fields.Char(string='DPI')
     dpi_formatted   = fields.Char(string='DPI', compute='_compute_dpi_format', store=True)
     nombre          = fields.Char(string='Nombre', required=True)
-    nombre_empresa  = fields.Char(string='Empresa', required=True)
     usuario         = fields.Char(string='Usuario')
     apellido_1      = fields.Char(string='Primer apellido')
     apellido_2      = fields.Char(string='Segundo apellido')
@@ -52,7 +52,6 @@ class Candidato(models.Model):
                         ('soltero', 'Soltero'),
                         ('casado', 'Casado'),
                         ('unido', 'Unido'),
-                        ('divorciado', 'Divorciado'),
                         ('non', 'No indicado')
                     ], string='Estado civil', default='non', required=True)
     genero          = fields.Selection([

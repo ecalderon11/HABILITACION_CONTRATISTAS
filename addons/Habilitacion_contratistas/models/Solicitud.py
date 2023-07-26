@@ -9,7 +9,7 @@ document_api = OkmDocument('DR002637', '$Abc123+', 'http://10.240.66.28:8080/Ope
 
 class Solicitud(models.Model):
     _name           = 'solicitud'
-    _description    = 'Solicitudes realizadas'    
+    _description    = 'Solicitudes realizadas'   
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
@@ -110,7 +110,7 @@ class Solicitud(models.Model):
                     'tag': 'display_notification',
                     'params': {
                         'title': 'Solicitud enviada',
-                        'message': 'Se ha enviado la solicitud del candidato indicado.'+ path_folder,
+                        'message': 'Se ha enviado la solicitud del candidato indicado.',
                         'sticky': False
                     }
                 }
@@ -159,7 +159,7 @@ class Solicitud(models.Model):
         return super(Solicitud, self).write(vals)
 
     def aprobar(self):
-        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento_aprobar').id
         if not view_id:
             raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
         return {
@@ -175,11 +175,18 @@ class Solicitud(models.Model):
             }
         } 
     def rechazar(self):
-        self.candidato_id.write({
-            'estado': 'activo',
-            'fecha_egreso': datetime.now()
-        })
-        self.write({
-            'estado': 'rechazada',
-            'fecha_fin_solic': datetime.now()
-        })
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_documento_denegar').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Documento de denegación',
+            'res_model': 'documento',
+            'view_mode': 'form',
+            'target': 'current',
+            'view_id': view_id,
+            'context': {
+                'default_estado': self.estado,
+                'default_solicitud_id': self.id
+            }
+        } 

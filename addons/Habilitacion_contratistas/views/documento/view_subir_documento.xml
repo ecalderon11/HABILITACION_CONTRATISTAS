@@ -17,14 +17,35 @@
                 </form>
             </field>
         </record>
-        <!-- Vista del formulario de archivos -->
-        <record model="ir.ui.view" id="view_subir_documento">
+        <!-- Vista del formulario de archivos - APROBAR -->
+        <record model="ir.ui.view" id="view_subir_documento_aprobar">
             <field name="name">documento.form</field>
             <field name="model">documento</field>
             <field name="arch" type="xml">
                  <form>
                     <header>
-                        <button name="guardar_documento" string="Aprobar" type="object" class="btn-primary"/>
+                        <button name="guardar_documento_aprobar" string="Aprobar" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="descripcion" string="Descripcion de la evidencia"/>
+                        </group>
+                        <group>
+                            <field name="cantidad_rutas" readonly="1"/>
+                        </group>
+                        <button name="action_subir_archivo" string="Subir archivo" type="object" class="btn-primary"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- Vista del formulario de archivos - DENEGAR -->
+        <record model="ir.ui.view" id="view_subir_documento_denegar">
+            <field name="name">documento.form</field>
+            <field name="model">documento</field>
+            <field name="arch" type="xml">
+                 <form>
+                    <header>
+                        <button name="guardar_documento_rechazar" string="Denegar" type="object" class="btn-primary"/>
                     </header>
                     <sheet>
                         <group>

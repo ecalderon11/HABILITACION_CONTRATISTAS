@@ -3,6 +3,7 @@ from odoo.exceptions import ValidationError
 import os
 import base64
 from ..code.OKMDocuments import *
+from datetime import *
 
 
 document_api = OkmDocument('DR002637', '$Abc123+', 'http://10.240.66.28:8080/OpenKM')
@@ -39,16 +40,13 @@ class Documento(models.Model):
             },
         }
     
-    def guardar_documento(self):
-        for ruta in self.rutas_id:
-
+    def guardar_documento(self, rutas_id, solicitud_id):
+        for ruta in rutas_id:
             #Los archivos estan en /mnt/extra-addons/Habilitacion_contratistas/tmp/
             #Su nombre esta en ruta.nombre_archivo
             path_src_file = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/' + ruta.nombre_archivo 
-            path_dst = self.solicitud_id.path_folder
-
+            path_dst = solicitud_id.path_folder
             uuid_file = document_api.uploadDocument(path_src_file, path_dst, ruta.nombre_archivo )
-            
             ruta.write({
                 #AQUI SOBREESCRIBIR LOS CAMPOS
                 'ruta': path_dst + ruta.nombre_archivo,
@@ -62,6 +60,9 @@ class Documento(models.Model):
                     os.remove(file_path)
             except Exception as e:
                 pass
+    
+    def guardar_documento_aprobar(self):
+        self.guardar_documento(self.rutas_id, self.solicitud_id)
         if self.estado == 'autorizacion':
             self.solicitud_id.estado = 'providencia'
         elif self.estado == 'providencia':
@@ -73,6 +74,21 @@ class Documento(models.Model):
                 'params': {
                     'title': 'Documentos guardados',
                     'message': 'Los documentos han sido guardados con éxito.',
+                    'sticky': False
+                }
+            }
+    
+    def guardar_documento_rechazar(self):
+        self.guardar_documento(self.rutas_id, self.solicitud_id)
+        self.solicitud_id.estado = 'rechazada'
+        self.solicitud_id.fecha_fin_solic = datetime.now()
+        self.solicitud_id.candidato_id.estado = 'activo'
+        return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Candidato rechazado',
+                    'message': 'El candidato ha sido rechazado con éxito.',
                     'sticky': False
                 }
             }
