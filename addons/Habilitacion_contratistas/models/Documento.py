@@ -68,6 +68,7 @@ class Documento(models.Model):
         elif self.estado == 'providencia':
             self.solicitud_id.estado = 'finalizada'
             self.solicitud_id.candidato_id.estado = 'activo'
+            self.solicitud_id.fecha_fin_solic = datetime.now()
         return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
