@@ -6,24 +6,24 @@ from ..code.verificacion import *
 class Candidato(models.Model):
     _name           = 'candidato'
     _description    = 'Modelo del candidato'
-    municipio_id    = fields.Many2one('municipio', 'Municipio', required=True)
-    departamento_id = fields.Many2one('departamento', 'Departamento', required=True)
-    company_id      = fields.Many2one('res.company', string='Compañía')
+    municipio_id    = fields.Many2one('municipio', 'Municipio', required=True, help='Municipio o provincia de origen (Seleccionar primero un departamento).')
+    departamento_id = fields.Many2one('departamento', 'Departamento', required=True, help='Departamento de origen.')
+    company_id      = fields.Many2one('res.company', string='Compañía', help='Compañia asociada al candidato.')
     solicitud_id    = fields.One2many('solicitud', 'candidato_id', string='Solicitudes')
     incidencia_id   = fields.One2many('incidencia', 'candidato_id', string='Incidencias')
-    dpi             = fields.Char(string='DPI', required=True)
-    dpi_search      = fields.Char(string='DPI')
-    dpi_formatted   = fields.Char(string='DPI', compute='_compute_dpi_format', store=True)
-    nombre          = fields.Char(string='Nombre', required=True)
-    usuario         = fields.Char(string='Usuario')
-    apellido_1      = fields.Char(string='Primer apellido')
-    apellido_2      = fields.Char(string='Segundo apellido')
-    email_1         = fields.Char(string='Email 1')
-    email_2         = fields.Char(string='Email 2')
-    telefono        = fields.Char(string='Telefono')
-    pasaporte       = fields.Char(string='Pasaporte')
-    ocupacion       = fields.Char(string='Ocupacion')
-    direccion       = fields.Char(string='Direccion')
+    dpi             = fields.Char(string='DPI', required=True, help='DPI del candidato.')
+    dpi_search      = fields.Char(string='DPI', help='DPI del candidato.')
+    dpi_formatted   = fields.Char(string='DPI', compute='_compute_dpi_format', store=True, help='DPI del candidato.')
+    nombre          = fields.Char(string='Nombre', required=True, help='Nombre del candidato.')
+    usuario         = fields.Char(string='Usuario', help='Usuario asociado al candidato.')
+    apellido_1      = fields.Char(string='Primer apellido', help='Primer apellido del candidato.')
+    apellido_2      = fields.Char(string='Segundo apellido', help='Segundo apellido del candidato.')
+    email_1         = fields.Char(string='Email 1', help='Email principal del candidato.')
+    email_2         = fields.Char(string='Email 2', help='Email secundario del candidato.')
+    telefono        = fields.Char(string='Telefono', help='Telefono del candidato.')
+    pasaporte       = fields.Char(string='Pasaporte', help='Pasaporte del candidato.')
+    ocupacion       = fields.Char(string='Ocupacion', help='Ocupación actual del candidato.')
+    direccion       = fields.Char(string='Direccion', help='Dirección actual del candidato.')
     tipo_sangre    = fields.Selection([
                         ('ap', 'A+'),
                         ('an', 'A-'),
@@ -34,31 +34,31 @@ class Candidato(models.Model):
                         ('op', 'O+'),
                         ('on', 'O-'),
                         ('non', 'No indicado')
-                    ], string='Tipo de sangre', default='non', required=True)
-    emerg_nombre    = fields.Char(string='Contacto de emergencia')
-    emerg_telefono  = fields.Char(string='Telefono de emergencia')
-    fecha_nac       = fields.Date(string='Fecha de nacimiento', required=True)
-    fecha_ingreso   = fields.Date(string='Fecha ingreso')
-    fecha_egreso    = fields.Date(string='Fecha egreso')
-    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True)
-    foto            = fields.Image(string='Fotografia', max_width=500, max_height=500)
-    cantidad_hijos  = fields.Integer(string='Cantidad de hijos')
+                    ], string='Tipo de sangre', default='non', required=True, help='Tipo de sangre del candidato.')
+    emerg_nombre    = fields.Char(string='Contacto de emergencia', help='Nombre del contacto de emergencia.')
+    emerg_telefono  = fields.Char(string='Telefono de emergencia', help='Telefono de emergencia.')
+    fecha_nac       = fields.Date(string='Fecha de nacimiento', required=True, help='Fecha de nacimiento del candidato.')
+    fecha_ingreso   = fields.Date(string='Fecha ingreso', help='Fecha de ingreso de solicitud.')
+    fecha_egreso    = fields.Date(string='Fecha egreso', help='Fecha de egreso de solicitud.')
+    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True, help='Fecha de modificacion de datos del candidato.')
+    foto            = fields.Image(string='Fotografia', max_width=500, max_height=500, help='Foto más reciente del candidato.')
+    cantidad_hijos  = fields.Integer(string='Cantidad de hijos', help='Cantidad de hijos del candidato.')
     estado          = fields.Selection([
                         ('activo', 'Activo'),
                         ('en_proceso', 'En proceso'),
                         ('lista_negra', 'En lista negra')
-                    ], string='Estado', default='activo', readonly=True, required=True)
+                    ], string='Estado', default='activo', readonly=True, required=True, help='Estado actual del candidato.')
     estado_civil    = fields.Selection([
                         ('soltero', 'Soltero'),
                         ('casado', 'Casado'),
                         ('unido', 'Unido'),
                         ('non', 'No indicado')
-                    ], string='Estado civil', default='non', required=True)
+                    ], string='Estado civil', default='non', required=True, help='Estado civil del candidato.')
     genero          = fields.Selection([
                         ('femenino', 'Femenino'),
                         ('masculino', 'Masculino'),
                         ('non', 'No indicado')
-                    ], string='Género', default='non', required=True)
+                    ], string='Género', default='non', required=True, help='Genero del candidato.')
     nivel_estudio   = fields.Selection([
                         ('ninguno', 'Ninguno'),
                         ('primaria', 'Primaria'),
@@ -69,7 +69,7 @@ class Candidato(models.Model):
                         ('maestria', 'Maestria'),
                         ('doctorado', 'Doctorado'),
                         ('non', 'No indicado')
-                    ], string='Nivel de estudios', default='non', required=True)
+                    ], string='Nivel de estudios', default='non', required=True, help='Nivel de estudio del candidato.')
     _sql_constraints = [
         ('dpi_uniq', 'unique (dpi)', 'El DPI a ingresar ya existe.'),
         ('pasaporte_uniq', 'unique (pasaporte)', 'El pasaporte a ingresar ya existe.'),
