@@ -20,11 +20,11 @@
         <menuitem   id="menu_gestor" 
                     name="Gestor" 
                     parent="menu_principal"
-                    groups="group_administrador"/>
+                    groups="group_administrador,group_gestor"/>
         <menuitem   id="menu_gestor_ver_candidato" 
                     name="Autorizar candidatos" 
                     parent="menu_gestor" 
                     action="action_gestor_ver_autorizables"
-                    groups="group_administrador"/>
+                    groups="group_administrador,group_gestor"/>
     </data>
 </odoo>
