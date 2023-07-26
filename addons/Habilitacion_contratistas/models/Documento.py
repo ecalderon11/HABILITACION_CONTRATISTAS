@@ -110,7 +110,11 @@ class Ruta(models.Model):
         if not os.path.exists(tmp_folder):
             os.makedirs(tmp_folder)
         record = super(Ruta, self).create(vals)
-        record.nombre_archivo = record.documento_id.descripcion + ' - '+  vals['campo'] + '.odt'
+        if not record.documento_id.descripcion:
+            raise ValidationError("Ingrese primero una descripción.")
+        if not vals['campo']:
+            raise ValidationError("Ingrese un nombre para identificar al archivo.")
+        record.nombre_archivo = record.documento_id.descripcion + ' - '+  vals['campo'] + '.pdf'
 
         file_path = os.path.join(tmp_folder, record.nombre_archivo)
         with open(file_path, 'wb') as file:
