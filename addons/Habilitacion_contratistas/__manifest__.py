@@ -8,6 +8,7 @@
     'data': [
         'data/departamento.csv',
         'data/municipio.csv',
+        'data/res.company.csv',
         
         'security/Groups.xml',
         'security/Candidato.xml',
