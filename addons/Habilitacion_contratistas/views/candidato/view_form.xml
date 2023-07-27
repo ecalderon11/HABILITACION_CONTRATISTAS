@@ -23,16 +23,6 @@
             </field>
         </record>
         <!-- Vista del formulario de Incidencia -->
-        <record model="ir.ui.view" id="view_incidencia_dar_alta_aceptar">
-            <field name="name">candidato.form</field>
-            <field name="model">candidato</field>
-            <field name="arch" type="xml">
-                <form create="false">
-                    <button name="action_dar_de_alta_aceptar" string="Dar de alta" type="object" class="oe_highlight"/>
-                </form>
-            </field>
-        </record>
-        <!-- Vista del formulario de Incidencia -->
         <record model="ir.ui.view" id="view_incidencia_form">
             <field name="name">incidencia.form</field>
             <field name="model">incidencia</field>
@@ -40,12 +30,28 @@
                 <form>
                     <sheet>
                         <group name="tiempo_penalizacion" string="Tiempo de penalización">
+                            <field name="is_incidente" invisible="1"/>
                             <field name="tiempo_penalizacion" required="True"/>
                             <field name="fec_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
                         </group>
                         <group name="falta" string="Falta">
                             <field name="razon" required="True"/>
                             <field name="detalle" required="True"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- Vista del formulario de Incidencia -->
+        <record model="ir.ui.view" id="view_incidencia_form_alta">
+            <field name="name">incidencia.form.alta</field>
+            <field name="model">incidencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group name="falta" string="Falta">
+                            <field name="is_incidente" invisible="1"/>
+                            <field name="detalle" required="True" string="Motivo de la alta"/>
                         </group>
                     </sheet>
                 </form>
@@ -130,7 +136,7 @@
                                 <page name="incidencias" string="Incidencias">
                                     <field name="incidencia_id" readonly="True">
                                         <tree>
-                                            <field name="autor"/>
+                                            <field name="autor" widget="many2one_avatar_user"/>
                                             <field name="fec_creacion"/>
                                             <field name="razon"/>
                                             <field name="tiempo_fecha_penalizacion" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
