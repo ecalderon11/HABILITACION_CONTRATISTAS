@@ -28,6 +28,7 @@
 
         'views/contratista/view_ver_solicitudes_realizadas.xml',
         'views/contratista/view_buscar_candidatos.xml',
+        'views/contratista/view_subir_dpi_cv.xml',
         'views/contratista/menu.xml',
 
         'views/gestor/view_ver_autorizables.xml',
