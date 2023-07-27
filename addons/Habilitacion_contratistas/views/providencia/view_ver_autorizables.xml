@@ -7,7 +7,7 @@
             <field name="arch" type="xml">
                 <form delete="false" create="false">
                     <group>
-                        <field name="fecha_providenc" required="1"/>
+                        <field name="fecha_prov_prog" required="1"/>
                     </group>
                 </form>
             </field>
@@ -21,8 +21,10 @@
                     <field name="contratista" widget="many2one_avatar_user"/>
                     <field name="candidato_id"/>
                     <field name="fecha_solicitud"/>
-                    <field name="fecha_providenc"/>
-                    <button name="aprobar" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('fecha_providenc', '=', False)]}"/>      
+                    <field name="fecha_prov_crea"/>
+                    <field name="prog_provid" widget="many2one_avatar_user"/>
+                    <field name="fecha_prov_prog"/>
+                    <button name="aprobar" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('fecha_prov_prog', '=', False)]}"/>      
                     <button name="providencia_programar" type="object" string="Programar fecha" icon="fa-calendar-check-o"/>                          
                     <button name="rechazar" type="object" string="Rechazar" icon="fa-times"/> 
                 </tree>

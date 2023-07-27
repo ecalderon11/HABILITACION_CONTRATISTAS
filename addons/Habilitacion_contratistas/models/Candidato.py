@@ -88,11 +88,31 @@ class Candidato(models.Model):
             'res_model': 'incidencia',
             'view_mode': 'form',
             'view_type': 'form',
+            'view_id': view_id,
             'target': 'new',
             'context': {
                 'default_model_id': self._name,
                 'default_candidato_id': self.id,
             },
+        }
+    def action_dar_de_alta_form(self):
+        self.ensure_one()
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_form_alta').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        return {
+            'type': 'ir.actions.act_window',
+            'name': '¿Esta seguro de dar de atla a este candidato?',
+            'res_model': 'incidencia',
+            'view_mode': 'form',
+            'view_type': 'form',
+            'view_id': view_id,
+            'target': 'new',
+            'context': {
+                'default_model_id': self._name,
+                'default_candidato_id': self.id,
+                'default_is_incidente': False
+            }
         }
     
     @api.depends('dpi')
@@ -163,6 +183,7 @@ class Incidencia(models.Model):
     candidato_id        = fields.Many2one('candidato', 'Candidato')
     autor               = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     fec_creacion        = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
+    is_incidente        = fields.Boolean(string='Es incidente', required=True, default=True)
     razon               = fields.Char(string='Razón', required=True)
     detalle             = fields.Text(string='Detalle', required=True)
     fec_penalizacion    = fields.Date(string='Fecha de alta')
@@ -176,16 +197,24 @@ class Incidencia(models.Model):
     #--------- Creacion de incidencia --------
     @api.model
     def create(self, values):
-        if values.get('tiempo_penalizacion') == 'definido' and not values.get('fec_penalizacion'):
-            raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
-        elif values.get('fec_penalizacion'):
-            fec_penalizacion = datetime.strptime(values.get('fec_penalizacion'), '%Y-%m-%d')
-            if fec_penalizacion <= datetime.now():
-                raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
+        if values['is_incidente']:
+            if values.get('tiempo_penalizacion') == 'definido' and not values.get('fec_penalizacion'):
+                raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
+            elif values.get('fec_penalizacion'):
+                fec_penalizacion = datetime.strptime(values.get('fec_penalizacion'), '%Y-%m-%d')
+                if fec_penalizacion <= datetime.now():
+                    raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
+        else:
+            values['razon'] = 'Dado de alta'
+            values['tiempo_penalizacion'] = 'definido'
+            values['fec_penalizacion'] = datetime.now().strftime('%Y-%m-%d')
         incidencia = super(Incidencia, self).create(values)
         candidato = incidencia.candidato_id
         if candidato:
-            candidato.estado = 'lista_negra'
+            if values['is_incidente']:
+                candidato.estado = 'lista_negra'
+            else:
+                candidato.estado = 'activo'
             candidato.fecha_modif = datetime.now()
         return incidencia
     

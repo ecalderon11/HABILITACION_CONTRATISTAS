@@ -19,13 +19,14 @@
                                         <field name="autor" widget="many2one_avatar_user"/>
                                         <field name="fecha_creacion"/>
                                         <field name="estado"/>
+                                        <field name="descripcion"/>
                                         <field name="cantidad_rutas"/>
                                     </tree>
                                     <form>
                                         <field name="rutas_id" readonly="True" edit="False">
                                             <tree>
-                                                <field name="ruta"/>
-                                                <field name="openkm_uid"/>
+                                                <field name="ruta" groups="Habilitacion_contratistas.group_administrador"/>
+                                                <field name="openkm_uid" groups="Habilitacion_contratistas.group_administrador"/>
                                                 <field name="campo"/>
                                                 <field name="nombre_archivo"/>
                                             </tree>

@@ -16,8 +16,8 @@ class Documento(models.Model):
     rutas_id        = fields.One2many('ruta', 'documento_id', string='Ruta')
     estado          = fields.Char(string='Estado', required=True, readonly=True)
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
-    fecha_creacion  = fields.Datetime(string='Fecha de creacion', readonly=True, default=fields.Datetime.now)
-    cantidad_rutas = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
+    fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True, default=fields.Datetime.now)
+    cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
     
     @api.depends('rutas_id')
     def _compute_cantidad_rutas(self):
@@ -34,9 +34,72 @@ class Documento(models.Model):
             'name': 'Subir archivo',
             'res_model': 'ruta',
             'view_mode': 'form',
+            'view_id': view_id,
             'target': 'new',
             'context': {
                 'default_documento_id': self.id,
+            },
+        }
+
+    def subir_cv(self):
+        self.ensure_one()
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        existe_cv = self.rutas_id.filtered(lambda ruta: ruta.campo == 'CV')
+        if existe_cv:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Subir archivo',
+                'res_model': 'ruta',
+                'view_mode': 'form',
+                'view_id': view_id,
+                'res_id': existe_cv.id,
+                'target': 'new',
+            }
+        self.descripcion = "Documentos personales"
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Subir archivo',
+            'res_model': 'ruta',
+            'view_mode': 'form',
+            'view_id': view_id,
+            'target': 'new',
+            'context': {
+                'default_documento_id': self.id,
+                'default_campo': 'CV',
+                'default_campo_contrat': 'CV'
+            },
+        }
+    
+    def subir_dpi(self):
+        self.ensure_one()
+        view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
+        if not view_id:
+            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
+        existe_dpi = self.rutas_id.filtered(lambda ruta: ruta.campo == 'DPI')
+        if existe_dpi:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Subir archivo',
+                'res_model': 'ruta',
+                'view_mode': 'form',
+                'view_id': view_id,
+                'res_id': existe_dpi.id,
+                'target': 'new',
+            }
+        self.descripcion = "Documentos personales"
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Subir archivo',
+            'res_model': 'ruta',
+            'view_mode': 'form',
+            'view_id': view_id,
+            'target': 'new',
+            'context': {
+                'default_documento_id': self.id,
+                'default_campo': 'DPI',
+                'default_campo_contrat': 'DPI'
             },
         }
     
@@ -63,10 +126,9 @@ class Documento(models.Model):
     
     def guardar_documento_aprobar(self):
         self.guardar_documento(self.rutas_id, self.solicitud_id)
-        if self.estado == 'autorizacion':
-            self.solicitud_id.estado = 'providencia'
-        elif self.estado == 'providencia':
+        if self.estado == 'providencia':
             self.solicitud_id.estado = 'finalizada'
+            self.solicitud_id.apr_provid = self.env.user
             self.solicitud_id.candidato_id.estado = 'activo'
             self.solicitud_id.fecha_fin_solic = datetime.now()
         return {
@@ -79,9 +141,59 @@ class Documento(models.Model):
                 }
             }
     
+    def guardar_documento_contratista(self):
+        existe_cv = self.rutas_id.filtered(lambda ruta: ruta.campo == 'CV')
+        if not existe_cv or not existe_cv.nombre_archivo:
+            return {
+                    'type': 'ir.actions.client',
+                    'tag': 'display_notification',
+                    'params': {
+                        'title': 'Error en CV',
+                        'message': 'Por favor suba un CV válido.',
+                        'sticky': False
+                    }
+                }
+        existe_dpi = self.rutas_id.filtered(lambda ruta: ruta.campo == 'DPI')
+        if not existe_dpi or not existe_dpi.nombre_archivo:
+            return {
+                    'type': 'ir.actions.client',
+                    'tag': 'display_notification',
+                    'params': {
+                        'title': 'Error en DPI',
+                        'message': 'Por favor suba un documento de DPI válido.',
+                        'sticky': False
+                    }
+                }
+
+        self.guardar_documento(self.rutas_id, self.solicitud_id)
+        self.solicitud_id.estado = 'autorizacion'
+        candidato = self.env['candidato'].search([('dpi', '=', self.solicitud_id.dpi_search)])
+        candidato.write({
+            'estado': 'en_proceso',
+            'fecha_ingreso': datetime.now()
+        })
+        self.solicitud_id.write({
+            'candidato_id': candidato,
+            'estado': 'autorizacion',
+        })
+        return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Candidato solicitado',
+                    'message': 'El candidato ha sido solicitado con éxito.',
+                    'sticky': False
+                }
+            }
+    
     def guardar_documento_rechazar(self):
         self.guardar_documento(self.rutas_id, self.solicitud_id)
-        self.solicitud_id.estado = 'rechazada'
+        if self.estado == 'autorizacion':
+            self.solicitud_id.estado = 'rechazada'
+            self.solicitud_id.apr_gestor = self.env.user
+        elif self.estado == 'providencia':
+            self.solicitud_id.estado = 'rechazada'
+            self.solicitud_id.apr_provid = self.env.user
         self.solicitud_id.fecha_fin_solic = datetime.now()
         self.solicitud_id.candidato_id.estado = 'activo'
         return {
@@ -103,6 +215,7 @@ class Ruta(models.Model):
     ruta            = fields.Char(string='Ruta')
     openkm_uid      = fields.Char(string='OpenKM UID')
     campo           = fields.Char(string='Campo', help='Nombre del archivo.')
+    campo_contrat   = fields.Char(string='Campo', help='Nombre del archivo.', readonly=True)
     nombre_archivo  = fields.Char(string='Nombre del archivo')
 
     @api.model
@@ -115,7 +228,7 @@ class Ruta(models.Model):
             raise ValidationError("Ingrese primero una descripción.")
         if not vals['campo']:
             raise ValidationError("Ingrese un nombre para identificar al archivo.")
-        record.nombre_archivo = record.documento_id.descripcion + ' - '+  vals['campo'] + '.pdf'
+        record.nombre_archivo = record.documento_id.descripcion + ' - '+ vals['campo'] + '.pdf'
 
         file_path = os.path.join(tmp_folder, record.nombre_archivo)
         with open(file_path, 'wb') as file:
