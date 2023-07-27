@@ -93,6 +93,7 @@ class Candidato(models.Model):
             'context': {
                 'default_model_id': self._name,
                 'default_candidato_id': self.id,
+                'default_is_incidente': True
             },
         }
     def action_dar_de_alta_form(self):
@@ -212,6 +213,10 @@ class Incidencia(models.Model):
         candidato = incidencia.candidato_id
         if candidato:
             if values['is_incidente']:
+                solicitud = candidato.solicitud_id.filtered(lambda solicitud: solicitud.estado != 'finalizada' or solicitud.estado != 'rechazada')
+                if solicitud:
+                    solicitud.estado = 'rechazada'
+                    solicitud.fecha_fin_solic = datetime.now()
                 candidato.estado = 'lista_negra'
             else:
                 candidato.estado = 'activo'
