@@ -5,7 +5,7 @@ class Departamento(models.Model):
     _name           = 'departamento'
     _description    = 'Departamentos'
     municipio_id    = fields.One2many('municipio', 'departamento_id', string='Municipios')
-    codigo          = fields.Char(string='Codigo')
+    codigo          = fields.Char(string='Código')
     nombre          = fields.Char(string='Nombre')
 
     @api.model
@@ -29,7 +29,7 @@ class Municipio(models.Model):
         help='Seleccione Provincia o Departamento al que pertenece la ciudad o municipio.'
     )
     codigo          =  fields.Char(string='Código postal',
-        help='Codigo postal de la ciudad o municipio.'
+        help='Código postal de la ciudad o municipio.'
     )
     nombre          = fields.Char(string='Nombre')
 

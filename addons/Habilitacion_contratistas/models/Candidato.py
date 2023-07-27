@@ -20,11 +20,11 @@ class Candidato(models.Model):
     apellido_2      = fields.Char(string='Segundo apellido', help='Segundo apellido del candidato.')
     email_1         = fields.Char(string='Email 1', help='Email principal del candidato.')
     email_2         = fields.Char(string='Email 2', help='Email secundario del candidato.')
-    telefono        = fields.Char(string='Telefono', help='Telefono del candidato.')
+    telefono        = fields.Char(string='Télefono', help='Teléfono del candidato.')
     pasaporte       = fields.Char(string='Pasaporte', help='Pasaporte del candidato.')
-    ocupacion       = fields.Char(string='Ocupacion', help='Ocupación actual del candidato.')
-    direccion       = fields.Char(string='Direccion', help='Dirección actual del candidato.')
-    tipo_sangre    = fields.Selection([
+    ocupacion       = fields.Char(string='Ocupación', help='Ocupación actual del candidato.')
+    direccion       = fields.Char(string='Dirección', help='Dirección actual del candidato.')
+    tipo_sangre     = fields.Selection([
                         ('ap', 'A+'),
                         ('an', 'A-'),
                         ('bp', 'B+'),
@@ -36,11 +36,11 @@ class Candidato(models.Model):
                         ('non', 'No indicado')
                     ], string='Tipo de sangre', default='non', required=True, help='Tipo de sangre del candidato.')
     emerg_nombre    = fields.Char(string='Contacto de emergencia', help='Nombre del contacto de emergencia.')
-    emerg_telefono  = fields.Char(string='Telefono de emergencia', help='Telefono de emergencia.')
+    emerg_telefono  = fields.Char(string='Teléfono de emergencia', help='Teléfono de emergencia.')
     fecha_nac       = fields.Date(string='Fecha de nacimiento', required=True, help='Fecha de nacimiento del candidato.')
     fecha_ingreso   = fields.Date(string='Fecha ingreso', help='Fecha de ingreso de solicitud.')
     fecha_egreso    = fields.Date(string='Fecha egreso', help='Fecha de egreso de solicitud.')
-    fecha_modif     = fields.Date(string='Fecha de actualizacion de datos', readonly=True, help='Fecha de modificacion de datos del candidato.')
+    fecha_modif     = fields.Date(string='Fecha de actualización de datos', readonly=True, help='Fecha de modificación de datos del candidato.')
     foto            = fields.Image(string='Fotografia', max_width=500, max_height=500, help='Foto más reciente del candidato.')
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos', help='Cantidad de hijos del candidato.')
     estado          = fields.Selection([
@@ -58,7 +58,7 @@ class Candidato(models.Model):
                         ('femenino', 'Femenino'),
                         ('masculino', 'Masculino'),
                         ('non', 'No indicado')
-                    ], string='Género', default='non', required=True, help='Genero del candidato.')
+                    ], string='Género', default='non', required=True, help='Género del candidato.')
     nivel_estudio   = fields.Selection([
                         ('ninguno', 'Ninguno'),
                         ('primaria', 'Primaria'),
