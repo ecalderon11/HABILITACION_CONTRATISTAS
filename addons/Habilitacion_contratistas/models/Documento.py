@@ -175,6 +175,7 @@ class Documento(models.Model):
         self.solicitud_id.write({
             'candidato_id': candidato,
             'estado': 'autorizacion',
+            'fecha_solicitud': datetime.now()
         })
         return {
                 'type': 'ir.actions.client',
