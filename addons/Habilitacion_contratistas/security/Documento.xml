@@ -11,6 +11,15 @@
             <field name="perm_create" eval="True"/>
             <field name="perm_unlink" eval="True"/>
         </record>
+        <record model="ir.model.access" id="access_contratista_documento">
+            <field name="name">Access Documento Contratista</field>
+            <field name="model_id" ref="model_documento"/>
+            <field name="group_id" ref="group_contratista"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
         <record model="ir.model.access" id="access_gestor_documento">
             <field name="name">Access Documento Gestor</field>
             <field name="model_id" ref="model_documento"/>
@@ -38,6 +47,15 @@
             <field name="perm_write" eval="True"/>
             <field name="perm_create" eval="True"/>
             <field name="perm_unlink" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_contratista_ruta">
+            <field name="name">Access Ruta Contratista</field>
+            <field name="model_id" ref="model_ruta"/>
+            <field name="group_id" ref="group_contratista"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
         </record>
         <record model="ir.model.access" id="access_gestor_ruta">
             <field name="name">Access Ruta Gestor</field>
