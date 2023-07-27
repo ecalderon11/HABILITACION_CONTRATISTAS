@@ -67,7 +67,8 @@ class Documento(models.Model):
             'target': 'new',
             'context': {
                 'default_documento_id': self.id,
-                'default_campo': 'CV'
+                'default_campo': 'CV',
+                'default_campo_contrat': 'CV'
             },
         }
     
@@ -97,7 +98,8 @@ class Documento(models.Model):
             'target': 'new',
             'context': {
                 'default_documento_id': self.id,
-                'default_campo': 'DPI'
+                'default_campo': 'DPI',
+                'default_campo_contrat': 'DPI'
             },
         }
     
@@ -163,6 +165,7 @@ class Documento(models.Model):
                     }
                 }
 
+        self.guardar_documento(self.rutas_id, self.solicitud_id)
         self.solicitud_id.estado = 'autorizacion'
         candidato = self.env['candidato'].search([('dpi', '=', self.solicitud_id.dpi_search)])
         candidato.write({
@@ -212,6 +215,7 @@ class Ruta(models.Model):
     ruta            = fields.Char(string='Ruta')
     openkm_uid      = fields.Char(string='OpenKM UID')
     campo           = fields.Char(string='Campo', help='Nombre del archivo.')
+    campo_contrat   = fields.Char(string='Campo', help='Nombre del archivo.', readonly=True)
     nombre_archivo  = fields.Char(string='Nombre del archivo')
 
     @api.model
@@ -219,8 +223,6 @@ class Ruta(models.Model):
         tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/'
         if not os.path.exists(tmp_folder):
             os.makedirs(tmp_folder)
-        if 'campo' not in vals:
-            raise ValidationError(self.campo)
         record = super(Ruta, self).create(vals)
         if not record.documento_id.descripcion:
             raise ValidationError("Ingrese primero una descripción.")

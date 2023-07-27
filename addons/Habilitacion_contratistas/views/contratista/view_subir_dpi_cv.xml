@@ -7,9 +7,10 @@
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <group>
-                            <field name="campo" string="Tipo de archivo" widget="readonly"/>
-                            <field name="nombre_archivo" string="Nombre del archivo" widget="readonly"/>
+                        <group edit="false">
+                            <field name="campo" invisible="1"/>
+                            <field name="campo_contrat" string="Tipo de archivo"/>
+                            <field name="nombre_archivo" string="Nombre del archivo" readonly="1"/>
                         </group>
                         <group>
                             <field name="archivo" options="{'accepted_file_extensions': '.pdf'}"/>
@@ -29,10 +30,12 @@
                     </header>
                     <sheet>
                         <group>
-                            <button name="subir_cv" type="object" string="Subir cv" class="btn-primary"/>
-                        </group>
-                        <group>
-                            <button name="subir_dpi" type="object" string="Subir DPI" class="btn-primary"/>
+                            <group>
+                                <button name="subir_cv" type="object" string="Subir cv" class="btn-primary"/>
+                            </group>
+                            <group>
+                                <button name="subir_dpi" type="object" string="Subir DPI" class="btn-primary"/>
+                            </group>
                         </group>
                     </sheet>
                 </form>
