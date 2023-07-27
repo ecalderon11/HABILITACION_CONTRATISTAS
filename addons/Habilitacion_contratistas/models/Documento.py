@@ -16,7 +16,7 @@ class Documento(models.Model):
     rutas_id        = fields.One2many('ruta', 'documento_id', string='Ruta')
     estado          = fields.Char(string='Estado', required=True, readonly=True)
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
-    fecha_creacion  = fields.Datetime(string='Fecha de creacion', readonly=True, default=fields.Datetime.now)
+    fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True, default=fields.Datetime.now)
     cantidad_rutas = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
     
     @api.depends('rutas_id')

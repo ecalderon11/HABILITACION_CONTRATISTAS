@@ -12,9 +12,9 @@ class Solicitud(models.Model):
     _description    = 'Solicitudes realizadas'   
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
-    apr_gestor      = fields.Many2one('res.users', string='Gestor que aprobó', readonly=True, default=lambda self: self.env.user)
-    apr_provid      = fields.Many2one('res.users', string='Usuario que aprobó providencia', readonly=True, default=lambda self: self.env.user)
-    prog_provid     = fields.Many2one('res.users', string='Usuario que programó providencia', readonly=True, default=lambda self: self.env.user)
+    apr_gestor      = fields.Many2one('res.users', string='Gestor que aprobó', readonly=True)
+    apr_provid      = fields.Many2one('res.users', string='Usuario que aprobó providencia', readonly=True)
+    prog_provid     = fields.Many2one('res.users', string='Usuario que programó providencia', readonly=True)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
     dpi_search      = fields.Char(string='DPI')
