@@ -65,8 +65,10 @@ class Documento(models.Model):
         self.guardar_documento(self.rutas_id, self.solicitud_id)
         if self.estado == 'autorizacion':
             self.solicitud_id.estado = 'providencia'
+            self.solicitud_id.apr_gestor = self.env.user
         elif self.estado == 'providencia':
             self.solicitud_id.estado = 'finalizada'
+            self.solicitud_id.apr_provid = self.env.user
             self.solicitud_id.candidato_id.estado = 'activo'
             self.solicitud_id.fecha_fin_solic = datetime.now()
         return {
@@ -81,7 +83,12 @@ class Documento(models.Model):
     
     def guardar_documento_rechazar(self):
         self.guardar_documento(self.rutas_id, self.solicitud_id)
-        self.solicitud_id.estado = 'rechazada'
+        if self.estado == 'autorizacion':
+            self.solicitud_id.estado = 'rechazada'
+            self.solicitud_id.apr_gestor = self.env.user
+        elif self.estado == 'providencia':
+            self.solicitud_id.estado = 'rechazada'
+            self.solicitud_id.apr_provid = self.env.user
         self.solicitud_id.fecha_fin_solic = datetime.now()
         self.solicitud_id.candidato_id.estado = 'activo'
         return {
