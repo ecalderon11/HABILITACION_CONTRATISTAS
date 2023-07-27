@@ -57,11 +57,11 @@
                             <h1>
                                 <field name="nombre" placeholder="Nombre del candidato" required="True"/>
                             </h1>
-                            <b>Apellido 1: </b> 
+                            <b>Primer apellido: </b> 
                             <h2>
                                 <field name="apellido_1" placeholder="Primer apellido"/>
                             </h2>
-                            <b>Apellido 2: </b> 
+                            <b>Segundo apellido: </b> 
                             <h2>
                                 <field name="apellido_2" placeholder="Segundo apellido"/>
                             </h2>
