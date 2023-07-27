@@ -12,12 +12,16 @@ class Solicitud(models.Model):
     _description    = 'Solicitudes realizadas'   
     candidato_id    = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', string='Contratista', readonly=True, default=lambda self: self.env.user)
+    apr_gestor      = fields.Many2one('res.users', string='Gestor que aprobó', readonly=True)
+    apr_provid      = fields.Many2one('res.users', string='Usuario que aprobó providencia', readonly=True)
+    prog_provid     = fields.Many2one('res.users', string='Usuario que programó providencia', readonly=True)
     documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
     dpi_search      = fields.Char(string='DPI')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True, default=fields.Datetime.now)
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
-    fecha_providenc = fields.Datetime(string='Fecha de prueba')
+    fecha_prov_crea = fields.Datetime(string='Fecha de creación de prueba')
+    fecha_prov_prog = fields.Datetime(string='Fecha de prueba programada')
     estado          = fields.Selection([
                         ('buscado', 'Buscado'),
                         ('autorizacion', 'Autorización'),
@@ -164,10 +168,12 @@ class Solicitud(models.Model):
             'res_id': self.id,
         } 
     def write(self, vals):
-        if 'fecha_providenc' in vals:
-            fecha = datetime.strptime(vals['fecha_providenc'].split()[0], '%Y-%m-%d')
+        if 'fecha_prov_prog' in vals:
+            fecha = datetime.strptime(vals['fecha_prov_prog'].split()[0], '%Y-%m-%d')
             if fecha <= datetime.now():
                 raise ValidationError("La fecha debe ser mayor que la fecha actual.")
+            self.fecha_prov_crea = datetime.now()
+            self.prog_provid = self.env.user
         return super(Solicitud, self).write(vals)
 
     def aprobar(self):
