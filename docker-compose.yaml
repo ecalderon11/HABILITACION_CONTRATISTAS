@@ -1,0 +1,30 @@
+version: '3.1'
+services:
+  web:
+    image: i_odoo_habilitacion_contratista:16.0
+    container_name: h_odoo_habilitacion_contratistas
+    build: ./
+    env_file: .env
+    depends_on:
+      - postgres
+    ports:
+      - "${WEB_PORT}:8069"
+    volumes:
+      - odoo-habilitacion-contratistas-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+      - "/etc/localtime:/etc/localtime:ro"
+    entrypoint: "/usr/bin/odoo -c /etc/odoo/odoo.conf"
+  postgres:
+    image: i_postgres_habilitacion_contratista:13
+    container_name: h_postgres_habilitacion_contratista
+    env_file: .env
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - odoo-habilitacion-contratistas-db-data:/var/lib/postgresql/data/pgdata
+      - "/etc/localtime:/etc/localtime:ro"
+
+volumes:
+  odoo-habilitacion-contratistas-db-data:
+  odoo-habilitacion-contratistas-web-data:

@@ -1,0 +1,11 @@
+id,login,password,name,company_id,company_ids,notification_type
+1101,usuario1,contraseña1,Usuario 1,101,"101","email"
+1102,usuario2,contraseña2,Usuario 2,102,"102","email"
+1103,usuario3,contraseña3,Usuario 3,103,"103","email"
+1104,usuario4,contraseña4,Usuario 4,104,"104","email"
+1105,usuario5,contraseña5,Usuario 5,105,"105","email"
+1106,usuario6,contraseña6,Usuario 6,106,"106","email"
+1107,usuario7,contraseña7,Usuario 7,107,"107","email"
+1108,usuario8,contraseña8,Usuario 8,108,"108","email"
+1109,usuario9,contraseña9,Usuario 9,109,"109","email"
+1110,usuario10,contraseña10,Usuario 10,110,"110","email"

@@ -1,0 +1,135 @@
+<odoo>
+    <data>
+        <!-- Vista de municipio-->
+        <record model="ir.ui.view" id="view_municipio_ver_todos">
+            <field name="name">municipio.ver.todos</field>
+            <field name="model">municipio</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Vista de departamentos-->
+        <record model="ir.ui.view" id="view_departamento_ver_todos">
+            <field name="name">departamento.ver.todos</field>
+            <field name="model">departamento</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Vista del formulario de Incidencia -->
+        <record model="ir.ui.view" id="view_incidencia_form">
+            <field name="name">incidencia.form</field>
+            <field name="model">incidencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group name="tiempo_penalizacion" string="Tiempo de penalización">
+                            <field name="tiempo_penalizacion" required="True"/>
+                            <field name="fec_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
+                        </group>
+                        <group name="falta" string="Falta">
+                            <field name="razon" required="True"/>
+                            <field name="detalle" required="True"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- Vista del formulario de Candidato -->
+        <record model="ir.ui.view" id="view_candidato_form">
+            <field name="name">candidato.form</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <form string="Candidato">
+                    <header>
+                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
+                        <div class="oe_title">
+                            <b>Nombre:</b> 
+                            <h1>
+                                <field name="nombre" placeholder="Nombre del candidato" required="True"/>
+                            </h1>
+                            <b>Apellido 1: </b> 
+                            <h2>
+                                <field name="apellido_1" placeholder="Primer apellido"/>
+                            </h2>
+                            <b>Apellido 2: </b> 
+                            <h2>
+                                <field name="apellido_2" placeholder="Segundo apellido"/>
+                            </h2>
+                            <hr size="2px"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="company_id" required="True"/>
+                                <field name="email_1" widget="email"/>
+                                <field name="email_2" widget="email"/>
+                                <field name="telefono" widget="phone"/>
+                            </group>
+                            <group>
+                                <field name="dpi" required="True"/>
+                                <field name="usuario"/>
+                                <field name="pasaporte"/>
+                                <field name="fecha_nac"/>
+                            </group>
+                            <notebook>
+                                <page name="personal_information" string="Información personal">
+                                    <group>
+                                        <group string="Domicilio">
+                                            <field name="direccion"/>
+                                            <field name="departamento_id" options="{'no_open': True}"/>
+                                            <field name="municipio_id" options="{'no_open': True}" domain="[('departamento_id','=',departamento_id)]"/>
+                                        </group>
+                                        <group string="Estado familiar">
+                                            <field name="estado_civil"/>
+                                            <field name="cantidad_hijos"/>
+                                        </group>
+                                        <group string="Educación">
+                                            <field name="nivel_estudio"/>
+                                            <field name="ocupacion"/>
+                                        </group>
+                                        <group string="Emergencia">
+                                            <field name="tipo_sangre"/>
+                                            <field name="emerg_nombre"/>
+                                            <field name="emerg_telefono" widget="phone"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page name="personal_information" string="Información del proceso actual">
+                                    <group>
+                                        <group string="Fechas">
+                                            <field name="fecha_ingreso" readonly="True"/>
+                                            <field name="fecha_egreso" readonly="True"/>
+                                        </group>
+                                        <group string="Estado del proceso">
+                                            <field name="estado" readonly="True"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page name="incidencias" string="Incidencias">
+                                    <field name="incidencia_id" readonly="True">
+                                        <tree>
+                                            <field name="autor"/>
+                                            <field name="fec_creacion"/>
+                                            <field name="razon"/>
+                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
+                                            <field name="detalle"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,43 @@
+{
+    'name': 'Habilitación de contratistas',
+    'summary': 'Módulo para gestionar contrataciones de candidatos y pruebas.',
+    'description': 'Módulo de gestión de contrataciones de candidatos y el seguimiento de estos durante su proceso.',
+    'version': '1.3.1',
+    'category': 'Human Resources',
+    'author': 'Energuate',
+    'data': [
+        'data/departamento.csv',
+        'data/municipio.csv',
+        'data/res.company.csv',
+        
+        'security/Groups.xml',
+        'security/Candidato.xml',
+        'security/Solicitud.xml',
+        'security/Documento.xml',
+        
+        'views/menu_principal.xml',
+
+        'views/candidato/view_ver_todos.xml',
+        'views/candidato/view_form.xml',
+        'views/candidato/filtro.xml',
+        'views/candidato/menu.xml',
+        
+        'views/documento/view_subir_documento.xml',
+
+        'views/solicitud/view_form.xml',
+
+        'views/contratista/view_ver_solicitudes_realizadas.xml',
+        'views/contratista/view_buscar_candidatos.xml',
+        'views/contratista/menu.xml',
+
+        'views/gestor/view_ver_autorizables.xml',
+        'views/gestor/menu.xml',
+
+        'views/providencia/view_ver_autorizables.xml',
+        'views/providencia/menu.xml',
+
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}
