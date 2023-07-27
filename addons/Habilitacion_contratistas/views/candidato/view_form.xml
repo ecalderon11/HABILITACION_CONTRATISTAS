@@ -23,6 +23,16 @@
             </field>
         </record>
         <!-- Vista del formulario de Incidencia -->
+        <record model="ir.ui.view" id="view_incidencia_dar_alta_aceptar">
+            <field name="name">candidato.form</field>
+            <field name="model">candidato</field>
+            <field name="arch" type="xml">
+                <form create="false">
+                    <button name="action_dar_de_alta_aceptar" string="Dar de alta" type="object" class="oe_highlight"/>
+                </form>
+            </field>
+        </record>
+        <!-- Vista del formulario de Incidencia -->
         <record model="ir.ui.view" id="view_incidencia_form">
             <field name="name">incidencia.form</field>
             <field name="model">incidencia</field>
@@ -48,7 +58,10 @@
             <field name="arch" type="xml">
                 <form string="Candidato">
                     <header>
-                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"/>
+                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"
+                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
+                        <button name="action_dar_de_alta_form" string="Dar de alta" type="object" class="oe_highlight"
+                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
                     </header>
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
