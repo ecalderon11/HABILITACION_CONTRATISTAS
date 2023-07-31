@@ -3,6 +3,7 @@ from odoo.exceptions import ValidationError
 import os
 import base64
 from ..code.OKMDocuments import *
+from ..code.pdf_compress import *
 from datetime import *
 
 
@@ -230,10 +231,10 @@ class Ruta(models.Model):
         if not vals['campo']:
             raise ValidationError("Ingrese un nombre para identificar al archivo.")
         record.nombre_archivo = record.documento_id.descripcion + ' - '+ vals['campo'] + '.pdf'
-
         file_path = os.path.join(tmp_folder, record.nombre_archivo)
         with open(file_path, 'wb') as file:
             file.write(base64.b64decode(vals["archivo"]))
+        compress_pdf(file_path)
         record.archivo = False
         return record
     

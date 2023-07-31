@@ -38,6 +38,9 @@
         'views/providencia/menu.xml',
 
     ],
+    'external_dependencies': {
+        'python': ['pdf-compressor'],
+    },
     'installable': True,
     'application': True,
     'auto_install': False,
