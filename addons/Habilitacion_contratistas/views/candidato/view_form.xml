@@ -130,6 +130,7 @@
                                         </group>
                                         <group string="Estado del proceso">
                                             <field name="estado" readonly="True"/>
+                                            <field name="fecha_hold" readonly="True" attrs="{'invisible': [('estado', '=', 'hold')]}"/>
                                         </group>
                                     </group>
                                 </page>

@@ -41,9 +41,11 @@ class Candidato(models.Model):
     fecha_ingreso   = fields.Date(string='Fecha ingreso', help='Fecha de ingreso de solicitud.')
     fecha_egreso    = fields.Date(string='Fecha egreso', help='Fecha de egreso de solicitud.')
     fecha_modif     = fields.Date(string='Fecha de actualización de datos', readonly=True, help='Fecha de modificación de datos del candidato.')
+    fecha_hold      = fields.Date(string='Fecha de finalización de espera por prueba de probidad fallida', readonly=True, help='Fecha acordada al fallar una probidad e iniciar el periodo de espera de 6 meses.')
     foto            = fields.Image(string='Fotografia', max_width=500, max_height=500, help='Foto más reciente del candidato.')
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos', help='Cantidad de hijos del candidato.')
     estado          = fields.Selection([
+                        ('hold', 'Hold'),
                         ('activo', 'Activo'),
                         ('en_proceso', 'En proceso'),
                         ('lista_negra', 'En lista negra')

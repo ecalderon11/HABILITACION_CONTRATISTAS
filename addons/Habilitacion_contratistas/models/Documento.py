@@ -193,11 +193,13 @@ class Documento(models.Model):
         if self.estado == 'autorizacion':
             self.solicitud_id.estado = 'rechazada'
             self.solicitud_id.apr_gestor = self.env.user
+            self.solicitud_id.candidato_id.estado = 'activo'
         elif self.estado == 'providencia':
             self.solicitud_id.estado = 'rechazada'
             self.solicitud_id.apr_provid = self.env.user
+            self.solicitud_id.candidato_id.estado = 'hold'
+            self.solicitud_id.fecha_hold = datetime.now() + timedelta(6 * 30)
         self.solicitud_id.fecha_fin_solic = datetime.now()
-        self.solicitud_id.candidato_id.estado = 'activo'
         return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
