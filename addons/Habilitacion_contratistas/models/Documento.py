@@ -1,7 +1,6 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 import os
-import base64
 from ..code.OKMDocuments import *
 from ..code.pdf_compress import *
 from datetime import *
@@ -12,7 +11,7 @@ document_api = OkmDocument('DR002637', '$Abc123+', 'http://10.240.66.28:8080/Ope
 class Documento(models.Model):
     _name           = 'documento'
     _description    = 'Documento de solicitud'
-    solicitud_id    = fields.Many2one('solicitud', 'Solicitud')
+    solicitud       = fields.Many2one('solicitud', 'Solicitud')
     autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     rutas_id        = fields.One2many('ruta', 'documento_id', string='Ruta')
@@ -165,7 +164,6 @@ class Documento(models.Model):
                         'sticky': False
                     }
                 }
-
         self.guardar_documento(self.rutas_id, self.solicitud_id)
         self.solicitud_id.estado = 'autorizacion'
         candidato = self.env['candidato'].search([('dpi', '=', self.solicitud_id.dpi_search)])
@@ -210,45 +208,3 @@ class Documento(models.Model):
                 }
             }
 
-
-class Ruta(models.Model):
-    _name           = 'ruta'
-    _description    = 'Rutas de documentos'
-    documento_id    = fields.Many2one('documento', 'Documento')
-    archivo         = fields.Binary(string='Archivo', required=True)
-    ruta            = fields.Char(string='Ruta')
-    openkm_uid      = fields.Char(string='OpenKM UID')
-    campo           = fields.Char(string='Campo', help='Nombre del archivo.')
-    campo_contrat   = fields.Char(string='Campo', help='Nombre del archivo.', readonly=True)
-    nombre_archivo  = fields.Char(string='Nombre del archivo')
-
-    @api.model
-    def create(self, vals):
-        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/'
-        if not os.path.exists(tmp_folder):
-            os.makedirs(tmp_folder)
-        record = super(Ruta, self).create(vals)
-        if not record.documento_id.descripcion:
-            raise ValidationError("Ingrese primero una descripción.")
-        if not vals['campo']:
-            raise ValidationError("Ingrese un nombre para identificar al archivo.")
-        record.nombre_archivo = record.documento_id.descripcion + ' - '+ vals['campo'] + '.pdf'
-        file_path = os.path.join(tmp_folder, record.nombre_archivo)
-        with open(file_path, 'wb') as file:
-            file.write(base64.b64decode(vals["archivo"]))
-        compress_pdf(file_path)
-        record.archivo = False
-        return record
-    
-    def descargar_archivo(self):
-        tmp_folder = '/Habilitacion_contratistas/static/tmp/'
-        #Codigo para descargar
-        document_api.getDocument(self.openkm_uid, self.nombre_archivo)
-        return {             
-            'type': 'ir.actions.act_url',             
-            'url': tmp_folder + self.nombre_archivo,             
-            'target': 'new',             
-            'download_filename': self.nombre_archivo,         
-        }
-    
-       

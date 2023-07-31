@@ -22,10 +22,10 @@ class Solicitud(models.Model):
     """
     _name           = 'solicitud'
     _description    = 'Solicitudes realizadas'   
-    candidato_id    = fields.Many2one('candidato', 'Candidato')
+    candidato       = fields.Many2one('candidato', 'Candidato')
     estado          = fields.Many2one('solicitud.estado', readonly=True)
-    documentos_ids  = fields.One2many('documento', 'solicitud_id', string='Documentos')
-    tiempos         = fields.One2many('solicitud.tiempos', 'solicitud_id')
+    documentos      = fields.One2many('documento', 'solicitud', string='Documentos')
+    tiempos         = fields.One2many('solicitud.tiempos', 'solicitud')
     dpi_search      = fields.Char(string='DPI')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
@@ -38,7 +38,7 @@ class Solicitud(models.Model):
             Eliminación de registros de solicitudes de candidatos vacios creados en la búsqueda
             de un nuevo candidato por parte del contratista.
         """
-        registros_vacios = self.search([('id', '!=', self.id), ('candidato_id', '=', False)])
+        registros_vacios = self.search([('id', '!=', self.id), ('candidato', '=', False)])
         registros_vacios.unlink()
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -108,9 +108,9 @@ class Solicitud(models.Model):
             'view_id'   :  view_id,
             'target'    : 'new',
             'context': {
-                'default_dpi'               : dpi_search,
-                'default_departamento_id'   : municipio.departamento_id.id,
-                'default_municipio_id'      : municipio.id,
+                'default_dpi'           : dpi_search,
+                'default_departamento'  : municipio.departamento_id.id,
+                'default_municipio'     : municipio.id,
             },
         }
     #-----------------------------------------------------------------
@@ -157,8 +157,8 @@ class Solicitud(models.Model):
                     'target'    : 'current',
                     'view_id'   :  view_id,
                     'context': {
-                        'default_estado'        : estado.id,
-                        'default_solicitud_id'  : self.id
+                        'default_estado'    : estado.id,
+                        'default_solicitud' : self.id
                     }
                 } 
             else:
@@ -232,8 +232,8 @@ class Solicitud(models.Model):
             'target'    : 'current',
             'view_id'   : view_id,
             'context'   : {
-                'default_estado'        : self.estado,
-                'default_solicitud_id'  : self.id
+                'default_estado'    : self.estado,
+                'default_solicitud' : self.id
             }
         } 
     #-----------------------------------------------------------------
@@ -252,8 +252,8 @@ class Solicitud(models.Model):
             'target'    : 'current',
             'view_id'   :  view_id,
             'context'   : {
-                'default_estado'        : self.estado,
-                'default_solicitud_id'  : self.id
+                'default_estado'    : self.estado,
+                'default_solicitud' : self.id
             }
         } 
     #-----------------------------------------------------------------

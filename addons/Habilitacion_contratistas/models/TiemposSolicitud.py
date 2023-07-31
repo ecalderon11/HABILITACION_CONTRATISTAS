@@ -10,7 +10,7 @@ class TiemposSolicitud(models.Model):
     _description    = 'Tiempos de solicitud de entrada y salida'
     autor           = fields.Many2one('res.users', readonly=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
-    solicitud_id    = fields.Many2one('solicitud', readonly=True)
+    solicitud       = fields.Many2one('solicitud', readonly=True)
     fecha_fin       = fields.Datetime(string='Fecha de finalización', readonly=True)
     fecha_inicio    = fields.Datetime(string='Fecha de inicio', readonly=True)
     #-----------------------------------------------------------------
