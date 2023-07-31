@@ -1,8 +1,14 @@
-from odoo import models, fields, api
-from odoo.exceptions import ValidationError
-from datetime import *
-    
+from odoo import models, fields
+#-----------------------------------------------------------------
+#-----------------------------------------------------------------
 class EstadoSolicitud(models.Model):
+    """
+        Modelo utilizado para registrar los estados posibles para
+        cada solicitud.
+    """
     _name           = 'solicitud.estado'
     _description    = 'Estado de solicitud'
     estado          = fields.Char(string='Estado de la solicitud', readonly=True)
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
