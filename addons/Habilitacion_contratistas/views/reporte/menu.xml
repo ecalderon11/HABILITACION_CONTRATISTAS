@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu para reporte -->
+        <record model="ir.actions.act_window" id="action_reporte_ver_candidatos_aprobados">
+            <field name="name">Candidatos aprobados</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_reporte_ver_candidatos_aprobados')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
+                        ]"
+            />
+        </record>
+        <record model="ir.actions.act_window" id="action_reporte_ver_general">
+            <field name="name">Reporte general</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_reporte_ver_general')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
+                        ]"
+            />
+        </record>
+
+        <!-- Barra para reporte -->
+        <menuitem   id="menu_reporte" 
+                    name="Reportes" 
+                    parent="menu_principal"
+                    groups="group_administrador"/>
+        <menuitem   id="menu_reporte_ver_candidato" 
+                    name="Candidatos aprobados" 
+                    parent="menu_reporte" 
+                    action="action_reporte_ver_candidatos_aprobados"
+                    groups="group_administrador"/>
+        <menuitem   id="menu_reporte_ver_general" 
+                    name="Reporte general" 
+                    parent="menu_reporte" 
+                    action="action_reporte_ver_general"
+                    groups="group_administrador"/>
+    </data>
+</odoo>
