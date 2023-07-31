@@ -1,9 +1,8 @@
-from ..code.OKMDocuments import *
-from ..code.verificacion import *
-from datetime import *
+from ..code.OKMDocuments import OkmDocument
+from ..code.verificacion import EvaluateDPI
+from datetime import datetime
 from dotenv import load_dotenv
-from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo import models, fields
 import os
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
