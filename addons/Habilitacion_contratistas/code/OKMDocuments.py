@@ -103,7 +103,6 @@ class OkmDocument(object):
         return r
     
     def create_new_folder_request( self, year, month, day, id_request):
-        return "a"
         self.createFolder( str(year) ) #Folder para el year
         self.createFolder( str(year) + "/" + str(month) ) #Para el mes
         self.createFolder( str(year) + "/" + str(month) + "/" + str(day) ) #Para el mes

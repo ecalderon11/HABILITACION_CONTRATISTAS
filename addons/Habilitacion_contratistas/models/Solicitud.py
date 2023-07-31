@@ -170,8 +170,8 @@ class Solicitud(models.Model):
     def write(self, vals):
         if 'fecha_prov_prog' in vals:
             fecha = datetime.strptime(vals['fecha_prov_prog'].split()[0], '%Y-%m-%d')
-            if fecha <= datetime.now():
-                raise ValidationError("La fecha debe ser mayor que la fecha actual.")
+            if fecha < datetime.now():
+                raise ValidationError("La fecha debe ser mayor o igual que la fecha actual.")
             self.fecha_prov_crea = datetime.now()
             self.prog_provid = self.env.user
         return super(Solicitud, self).write(vals)
