@@ -55,7 +55,7 @@ class Ruta(models.Model):
         return nueva_Ruta
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def descargar_archivo(self):
+    def Descargar_archivo(self):
         """
             Método el cual llama la función que descarga desde OpenKM el documento
             y lo almacena en la carpeta temporal para poder luego descargarlo desde
