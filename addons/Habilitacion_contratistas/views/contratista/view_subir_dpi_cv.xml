@@ -3,7 +3,7 @@
         <!-- Vista del formulario de archivos - contratista -->
         <record model="ir.ui.view" id="view_subir_dpi_cv_ruta">
             <field name="name">Ruta.form</field>
-            <field name="model">ruta</field>
+            <field name="model">documento.ruta</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>

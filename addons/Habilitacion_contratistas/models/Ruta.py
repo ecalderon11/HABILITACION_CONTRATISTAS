@@ -18,7 +18,7 @@ class Ruta(models.Model):
         Modelo utilizado para almacenar las rutas de los documentos subidos
         en OPENKM
     """
-    _name           = 'ruta'
+    _name           = 'documento.ruta'
     _description    = 'Ruta del documento'
     documento       = fields.Many2one('documento', 'Documento')
     nombre_archivo  = fields.Char(string='Nombre del archivo', help='Nombre del archivo.')

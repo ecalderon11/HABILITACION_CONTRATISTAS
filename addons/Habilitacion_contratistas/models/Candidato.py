@@ -13,8 +13,8 @@ class Candidato(models.Model):
     departamento    = fields.Many2one('departamento', 'Departamento', required=True, help='Departamento.')
     departamento_ex = fields.Many2one('departamento', string='Departamento de origen', required=True)
     empresa         = fields.Many2one('res.company', string='Empresa', help='Empresa solicitante.')
-    municipio       = fields.Many2one('municipio', 'Municipio', required=True, help='Municipio o provincia (Seleccionar primero un departamento).')
-    municipio_ex    = fields.Many2one('municipio', string='Municipio o provincia de origen', required=True)
+    municipio       = fields.Many2one('departamento.municipio', 'Municipio', required=True, help='Municipio o provincia (Seleccionar primero un departamento).')
+    municipio_ex    = fields.Many2one('departamento.municipio', string='Municipio o provincia de origen', required=True)
     incidencias     = fields.One2many('candidato.incidencia', 'candidato', string='Incidencias')
     solicitudes     = fields.One2many('solicitud', 'candidato', string='Solicitudes')
     apellido_1      = fields.Char(string='Primer apellido', help='Primer apellido del candidato.')
@@ -125,7 +125,7 @@ class Candidato(models.Model):
                 if not NumberIs(record.dpi, 13):
                     raise ValidationError("El DPI debe contener 13 caracteres y solo dígitos numéricos.")
                 # Busca un municipio que tenga en su codigo los últimos 4 digitos del dpi ingresado
-                municipio = self.env['municipio'].search([('codigo', '=', record.dpi[-4:])], limit=1)
+                municipio = self.env['departamento.municipio'].search([('codigo', '=', record.dpi[-4:])], limit=1)
                 if not municipio:
                     raise ValidationError('No se encontró un municipio con el código correspondiente a los últimos 4 dígitos del DPI.')
             if record.pasaporte and not NumberIsLessThan(record.pasaporte, 15):
@@ -141,7 +141,7 @@ class Candidato(models.Model):
         """
         candidato = super(Candidato, self).create(values)
         # Asigna el municipio y departamento a partir de los ultimos 4 digitos del DPI
-        municipio = self.env['municipio'].search([('codigo', '=', candidato.dpi[-4:])], limit=1)
+        municipio = self.env['departamento.municipio'].search([('codigo', '=', candidato.dpi[-4:])], limit=1)
         candidato.municipio_ex      = municipio.id
         candidato.departamento_ex   = municipio.departamento.id
         return candidato

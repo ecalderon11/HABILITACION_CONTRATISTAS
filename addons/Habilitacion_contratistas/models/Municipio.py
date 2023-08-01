@@ -6,7 +6,7 @@ class Municipio(models.Model):
         Modelo para almacenar los municipios existentes en cada 
         departamento de Guatemala.
     """
-    _name           = 'municipio'
+    _name           = 'departamento.municipio'
     _description    = 'Ciudades o municipios'
     departamento    = fields.Many2one('departamento', required=True)
     codigo          = fields.Char(string='Código postal', help='Código postal de la ciudad o municipio.')

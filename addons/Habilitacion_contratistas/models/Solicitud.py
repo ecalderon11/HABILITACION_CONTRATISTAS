@@ -65,7 +65,7 @@ class Solicitud(models.Model):
                 }
             }
         # Verificación de los últimos 4 dígitos del DPI
-        municipio = self.env['municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
+        municipio = self.env['departamento.municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
         if not municipio:
             return {
                 'type'  : 'ir.actions.client',

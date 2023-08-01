@@ -22,7 +22,7 @@ class Documento(models.Model):
     autor           = fields.Many2one('res.users', string='Autor', readonly=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     solicitud       = fields.Many2one('solicitud', 'Solicitud')
-    rutas           = fields.One2many('ruta', 'documento', string='Ruta')
+    rutas           = fields.One2many('documento.ruta', 'documento', string='documento.ruta')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True)
     cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
@@ -46,7 +46,7 @@ class Documento(models.Model):
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Subir archivo',
-            'res_model' : 'ruta',
+            'res_model' : 'documento.ruta',
             'view_mode' : 'form',
             'view_id'   :  view_id,
             'target'    : 'new',
@@ -69,7 +69,7 @@ class Documento(models.Model):
             return {
                 'type'      : 'ir.actions.act_window',
                 'name'      : 'Subir CV',
-                'res_model' : 'ruta',
+                'res_model' : 'documento.ruta',
                 'res_id'    :  existe_cv.id,
                 'view_id'   :  view_id,
                 'view_mode' : 'form',
@@ -80,7 +80,7 @@ class Documento(models.Model):
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Subir archivo',
-            'res_model' : 'ruta',
+            'res_model' : 'documento.ruta',
             'view_mode' : 'form',
             'view_id'   :  view_id,
             'target'    : 'new',
@@ -104,7 +104,7 @@ class Documento(models.Model):
             return {
                 'type'      : 'ir.actions.act_window',
                 'name'      : 'Subir DPI',
-                'res_model' : 'ruta',
+                'res_model' : 'documento.ruta',
                 'res_id'    : existe_dpi.id,
                 'view_id'   : view_id,
                 'view_mode' : 'form',
@@ -115,7 +115,7 @@ class Documento(models.Model):
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Subir archivo',
-            'res_model' : 'ruta',
+            'res_model' : 'documento.ruta',
             'view_mode' : 'form',
             'view_id'   : view_id,
             'target'    : 'new',
@@ -136,8 +136,8 @@ class Documento(models.Model):
             path_dst    = solicitud.path_folder
             uuid_file   = document_api.uploadDocument(tmp_folder + ruta.nombre_archivo, path_dst, ruta.nombre_archivo )
             ruta.write({
-                'ruta'      : path_dst + ruta.nombre_archivo,
-                'openkm_uid': uuid_file
+                'documento.ruta'    : path_dst + ruta.nombre_archivo,
+                'openkm_uid'        : uuid_file
             })
         # Eliminar archivos de /tmp/
         for filename in os.listdir(tmp_folder):
