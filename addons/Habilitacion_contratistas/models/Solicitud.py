@@ -24,6 +24,7 @@ class Solicitud(models.Model):
     _description    = 'Solicitudes realizadas'   
     candidato       = fields.Many2one('candidato', 'Candidato')
     estado          = fields.Many2one('solicitud.estado', readonly=True)
+    candidatos_hist = fields.One2many('candidato', 'solicitud')
     documentos      = fields.One2many('documento', 'solicitud', string='Documentos')
     tiempos         = fields.One2many('solicitud.tiempos', 'solicitud')
     dpi_search      = fields.Char(string='DPI')
