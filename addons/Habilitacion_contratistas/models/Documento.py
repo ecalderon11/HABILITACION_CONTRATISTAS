@@ -156,7 +156,7 @@ class Documento(models.Model):
             verificando la existencia de los documentos CV y DPI
         """
         # Verificar la existencia del documento CV
-        existe_cv = self.rutas.filtered(lambda ruta: ruta.campo == 'CV')
+        existe_cv = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'CV')
         if not existe_cv or not existe_cv.nombre_archivo:
             return {
                     'type'  : 'ir.actions.client',
@@ -168,7 +168,7 @@ class Documento(models.Model):
                     }
                 }
         # Verificar la existencia del documento DPI
-        existe_dpi = self.rutas.filtered(lambda ruta: ruta.campo == 'DPI')
+        existe_dpi = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'DPI')
         if not existe_dpi or not existe_dpi.nombre_archivo:
             return {
                     'type'  : 'ir.actions.client',
