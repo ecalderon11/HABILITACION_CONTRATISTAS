@@ -178,8 +178,7 @@ class Documento(models.Model):
                         'message'   : 'Por favor suba un documento de DPI válido.',
                     }
                 }
-        # Crea la carpeta en OpenKM
-        estado  = self.env['solicitud.estado'].search([('id', '=', 2)])  
+        # Crea la carpeta en OpenKM 
         self.solicitud.write({
             'path_folder'   : document_api.create_new_folder_request(
                                     datetime.now().year, 
@@ -189,6 +188,7 @@ class Documento(models.Model):
                                 ),
         })
         # Inicia el registro de tiempo para el gestor
+        estado  = self.env['solicitud.estado'].search([('id', '=', 4)]) 
         self.env['solicitud.tiempos'].create({
             'estado'        : estado,
             'fecha_inicio'  : datetime.now(),

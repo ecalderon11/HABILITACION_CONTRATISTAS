@@ -1,7 +1,7 @@
 id,estado
-1,Buscado
-2,En espera de autorización
-3,En prueba de probidad (Pendiente de programación)
-4,En prueba de probidad (Prueba programada)
-20,Solicitud finalizada
-21,Solicitud rechazada
+1,Solicitud finalizada
+2,Solicitud rechazada
+3,Buscado
+4,En espera de autorización
+5,En prueba de probidad (Pendiente de programación)
+6,En prueba de probidad (Prueba programada)

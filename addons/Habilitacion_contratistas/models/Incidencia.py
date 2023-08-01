@@ -54,15 +54,19 @@ class Incidencia(models.Model):
                 raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
         incidencia  = super(Incidencia, self).create(values)
         # Actualiza los datos de incidencia para mover al candidato a lista_negra
-        candidato   = incidencia.candidato
+        candidato               = incidencia.candidato
         candidato.estado        = 'lista_negra'
-        candidato.fecha_modif   = datetime.now()
         # Actualiza la solicitud para colocarla como "rechazada" si es que esta se encuentra activa
         # o en proceso
-        solicitud   = candidato.solicitud.filtered(lambda solicitud: solicitud.estado != 'finalizada' or solicitud.estado != 'rechazada')
+        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.id != 1 or solicitud.estado != 2)
         if solicitud:
-            solicitud.estado = 'rechazada'
-            solicitud.fecha_fin_solic = datetime.now()
+            # Termina el registro del tiempo del proceso actual
+            solicitud_tiempo            = solicitud.tiempos.filtered(lambda tiempo: tiempo.estado == solicitud.estado)
+            solicitud_tiempo.fecha_fin  = datetime.now()
+            solicitud_tiempo.autor      = self.env.user
+            # Actualiza la solicitud actual para terminarla y marcarla como "Rechazada"
+            solicitud.estado            = self.env['solicitud.estado'].search([('id', '=', 2)])  
+            solicitud.fecha_fin_solic   = datetime.now()
         return incidencia
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
