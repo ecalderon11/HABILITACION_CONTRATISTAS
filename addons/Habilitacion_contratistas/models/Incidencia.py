@@ -39,7 +39,7 @@ class Incidencia(models.Model):
     @api.model
     def create(self, values):
         """
-            Método sobreescrito (@override) que es llamad siempre que se cree un nuevo registro en el
+            Método sobreescrito (@override) que es llamado siempre que se cree un nuevo registro en el
             modelo de Incidencia, aqui se verifica que se cumpla con los requisitos de la fecha de 
             penalización antes de añadir la incidencia y cambiar el estado de cliente de
             activo -> lista_negra
@@ -58,14 +58,14 @@ class Incidencia(models.Model):
         candidato.estado        = 'lista_negra'
         # Actualiza la solicitud para colocarla como "rechazada" si es que esta se encuentra activa
         # o en proceso
-        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.id != 1 or solicitud.estado != 2)
+        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.codigo != "final" or solicitud.estado != "rechazo")
         if solicitud:
             # Termina el registro del tiempo del proceso actual
             solicitud_tiempo            = solicitud.tiempos.filtered(lambda tiempo: tiempo.estado == solicitud.estado)
             solicitud_tiempo.fecha_fin  = datetime.now()
             solicitud_tiempo.autor      = self.env.user
             # Actualiza la solicitud actual para terminarla y marcarla como "Rechazada"
-            solicitud.estado            = self.env['solicitud.estado'].search([('id', '=', 2)])  
+            solicitud.estado            = self.env['solicitud.estado'].search([('codigo', '=', 'rechazo')])  
             solicitud.fecha_fin_solic   = datetime.now()
         return incidencia
     #-----------------------------------------------------------------

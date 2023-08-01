@@ -40,7 +40,6 @@ class Ruta(models.Model):
             raise ValidationError("Ingrese un nombre para identificar al archivo.")
         # Crea el registro y cambia el nombre para que este tenga el formato requerido con
         # su terminación .pdf
-        raise ValidationError(self.documento.descripcion)
         nueva_Ruta = super(Ruta, self).create(vals)
         nueva_Ruta.nombre_archivo = nueva_Ruta.documento.estado.estado + ' - '+ vals['nombre_archivo'] + '.pdf'
         file_path = os.path.join(tmp_folder, nueva_Ruta.nombre_archivo)

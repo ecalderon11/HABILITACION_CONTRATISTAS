@@ -164,6 +164,7 @@ class Solicitud(models.Model):
                     'target'    : 'current',
                     'view_id'   :  self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv').id,
                     'context': {
+                        'default_estado'        : self.env['solicitud.estado'].search([('codigo', '=', 'gestor')]).id,
                         'default_solicitud'     : self.id,
                         'default_descripcion'   : 'Documentos personales'
                     }
@@ -197,7 +198,7 @@ class Solicitud(models.Model):
             aprobación del candidato a esperando la prueba de probidad.
         """
         # Pasar del estado actual a Probidad por programar
-        self.Cambiar_a_siguiente_tiempo('estado_5')
+        self.Cambiar_a_siguiente_tiempo('probidad1')
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
@@ -266,13 +267,13 @@ class Solicitud(models.Model):
         } 
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Cambiar_a_siguiente_tiempo(self, id_estado):
+    def Cambiar_a_siguiente_tiempo(self, codigo):
         # Termina el registro de tiempo de la fase actual
         solicitud_tiempo            = self.tiempos.filtered(lambda tiempo: tiempo.estado == self.estado)
         solicitud_tiempo.fecha_fin  = datetime.now()
         solicitud_tiempo.autor      = self.env.user
         # Inicia el registro del tiempo para la siguiente fase
-        estado      = self.env['solicitud.estado'].search([('id', '=', id_estado)]).id
+        estado      = self.env['solicitud.estado'].search([('codigo', '=', codigo)]).id
         self.estado = estado
         self.env['solicitud.tiempos'].create({
             'estado'        : estado,

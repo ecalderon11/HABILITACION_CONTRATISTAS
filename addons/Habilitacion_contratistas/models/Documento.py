@@ -21,7 +21,7 @@ class Documento(models.Model):
     _name           = 'documento'
     _description    = 'Documentos de evidencia'
     autor           = fields.Many2one('res.users', string='Autor', readonly=True)
-    estado          = fields.Many2one('solicitud.estado', readonly=True)
+    estado          = fields.Many2one('solicitud.estado')
     solicitud       = fields.Many2one('solicitud', string='Solicitud')
     rutas           = fields.One2many('documento.ruta', 'documento')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
@@ -189,7 +189,7 @@ class Documento(models.Model):
                                 ),
         })
         # Inicia el registro de tiempo para el gestor
-        estado  = self.env['solicitud.estado'].search([('id', '=', 'estado_4')]) 
+        estado  = self.env['solicitud.estado'].search([('codigo', '=', 'gestor')]) 
         self.env['solicitud.tiempos'].create({
             'estado'        : estado,
             'fecha_inicio'  : datetime.now(),
@@ -230,8 +230,8 @@ class Documento(models.Model):
         """
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al siguiente
-        if self.estado.id == 'estado_6':     # Estado de probidad programada -> Finalizado
-            self.solicitud.Cambiar_a_siguiente_tiempo(self.solicitud, 'estado_1')
+        if self.estado.codigo == 'estado_6':     # Estado de probidad programada -> Finalizado
+            self.solicitud.Cambiar_a_siguiente_tiempo(self.solicitud, 'final')
             self.solicitud.candidato.estado = 'activo'
         # Regresa un pop-up indicando el éxito de la solicitud
         return {
@@ -253,7 +253,7 @@ class Documento(models.Model):
         # Guardar los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al rechazado
-        self.solicitud.Cambiar_a_siguiente_tiempo('estado_2')
+        self.solicitud.Cambiar_a_siguiente_tiempo('rechazo')
         # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
         # a su siguiente proceso
         self.solicitud.candidato.estado = 'hold'
