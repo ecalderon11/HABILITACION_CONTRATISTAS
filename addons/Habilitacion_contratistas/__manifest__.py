@@ -36,8 +36,8 @@
         'views/gestor/view_ver_autorizables.xml',
         'views/gestor/menu.xml',
 
-        'views/providencia/view_ver_autorizables.xml',
-        'views/providencia/menu.xml',
+        'views/probidad/view_ver_autorizables.xml',
+        'views/probidad/menu.xml',
 
     ],
     'external_dependencies': {

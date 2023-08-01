@@ -226,7 +226,7 @@ class Solicitud(models.Model):
         } 
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Generico_aprobar_con_documento(self):
+    def Generico_rechazar_con_documento(self):
         """
             Método que abre un form para poder ingresar documentos que evidencien
             la negación a la siguiente fase de la solicitud
