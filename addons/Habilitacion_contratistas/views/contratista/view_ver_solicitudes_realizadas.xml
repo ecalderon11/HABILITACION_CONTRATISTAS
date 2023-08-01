@@ -7,10 +7,10 @@
             <field name="arch" type="xml">
                 <tree delete="false" create="false">
                     <field name="contratista" widget="many2one_avatar_user"/>
-                    <field name="candidato_id"/>
+                    <field name="candidato"/>
                     <field name="fecha_solicitud"/>
                     <field name="fecha_fin_solic"/>
-                    <field name="estado" widget="selection_readonly"/>
+                    <field name="estado" readonly="True"/>
                 </tree>
             </field>
         </record>

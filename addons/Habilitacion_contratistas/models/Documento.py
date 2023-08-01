@@ -121,7 +121,7 @@ class Documento(models.Model):
             'target'    : 'new',
             'context'   : {
                 'default_documento'     : self.id,
-                'default_nombre_archivo': 'DPI'
+                'default_nombre_archivo': 'DPI',
             },
         }
     #-----------------------------------------------------------------
