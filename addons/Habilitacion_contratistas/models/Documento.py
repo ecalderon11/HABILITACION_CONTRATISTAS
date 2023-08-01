@@ -22,20 +22,20 @@ class Documento(models.Model):
     autor           = fields.Many2one('res.users', string='Autor', readonly=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     solicitud       = fields.Many2one('solicitud', 'Solicitud')
-    rutas_id        = fields.One2many('ruta', 'documento_id', string='Ruta')
+    rutas           = fields.One2many('ruta', 'documento', string='Ruta')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True)
     cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    @api.depends('rutas_id')
+    @api.depends('rutas')
     def _compute_cantidad_rutas(self):
         """
             Método que calcula la cantidad de rutas creadas (archivos subidos)
         """
         for documento in self:
-            documento.cantidad_rutas = len(documento.rutas_id)
+            documento.cantidad_rutas = len(documento.rutas)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Subir_archivo_generico(self):
@@ -64,7 +64,7 @@ class Documento(models.Model):
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
         # Verifica si ya se ha subido un CV antes, si es así abre un form con la 
         # información de este CV.
-        existe_cv = self.rutas_id.filtered(lambda ruta: ruta.campo == 'CV')
+        existe_cv = self.rutas.filtered(lambda ruta: ruta.campo == 'CV')
         if existe_cv:
             return {
                 'type'      : 'ir.actions.act_window',
@@ -99,7 +99,7 @@ class Documento(models.Model):
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
         # Verifica si ya se ha subido un DPI antes, si es así abre un form con la 
         # información de este DPI.
-        existe_dpi = self.rutas_id.filtered(lambda ruta: ruta.campo == 'DPI')
+        existe_dpi = self.rutas.filtered(lambda ruta: ruta.campo == 'DPI')
         if existe_dpi:
             return {
                 'type'      : 'ir.actions.act_window',
@@ -126,13 +126,13 @@ class Documento(models.Model):
         }
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Guardar_documento(self, rutas_id, solicitud):
+    def Guardar_documento(self, rutas, solicitud):
         """
             Método para guardar documentos que se encuentran en /tmp/ 
             en OpenKM y eliminarlos de /tmp/ 
         """
         # Guardar documentos del archivo /tmp/ en OpenKM
-        for ruta in rutas_id:
+        for ruta in rutas:
             path_dst    = solicitud.path_folder
             uuid_file   = document_api.uploadDocument(tmp_folder + ruta.nombre_archivo, path_dst, ruta.nombre_archivo )
             ruta.write({
@@ -155,7 +155,7 @@ class Documento(models.Model):
             verificando la existencia de los documentos CV y DPI
         """
         # Verificar la existencia del documento CV
-        existe_cv = self.rutas_id.filtered(lambda ruta: ruta.campo == 'CV')
+        existe_cv = self.rutas.filtered(lambda ruta: ruta.campo == 'CV')
         if not existe_cv or not existe_cv.nombre_archivo:
             return {
                     'type'  : 'ir.actions.client',
@@ -167,7 +167,7 @@ class Documento(models.Model):
                     }
                 }
         # Verificar la existencia del documento DPI
-        existe_dpi = self.rutas_id.filtered(lambda ruta: ruta.campo == 'DPI')
+        existe_dpi = self.rutas.filtered(lambda ruta: ruta.campo == 'DPI')
         if not existe_dpi or not existe_dpi.nombre_archivo:
             return {
                     'type'  : 'ir.actions.client',
@@ -179,7 +179,7 @@ class Documento(models.Model):
                     }
                 }
         # Guarda los documentos subidos en OpenKM
-        self.Guardar_documento(self.rutas_id, self.solicitud)
+        self.Guardar_documento(self.rutas, self.solicitud)
         # Actualiza los datos de la solicitud
         self.solicitud.estado = 'autorizacion'
         candidato = self.env['candidato'].search([('dpi', '=', self.solicitud.dpi_search)])
@@ -210,7 +210,7 @@ class Documento(models.Model):
             siguiente paso y actualizar los datos de la solicitud así como 
             crear un nuevo registro de tipo solicitud.tiempos
         """
-        self.Guardar_documento(self.rutas_id, self.solicitud)
+        self.Guardar_documento(self.rutas, self.solicitud)
         # Actualizar los datos del modelo Solicitud
         if self.estado == 'providencia':
             self.solicitud.estado = 'finalizada'
@@ -235,7 +235,7 @@ class Documento(models.Model):
             datos de la solicitud.
         """
         # Guardar los documentos subidos en OpenKM
-        self.Guardar_documento(self.rutas_id, self.solicitud)
+        self.Guardar_documento(self.rutas, self.solicitud)
         # Actualizar los datos de la solicitud
         if self.estado == 'autorizacion':
             self.solicitud.estado = 'rechazada'
