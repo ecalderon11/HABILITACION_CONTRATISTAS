@@ -9,6 +9,7 @@ env_path = '/mnt/extra-addons/Habilitacion_contratistas/.env'
 load_dotenv(dotenv_path=env_path)
 tmp_folder = os.getenv('TMP_FOLDER')
 document_api = OkmDocument(os.getenv('OPENKM_USER'), os.getenv('OPENKM_PASSWORD'), os.getenv('OPENKM_URL'))
+tiempo_hold = 6
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Documento(models.Model):
@@ -227,12 +228,10 @@ class Documento(models.Model):
             crear un nuevo registro de tipo solicitud.tiempos
         """
         self.Guardar_documento(self.rutas, self.solicitud)
-        # Actualizar los datos del modelo Solicitud
-        if self.estado == 'providencia':
-            self.solicitud.estado = 'finalizada'
-            self.solicitud.apr_provid = self.env.user
-            self.solicitud.candidato_id.estado = 'activo'
-            self.solicitud.fecha_fin_solic = datetime.now()
+        # Pasar del estado actual al siguiente
+        if self.estado.id == 6:     # Estado de probidad programada -> Finalizado
+            self.solicitud.Cambiar_a_siguiente_tiempo(self.solicitud, 1)
+            self.solicitud.candidato.estado = 'activo'
         # Regresa un pop-up indicando el éxito de la solicitud
         return {
                 'type'  : 'ir.actions.client',
@@ -252,22 +251,18 @@ class Documento(models.Model):
         """
         # Guardar los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
-        # Actualizar los datos de la solicitud
-        if self.estado == 'autorizacion':
-            self.solicitud.estado = 'rechazada'
-            self.solicitud.apr_gestor = self.env.user
-            self.solicitud.candidato_id.estado = 'activo'
-        elif self.estado == 'providencia':
-            self.solicitud.estado = 'rechazada'
-            self.solicitud.apr_provid = self.env.user
-            self.solicitud.candidato_id.estado = 'hold'
-            self.solicitud.fecha_hold = datetime.now() + timedelta(6 * 30)
+        # Pasar del estado actual al rechazado
+        self.solicitud.Cambiar_a_siguiente_tiempo(2)
+        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
+        # a su siguiente proceso
+        self.solicitud.candidato.estado = 'hold'
+        self.solicitud.candidato.fecha_hold = datetime.now() + timedelta(tiempo_hold * 30)
         # Regresar un pop-up indicando que la solicitud ha sido rechazada
         return {
                 'type'  : 'ir.actions.client',
                 'tag'   : 'display_notification',
                 'params': {
-                    'sticky'    : False,
+                    'sticky'    :  False,
                     'title'     : 'Candidato rechazado',
                     'message'   : 'El candidato ha sido rechazado con éxito.',
                 }

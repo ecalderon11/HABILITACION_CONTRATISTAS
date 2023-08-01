@@ -7,7 +7,7 @@
             <field name="arch" type="xml">
                 <form delete="false" create="false">
                     <group>
-                        <field name="fecha_prov_prog" required="1"/>
+                        <field name="fecha_probidad" required="1"/>
                     </group>
                 </form>
             </field>
@@ -20,7 +20,7 @@
                 <tree delete="false" create="false">
                     <field name="contratista" widget="many2one_avatar_user"/>
                     <field name="candidato"/>
-                    <button name="Generico_aprobar_con_documento" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('fecha_prov_prog', '=', False)]}"/>      
+                    <button name="Generico_aprobar_con_documento" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('fecha_probidad', '=', False)]}"/>      
                     <button name="Probidad_programar" type="object" string="Programar fecha" icon="fa-calendar-check-o"/>                          
                     <button name="Generico_rechazar_con_documento" type="object" string="Rechazar" icon="fa-times"/> 
                 </tree>

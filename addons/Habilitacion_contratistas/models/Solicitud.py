@@ -2,7 +2,8 @@ from ..code.OKMDocuments import OkmDocument
 from ..code.Verificacion import NumberIs
 from datetime import datetime
 from dotenv import load_dotenv
-from odoo import models, fields
+from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 import os
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
@@ -30,8 +31,22 @@ class Solicitud(models.Model):
     dpi_search      = fields.Char(string='DPI')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
+    fecha_probidad  = fields.Datetime(string='Fecha de prueba probidad', readonly=True)
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True)
     #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    @api.model
+    def write(self, vals):
+        # Verificar si lo que se intenta editar es la fecha programada para la prueba
+        # de probidad
+        if 'fecha_probidad' in vals:
+            fecha = datetime.strptime(vals['fecha_probidad'].split()[0], '%Y-%m-%d')
+            if fecha < datetime.now():
+                raise ValidationError("La fecha debe ser mayor que la fecha actual.")
+            # Pasar del estado actual a Probidad programada
+            self.Cambiar_a_siguiente_tiempo(6)
+        return super(Solicitud, self).write(vals)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Eliminar_campos_vacios(self):
@@ -178,7 +193,8 @@ class Solicitud(models.Model):
             Método que cambia el estado actual de la solicitud desde la
             aprobación del candidato a esperando la prueba de probidad.
         """
-        self.estado = self.env['solicitud.estado'].search([('id', '=', 2)]).id
+        # Pasar del estado actual a Probidad por programar
+        self.Cambiar_a_siguiente_tiempo(6)
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
@@ -245,5 +261,20 @@ class Solicitud(models.Model):
                 'default_solicitud' : self.id
             }
         } 
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Cambiar_a_siguiente_tiempo(self, id_estado):
+        # Termina el registro de tiempo de la fase actual
+        solicitud_tiempo            = self.tiempos.filtered(lambda tiempo: tiempo.estado == self.estado)
+        solicitud_tiempo.fecha_fin  = datetime.now()
+        solicitud_tiempo.autor      = self.env.user
+        # Inicia el registro del tiempo para la siguiente fase
+        estado      = self.env['solicitud.estado'].search([('id', '=', id_estado)]).id
+        self.estado = estado
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado,
+            'fecha_inicio'  : datetime.now(),
+            'solicitud'     : self.solicitud.id,
+        })
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
