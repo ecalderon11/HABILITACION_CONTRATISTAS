@@ -1,4 +1,4 @@
-from ..code.verificacion import EmailCorrect, NumberIs, NumberIsLessThan
+from ..code.Verificacion import EmailCorrect, NumberIs, NumberIsLessThan
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------

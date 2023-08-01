@@ -1,5 +1,5 @@
 from ..code.OKMDocuments import OkmDocument
-from ..code.pdf_compress import compress_pdf
+from ..code.Pdf_compress import compress_pdf
 from dotenv import load_dotenv
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError

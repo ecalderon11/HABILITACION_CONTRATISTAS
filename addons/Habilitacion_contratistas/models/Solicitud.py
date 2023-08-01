@@ -1,5 +1,5 @@
 from ..code.OKMDocuments import OkmDocument
-from ..code.verificacion import EvaluateDPI
+from ..code.Verificacion import NumberIs
 from datetime import datetime
 from dotenv import load_dotenv
 from odoo import models, fields
@@ -54,7 +54,7 @@ class Solicitud(models.Model):
         self.Eliminar_campos_vacios()
         # Verificación de correcta sintaxis del DPI
         dpi_search = self.dpi_search
-        if not dpi_search or not EvaluateDPI(dpi_search):
+        if not dpi_search or not NumberIs(dpi_search, 13):
             return {
                 'type'  : 'ir.actions.client',
                 'tag'   : 'display_notification',
@@ -123,7 +123,7 @@ class Solicitud(models.Model):
         self.Eliminar_campos_vacios()
         # Verificación de correcta sintaxis del DPI
         dpi_search = self.dpi_search
-        if not dpi_search or not EvaluateDPI(dpi_search):
+        if not dpi_search or not NumberIs(dpi_search, 13):
             return {
                 'type'  : 'ir.actions.client',
                 'tag'   : 'display_notification',
