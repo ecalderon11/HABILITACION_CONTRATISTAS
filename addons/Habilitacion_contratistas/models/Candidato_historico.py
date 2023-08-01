@@ -13,7 +13,7 @@ class Candidato(models.Model):
     empresa         = fields.Many2one('res.company', string='Empresa')
     municipio       = fields.Many2one('departamento.municipio', 'Municipio', required=True)
     municipio_ex    = fields.Many2one('departamento.municipio', string='Municipio o provincia de origen', required=True)
-    solicitud       = fields.Many2one('solicitud', 'Solicitud')
+    solicitud       = fields.Many2one('solicitud', string='Solicitud')
     incidencias     = fields.One2many('candidato.incidencia', 'candidato', string='Incidencias')
     apellido_1      = fields.Char(string='Primer apellido')
     apellido_2      = fields.Char(string='Segundo apellido')

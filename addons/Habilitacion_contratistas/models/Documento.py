@@ -22,7 +22,7 @@ class Documento(models.Model):
     _description    = 'Documentos de evidencia'
     autor           = fields.Many2one('res.users', string='Autor', readonly=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
-    solicitud       = fields.Many2one('solicitud', 'Solicitud')
+    solicitud       = fields.Many2one('solicitud', string='Solicitud')
     rutas           = fields.One2many('documento.ruta', 'documento', string='documento.ruta')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True)

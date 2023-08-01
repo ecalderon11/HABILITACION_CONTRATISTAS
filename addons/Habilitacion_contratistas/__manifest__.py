@@ -41,7 +41,7 @@
 
     ],
     'external_dependencies': {
-        'python': ['pdf-compressor'],
+        'python': ['pdf-compressor', 'python-dotenv'],
     },
     'installable': True,
     'application': True,

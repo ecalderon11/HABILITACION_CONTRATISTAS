@@ -7,7 +7,7 @@ class Departamento(models.Model):
     """
     _name           = 'departamento'
     _description    = 'Departamentos'
-    municipios      = fields.One2many('municipio', 'departamento', string='Municipios')
+    municipios      = fields.One2many('departamento.municipio', 'departamento', string='Municipios')
     codigo          = fields.Char(string='Código')
     nombre          = fields.Char(string='Nombre')
     #-----------------------------------------------------------------
