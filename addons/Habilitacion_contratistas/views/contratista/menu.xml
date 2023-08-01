@@ -12,7 +12,7 @@
             <field name="name">Log de solicitudes</field>
             <field name="res_model">solicitud</field>
             <field name="view_mode">tree,form</field>
-            <field name="domain">[('candidato_id','!=',False)]</field> 
+            <field name="domain">[('candidato','!=',False)]</field> 
             <field name="view_ids"
                    eval="[
                             (5, 0, 0),

@@ -65,7 +65,7 @@ class Documento(models.Model):
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
         # Verifica si ya se ha subido un CV antes, si es así abre un form con la 
         # información de este CV.
-        existe_cv = self.rutas.filtered(lambda ruta: ruta.campo == 'CV')
+        existe_cv = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'CV')
         if existe_cv:
             return {
                 'type'      : 'ir.actions.act_window',
@@ -79,13 +79,14 @@ class Documento(models.Model):
         # Si no se ha subido un CV crea un nuevo form del modelo Ruta.
         return {
             'type'      : 'ir.actions.act_window',
-            'name'      : 'Subir archivo',
+            'name'      : 'Subir cv',
             'res_model' : 'documento.ruta',
             'view_mode' : 'form',
             'view_id'   :  view_id,
             'target'    : 'new',
             'context'   : {
                 'default_documento'     : self.id,
+                'default_cat_archivo'   : 'CV',
                 'default_nombre_archivo': 'CV'
             },
         }
@@ -99,7 +100,7 @@ class Documento(models.Model):
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
         # Verifica si ya se ha subido un DPI antes, si es así abre un form con la 
         # información de este DPI.
-        existe_dpi = self.rutas.filtered(lambda ruta: ruta.campo == 'DPI')
+        existe_dpi = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'DPI')
         if existe_dpi:
             return {
                 'type'      : 'ir.actions.act_window',
@@ -113,14 +114,15 @@ class Documento(models.Model):
         # Si no se ha subido un CV crea un nuevo form del modelo Ruta.
         return {
             'type'      : 'ir.actions.act_window',
-            'name'      : 'Subir archivo',
+            'name'      : 'Subir DPI',
             'res_model' : 'documento.ruta',
             'view_mode' : 'form',
             'view_id'   : view_id,
             'target'    : 'new',
             'context'   : {
                 'default_documento'     : self.id,
-                'default_nombre_archivo': 'DPI',
+                'default_cat_archivo'   : 'DPI',
+                'default_nombre_archivo': 'DPI'
             },
         }
     #-----------------------------------------------------------------

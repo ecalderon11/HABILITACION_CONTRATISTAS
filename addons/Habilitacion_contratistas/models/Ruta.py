@@ -21,6 +21,7 @@ class Ruta(models.Model):
     _name           = 'documento.ruta'
     _description    = 'Ruta del documento'
     documento       = fields.Many2one('documento', 'Documento')
+    cat_archivo     = fields.Char(string='Categoria del archivo', help='Categoria de archivo a subir.')
     nombre_archivo  = fields.Char(string='Nombre del archivo', help='Nombre del archivo.')
     openkm_uid      = fields.Char(string='OpenKM UID')
     ruta            = fields.Char(string='Ruta')
@@ -39,6 +40,7 @@ class Ruta(models.Model):
             raise ValidationError("Ingrese un nombre para identificar al archivo.")
         # Crea el registro y cambia el nombre para que este tenga el formato requerido con
         # su terminación .pdf
+        raise ValidationError(self.documento.descripcion)
         nueva_Ruta = super(Ruta, self).create(vals)
         nueva_Ruta.nombre_archivo = nueva_Ruta.documento.estado.estado + ' - '+ vals['nombre_archivo'] + '.pdf'
         file_path = os.path.join(tmp_folder, nueva_Ruta.nombre_archivo)
