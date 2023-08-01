@@ -117,7 +117,7 @@
                                     </group>
                                 </page>
                                 <page name="incidencias" string="Incidencias">
-                                    <field name="incidencia_id" readonly="True">
+                                    <field name="incidencias" readonly="True">
                                         <tree>
                                             <field name="autor" widget="many2one_avatar_user"/>
                                             <field name="fecha_creacion"/>

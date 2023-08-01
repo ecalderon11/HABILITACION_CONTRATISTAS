@@ -189,7 +189,7 @@ class Documento(models.Model):
                                 ),
         })
         # Inicia el registro de tiempo para el gestor
-        estado  = self.env['solicitud.estado'].search([('id', '=', 4)]) 
+        estado  = self.env['solicitud.estado'].search([('id', '=', 'estado_4')]) 
         self.env['solicitud.tiempos'].create({
             'estado'        : estado,
             'fecha_inicio'  : datetime.now(),
@@ -207,7 +207,8 @@ class Documento(models.Model):
         self.solicitud.write({
             'estado'            : estado,
             'candidato'         : candidato,
-            'fecha_solicitud'   : datetime.now()
+            'fecha_solicitud'   : datetime.now(),
+            'contratista'       : self.env.user
         })
         # Regresa un mensaje de éxito
         return {
@@ -229,8 +230,8 @@ class Documento(models.Model):
         """
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al siguiente
-        if self.estado.id == 6:     # Estado de probidad programada -> Finalizado
-            self.solicitud.Cambiar_a_siguiente_tiempo(self.solicitud, 1)
+        if self.estado.id == 'estado_6':     # Estado de probidad programada -> Finalizado
+            self.solicitud.Cambiar_a_siguiente_tiempo(self.solicitud, 'estado_1')
             self.solicitud.candidato.estado = 'activo'
         # Regresa un pop-up indicando el éxito de la solicitud
         return {
@@ -252,7 +253,7 @@ class Documento(models.Model):
         # Guardar los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al rechazado
-        self.solicitud.Cambiar_a_siguiente_tiempo(2)
+        self.solicitud.Cambiar_a_siguiente_tiempo('estado_2')
         # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
         # a su siguiente proceso
         self.solicitud.candidato.estado = 'hold'

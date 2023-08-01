@@ -10,7 +10,7 @@
                     <field name="candidato"/>
                     <field name="fecha_solicitud"/>
                     <button name="Gestor_aprobar" type="object" string="Aprobar" icon="fa-check"/>                
-                    <button name="rechazar" type="object" string="Rechazar" icon="fa-times"/> 
+                    <button name="Generico_rechazar_con_documento" type="object" string="Rechazar" icon="fa-times"/> 
                 </tree>
             </field>
         </record>

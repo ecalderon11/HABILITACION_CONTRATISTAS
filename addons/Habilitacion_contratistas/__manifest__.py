@@ -6,11 +6,10 @@
     'category': 'Human Resources',
     'author': 'Energuate',
     'data': [
-        'data/departamento.csv',
-        'data/municipio.csv',
-        'data/res.company.csv',
-        'data/res.users.csv',
         'data/solicitud.estado.csv',
+        'data/departamento.csv',
+        'data/departamento.municipio.csv',
+        'data/res.company.csv',
         
         'security/Groups.xml',
         'security/Candidato.xml',

@@ -24,8 +24,8 @@ class Solicitud(models.Model):
     _name           = 'solicitud'
     _description    = 'Solicitudes realizadas'   
     candidato       = fields.Many2one('candidato', 'Candidato')
+    contratista     = fields.Many2one('res.users', 'Contratista')
     estado          = fields.Many2one('solicitud.estado', readonly=True)
-    candidatos_hist = fields.One2many('candidato.historico', 'solicitud')
     documentos      = fields.One2many('documento', 'solicitud', string='Documentos')
     tiempos         = fields.One2many('solicitud.tiempos', 'solicitud')
     dpi_search      = fields.Char(string='DPI')
@@ -45,7 +45,7 @@ class Solicitud(models.Model):
             if fecha < datetime.now():
                 raise ValidationError("La fecha debe ser mayor que la fecha actual.")
             # Pasar del estado actual a Probidad programada
-            self.Cambiar_a_siguiente_tiempo(6)
+            self.Cambiar_a_siguiente_tiempo('estado_6')
         return super(Solicitud, self).write(vals)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -194,7 +194,7 @@ class Solicitud(models.Model):
             aprobación del candidato a esperando la prueba de probidad.
         """
         # Pasar del estado actual a Probidad por programar
-        self.Cambiar_a_siguiente_tiempo(6)
+        self.Cambiar_a_siguiente_tiempo('estado_5')
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',

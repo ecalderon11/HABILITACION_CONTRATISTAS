@@ -41,7 +41,7 @@
         <!-- Permiso para el modelo Incidencia-->
         <record model="ir.model.access" id="access_admin_inciencia">
             <field name="name">Access Incidencia Administrador</field>
-            <field name="model_id" ref="model_incidencia"/>
+            <field name="model_id" ref="model_candidato_incidencia"/>
             <field name="group_id" ref="group_administrador"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>
@@ -50,7 +50,7 @@
         </record>
         <record model="ir.model.access" id="access_contratista_incidencia">
             <field name="name">Access Incidencia Contratista</field>
-            <field name="model_id" ref="model_incidencia"/>
+            <field name="model_id" ref="model_candidato_incidencia"/>
             <field name="group_id" ref="group_contratista"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
@@ -59,7 +59,7 @@
         </record>
         <record model="ir.model.access" id="access_gestor_incidencia">
             <field name="name">Access Incidencia Gestor</field>
-            <field name="model_id" ref="model_incidencia"/>
+            <field name="model_id" ref="model_candidato_incidencia"/>
             <field name="group_id" ref="group_gestor"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
@@ -68,7 +68,7 @@
         </record>
         <record model="ir.model.access" id="access_rrhh_incidencia">
             <field name="name">Access Incidencia RRHH</field>
-            <field name="model_id" ref="model_incidencia"/>
+            <field name="model_id" ref="model_candidato_incidencia"/>
             <field name="group_id" ref="group_rrhh"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>
@@ -115,7 +115,7 @@
         <!-- Permiso para el modelo Municipio-->
         <record model="ir.model.access" id="access_admin_municipio">
             <field name="name">Access Municipio Administrador</field>
-            <field name="model_id" ref="model_municipio"/>
+            <field name="model_id" ref="model_departamento_municipio"/>
             <field name="group_id" ref="group_administrador"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
@@ -124,7 +124,7 @@
         </record>
         <record model="ir.model.access" id="access_contratista_municipio">
             <field name="name">Access Municipio Contratista</field>
-            <field name="model_id" ref="model_municipio"/>
+            <field name="model_id" ref="model_departamento_municipio"/>
             <field name="group_id" ref="group_contratista"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
@@ -133,7 +133,7 @@
         </record>
         <record model="ir.model.access" id="access_gestor_municipio">
             <field name="name">Access Municipio Gestor</field>
-            <field name="model_id" ref="model_municipio"/>
+            <field name="model_id" ref="model_departamento_municipio"/>
             <field name="group_id" ref="group_gestor"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
@@ -142,7 +142,7 @@
         </record>
         <record model="ir.model.access" id="access_rrhh_municipio">
             <field name="name">Access Municipio RRHH</field>
-            <field name="model_id" ref="model_municipio"/>
+            <field name="model_id" ref="model_departamento_municipio"/>
             <field name="group_id" ref="group_rrhh"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
