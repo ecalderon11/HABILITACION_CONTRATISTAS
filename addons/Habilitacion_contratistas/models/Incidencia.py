@@ -4,7 +4,7 @@ from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Incidencia(models.Model):
-    _name                       = 'incidencia'
+    _name                       = 'candidato.incidencia'
     _description                = 'Incidencias cometidas por el candidato'
     autor                       = fields.Many2one('res.users', string='Autor', readonly=True)
     candidato                   = fields.Many2one('candidato', 'Candidato', readonly=True)

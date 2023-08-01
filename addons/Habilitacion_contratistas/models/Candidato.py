@@ -13,7 +13,7 @@ class Candidato(models.Model):
     departamento    = fields.Many2one('departamento', 'Departamento', required=True, help='Departamento de origen.')
     empresa         = fields.Many2one('res.company', string='Empresa', help='Empresa solicitante.')
     municipio       = fields.Many2one('municipio', 'Municipio', required=True, help='Municipio o provincia de origen (Seleccionar primero un departamento).')
-    incidencias     = fields.One2many('incidencia', 'candidato', string='Incidencias')
+    incidencias     = fields.One2many('candidato.incidencia', 'candidato', string='Incidencias')
     solicitudes     = fields.One2many('solicitud', 'candidato', string='Solicitudes')
     apellido_1      = fields.Char(string='Primer apellido', help='Primer apellido del candidato.')
     apellido_2      = fields.Char(string='Segundo apellido', help='Segundo apellido del candidato.')
@@ -176,7 +176,7 @@ class Candidato(models.Model):
         return result
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Incidencia_crear(self):
+    def Incidencia_abrir_form(self):
         """
             Método encargado de abrir un form para crear una nueva solicitud de
             incidencia realizada por el candidato.

@@ -178,18 +178,34 @@ class Documento(models.Model):
                         'message'   : 'Por favor suba un documento de DPI válido.',
                     }
                 }
+        # Crea la carpeta en OpenKM
+        estado  = self.env['solicitud.estado'].search([('id', '=', 2)])  
+        self.solicitud.write({
+            'path_folder'   : document_api.create_new_folder_request(
+                                    datetime.now().year, 
+                                    datetime.now().month, 
+                                    datetime.now().day,
+                                    'SOLI'+str(self.solicitud.id)+'-'+ self.solicitud.dpi_search
+                                ),
+        })
+        # Inicia el registro de tiempo para el gestor
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado,
+            'fecha_inicio'  : datetime.now(),
+            'solicitud'     : self.solicitud.id,
+        })
         # Guarda los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
-        # Actualiza los datos de la solicitud
-        self.solicitud.estado = 'autorizacion'
+        # Actualiza los datos de candidato
         candidato = self.env['candidato'].search([('dpi', '=', self.solicitud.dpi_search)])
         candidato.write({
             'estado'        : 'en_proceso',
             'fecha_ingreso' : datetime.now()
         })
+        # Actualiza los datos de solicitud
         self.solicitud.write({
+            'estado'            : estado,
             'candidato'         : candidato,
-            'estado'            : 'autorizacion',
             'fecha_solicitud'   : datetime.now()
         })
         # Regresa un mensaje de éxito

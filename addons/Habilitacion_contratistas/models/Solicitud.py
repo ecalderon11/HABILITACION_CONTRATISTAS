@@ -109,7 +109,7 @@ class Solicitud(models.Model):
             'target'    : 'new',
             'context': {
                 'default_dpi'           : dpi_search,
-                'default_departamento'  : municipio.departamento_id.id,
+                'default_departamento'  : municipio.departamento.id,
                 'default_municipio'     : municipio.id,
             },
         }
@@ -138,26 +138,14 @@ class Solicitud(models.Model):
         if candidato:
             if candidato.estado == 'activo':
                 # El candidato existe y esta habilitado para su contratación
-                view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv').id
-                estado  = self.env['solicitud.estado'].search([('id', '=', 1)])    
-                self.write({
-                    'estado'        : estado.id,
-                    'path_folder'   : document_api.create_new_folder_request(
-                                            datetime.now().year, 
-                                            datetime.now().month, 
-                                            datetime.now().day,
-                                            'SOLI'+str(self.id)+'-'+ dpi_search
-                                        ),
-                })
                 return {
                     'type'      : 'ir.actions.act_window',
                     'name'      : 'Documento de validación',
                     'res_model' : 'documento',
                     'view_mode' : 'form',
                     'target'    : 'current',
-                    'view_id'   :  view_id,
+                    'view_id'   :  self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv').id,
                     'context': {
-                        'default_estado'    : estado.id,
                         'default_solicitud' : self.id
                     }
                 } 
