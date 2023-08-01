@@ -34,16 +34,13 @@ class Ruta(models.Model):
             Método sobreescrito de odoo (@override) el cual es llamado siempre
             que se cree un nuevo registro para el modelo Ruta
         """
-        # Verifica que exista una descripcion del modelo padre "Documento"
-        if not self.documento_id.descripcion:
-            raise ValidationError("Ingrese primero una descripción.")
         # Verifica que exista un nombre para el archivo
         if not vals['nombre_archivo']:
             raise ValidationError("Ingrese un nombre para identificar al archivo.")
         # Crea el registro y cambia el nombre para que este tenga el formato requerido con
         # su terminación .pdf
         nueva_Ruta = super(Ruta, self).create(vals)
-        nueva_Ruta.nombre_archivo = nueva_Ruta.documento_id.descripcion + ' - '+ vals['nombre_archivo'] + '.pdf'
+        nueva_Ruta.nombre_archivo = nueva_Ruta.documento.estado.estado + ' - '+ vals['nombre_archivo'] + '.pdf'
         file_path = os.path.join(tmp_folder, nueva_Ruta.nombre_archivo)
         # Guarda el documento subido en la carpeta temporal
         with open(file_path, 'wb') as file:

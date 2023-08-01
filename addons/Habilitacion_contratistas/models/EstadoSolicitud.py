@@ -9,6 +9,7 @@ class EstadoSolicitud(models.Model):
     _name           = 'solicitud.estado'
     _description    = 'Estado de solicitud'
     estado          = fields.Char(string='Estado de la solicitud', readonly=True)
+    estado_detalle  = fields.Char(string='Estado de la solicitud', readonly=True)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------

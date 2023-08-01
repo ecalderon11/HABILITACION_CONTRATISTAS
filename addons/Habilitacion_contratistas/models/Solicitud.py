@@ -124,9 +124,11 @@ class Solicitud(models.Model):
             'view_id'   :  view_id,
             'target'    : 'new',
             'context': {
-                'default_dpi'           : dpi_search,
-                'default_departamento'  : municipio.departamento.id,
-                'default_municipio'     : municipio.id,
+                'default_dpi'               : dpi_search,
+                'default_departamento'      : municipio.departamento.id,
+                'default_departamento_ex'   : municipio.departamento.id,
+                'default_municipio'         : municipio.id,
+                'default_municipio_ex'      : municipio.id,
             },
         }
     #-----------------------------------------------------------------
@@ -162,7 +164,8 @@ class Solicitud(models.Model):
                     'target'    : 'current',
                     'view_id'   :  self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv').id,
                     'context': {
-                        'default_solicitud' : self.id
+                        'default_solicitud'     : self.id,
+                        'default_descripcion'   : 'Documentos personales'
                     }
                 } 
             else:

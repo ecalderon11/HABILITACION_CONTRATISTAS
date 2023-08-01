@@ -23,7 +23,7 @@ class Documento(models.Model):
     autor           = fields.Many2one('res.users', string='Autor', readonly=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     solicitud       = fields.Many2one('solicitud', string='Solicitud')
-    rutas           = fields.One2many('documento.ruta', 'documento', string='documento.ruta')
+    rutas           = fields.One2many('documento.ruta', 'documento')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True)
     cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
@@ -77,7 +77,6 @@ class Documento(models.Model):
                 'target'    : 'new',
             }
         # Si no se ha subido un CV crea un nuevo form del modelo Ruta.
-        self.descripcion = "Documentos personales"
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Subir archivo',
@@ -112,7 +111,6 @@ class Documento(models.Model):
                 'target'    : 'new',
             }
         # Si no se ha subido un CV crea un nuevo form del modelo Ruta.
-        self.descripcion = "Documentos personales"
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Subir archivo',
