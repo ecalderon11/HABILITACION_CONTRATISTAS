@@ -10,6 +10,7 @@
         'data/departamento.csv',
         'data/departamento.municipio.csv',
         'data/res.company.csv',
+        'data/gerencia.csv',
         
         'security/Groups.xml',
         'security/Candidato.xml',
