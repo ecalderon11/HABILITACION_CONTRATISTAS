@@ -10,6 +10,7 @@ import os
 env_path = '/mnt/extra-addons/Habilitacion_contratistas/.env'
 load_dotenv(dotenv_path=env_path)
 tmp_folder = os.getenv('TMP_FOLDER')
+tmp_folder_d = os.getenv('TMP_FOLDER_DOWNLOAD')
 document_api = OkmDocument(os.getenv('OPENKM_USER'), os.getenv('OPENKM_PASSWORD'), os.getenv('OPENKM_URL'))
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
@@ -63,7 +64,7 @@ class Ruta(models.Model):
         return {             
             'type'              : 'ir.actions.act_url',                         
             'target'            : 'new',             
-            'url'               : tmp_folder + self.nombre_archivo,
+            'url'               : tmp_folder_d + self.nombre_archivo,
             'download_filename' : self.nombre_archivo,          
         }
     #-----------------------------------------------------------------
