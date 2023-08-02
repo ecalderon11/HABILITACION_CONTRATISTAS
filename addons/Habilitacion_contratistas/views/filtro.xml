@@ -3,7 +3,7 @@
         <!-- Filtro de busqueda de municipio -->
         <record model="ir.ui.view" id="view_municipio_filtro">
             <field name="name">municipio.filtro</field>
-            <field name="model">municipio</field>
+            <field name="model">departamento.municipio</field>
             <field name="arch" type="xml">
                 <search string="Municipio">
                     <field name="codigo" string="Codigo" filter_domain="[('codigo', 'ilike', self)]"/>

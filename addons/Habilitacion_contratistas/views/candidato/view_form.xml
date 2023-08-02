@@ -3,7 +3,7 @@
         <!-- Vista de municipio-->
         <record model="ir.ui.view" id="view_municipio_ver_todos">
             <field name="name">municipio.ver.todos</field>
-            <field name="model">municipio</field>
+            <field name="model">departamento.municipio</field>
             <field name="arch" type="xml">
                 <tree create="false">
                     <field name="codigo"/>
@@ -25,33 +25,17 @@
         <!-- Vista del formulario de Incidencia -->
         <record model="ir.ui.view" id="view_incidencia_form">
             <field name="name">incidencia.form</field>
-            <field name="model">incidencia</field>
+            <field name="model">candidato.incidencia</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
                         <group name="tiempo_penalizacion" string="Tiempo de penalización">
-                            <field name="is_incidente" invisible="1"/>
                             <field name="tiempo_penalizacion" required="True"/>
-                            <field name="fec_penalizacion" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
+                            <field name="fecha_alta" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
                         </group>
                         <group name="falta" string="Falta">
                             <field name="razon" required="True"/>
                             <field name="detalle" required="True"/>
-                        </group>
-                    </sheet>
-                </form>
-            </field>
-        </record>
-        <!-- Vista del formulario de Incidencia -->
-        <record model="ir.ui.view" id="view_incidencia_form_alta">
-            <field name="name">incidencia.form.alta</field>
-            <field name="model">incidencia</field>
-            <field name="arch" type="xml">
-                <form>
-                    <sheet>
-                        <group name="falta" string="Falta">
-                            <field name="is_incidente" invisible="1"/>
-                            <field name="detalle" required="True" string="Motivo de la alta"/>
                         </group>
                     </sheet>
                 </form>
@@ -64,9 +48,7 @@
             <field name="arch" type="xml">
                 <form string="Candidato">
                     <header>
-                        <button name="action_crear_incidencia" string="Crear incidencia" type="object" class="oe_highlight"
-                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
-                        <button name="action_dar_de_alta_form" string="Dar de alta" type="object" class="oe_highlight"
+                        <button name="Incidencia_abrir_form" string="Crear incidencia" type="object" class="oe_highlight"
                          groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
                     </header>
                     <sheet>
@@ -88,7 +70,7 @@
                         </div>
                         <group>
                             <group>
-                                <field name="company_id" required="True"/>
+                                <field name="empresa" required="True"/>
                                 <field name="email_1" widget="email"/>
                                 <field name="email_2" widget="email"/>
                                 <field name="telefono" widget="phone"/>
@@ -104,8 +86,8 @@
                                     <group>
                                         <group string="Domicilio">
                                             <field name="direccion"/>
-                                            <field name="departamento_id" options="{'no_open': True}"/>
-                                            <field name="municipio_id" options="{'no_open': True}" domain="[('departamento_id','=',departamento_id)]"/>
+                                            <field name="departamento" options="{'no_open': True}"/>
+                                            <field name="municipio" options="{'no_open': True}" domain="[('departamento','=',departamento)]"/>
                                         </group>
                                         <group string="Estado familiar">
                                             <field name="estado_civil"/>
@@ -130,15 +112,15 @@
                                         </group>
                                         <group string="Estado del proceso">
                                             <field name="estado" readonly="True"/>
-                                            <field name="fecha_hold" readonly="True" attrs="{'invisible': [('estado', '=', 'hold')]}"/>
+                                            <field name="fecha_hold" readonly="True" attrs="{'invisible': [('fecha_hold', '=', False)]}"/>
                                         </group>
                                     </group>
                                 </page>
                                 <page name="incidencias" string="Incidencias">
-                                    <field name="incidencia_id" readonly="True">
+                                    <field name="incidencias" readonly="True">
                                         <tree>
                                             <field name="autor" widget="many2one_avatar_user"/>
-                                            <field name="fec_creacion"/>
+                                            <field name="fecha_creacion"/>
                                             <field name="razon"/>
                                             <field name="tiempo_fecha_penalizacion" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
                                             <field name="detalle"/>

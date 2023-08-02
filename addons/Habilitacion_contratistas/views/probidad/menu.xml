@@ -6,7 +6,7 @@
             <field name="name">Aprobar probidad</field>
             <field name="res_model">solicitud</field>
             <field name="view_mode">tree,form</field>
-            <field name="domain">[('estado','=','providencia')]</field> 
+            <field name="domain">['|',('estado.codigo','=','probidad1'),('estado.codigo','=','probidad2')]</field> 
             <field name="view_ids"
                    eval="[
                             (5, 0, 0),

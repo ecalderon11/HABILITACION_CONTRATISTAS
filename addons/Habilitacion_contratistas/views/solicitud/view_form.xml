@@ -7,14 +7,14 @@
                 <form string="Solicitud">
                     <sheet>
                         <group>
-                            <field name="candidato_id"/>
+                            <field name="candidato"/>
                         </group>
                         <notebook>
                             <page string="Candidato">
-                                <field name="candidato_id" mode="form" options="{'mode': 'readonly'}" />
+                                <field name="candidato" mode="form" options="{'mode': 'readonly'}" />
                             </page>
                             <page name="documento" string="Documentos">
-                                <field name="documentos_ids" readonly="True">
+                                <field name="documentos" readonly="True">
                                     <tree>
                                         <field name="autor" widget="many2one_avatar_user"/>
                                         <field name="fecha_creacion"/>
@@ -23,15 +23,14 @@
                                         <field name="cantidad_rutas"/>
                                     </tree>
                                     <form>
-                                        <field name="rutas_id" readonly="True" edit="False">
+                                        <field name="rutas" readonly="True" edit="False">
                                             <tree>
                                                 <field name="ruta" groups="Habilitacion_contratistas.group_administrador"/>
                                                 <field name="openkm_uid" groups="Habilitacion_contratistas.group_administrador"/>
-                                                <field name="campo"/>
                                                 <field name="nombre_archivo"/>
                                             </tree>
                                             <form>
-                                                <button name="descargar_archivo" type="object" string="Descargar" class="oe_highlight"/>
+                                                <button name="Descargar_archivo" type="object" string="Descargar" class="oe_highlight"/>
                                             </form>
                                         </field>
                                     </form>

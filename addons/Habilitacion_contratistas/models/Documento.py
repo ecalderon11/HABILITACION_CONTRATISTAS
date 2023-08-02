@@ -1,122 +1,146 @@
+from ..code.OKMDocuments import OkmDocument
+from datetime import datetime, timedelta
+from dotenv import load_dotenv
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
 import os
-import base64
-from ..code.OKMDocuments import *
-from ..code.pdf_compress import *
-from datetime import *
-
-
-document_api = OkmDocument('DR002637', '$Abc123+', 'http://10.240.66.28:8080/OpenKM')
-
+#-----------------------------------------------------------------
+#-----------------------------------------------------------------
+env_path = '/mnt/extra-addons/Habilitacion_contratistas/.env'
+load_dotenv(dotenv_path=env_path)
+tmp_folder = os.getenv('TMP_FOLDER')
+document_api = OkmDocument(os.getenv('OPENKM_USER'), os.getenv('OPENKM_PASSWORD'), os.getenv('OPENKM_URL'))
+tiempo_hold = 6
+#-----------------------------------------------------------------
+#-----------------------------------------------------------------
 class Documento(models.Model):
+    """
+        Modelo utilizado para almacenar la información principal de todos los archivos y
+        documentos a subir. Estos actuan como evidencia de la aprobación o rechazo de una
+        solicitud en cualquier estado de esta.
+    """
     _name           = 'documento'
-    _description    = 'Documento de solicitud'
-    solicitud_id    = fields.Many2one('solicitud', 'Solicitud')
-    autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
-    rutas_id        = fields.One2many('ruta', 'documento_id', string='Ruta')
-    estado          = fields.Char(string='Estado', required=True, readonly=True)
+    _description    = 'Documentos de evidencia'
+    autor           = fields.Many2one('res.users', string='Autor', readonly=True)
+    estado          = fields.Many2one('solicitud.estado')
+    solicitud       = fields.Many2one('solicitud', string='Solicitud')
+    rutas           = fields.One2many('documento.ruta', 'documento')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
-    fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True, default=fields.Datetime.now)
+    fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True)
     cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
-    
-    @api.depends('rutas_id')
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    @api.depends('rutas')
     def _compute_cantidad_rutas(self):
+        """
+            Método que calcula la cantidad de rutas creadas (archivos subidos)
+        """
         for documento in self:
-            documento.cantidad_rutas = len(documento.rutas_id)
-
-    def action_subir_archivo(self):
-        self.ensure_one()
+            documento.cantidad_rutas = len(documento.rutas)
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Subir_archivo_generico(self):
+        """
+            Método que abre un form del modelo Ruta para subir un archivo.
+        """
         view_id = self.env.ref('Habilitacion_contratistas.view_ruta_form').id
-        if not view_id:
-            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
         return {
-            'type': 'ir.actions.act_window',
-            'name': 'Subir archivo',
-            'res_model': 'ruta',
-            'view_mode': 'form',
-            'view_id': view_id,
-            'target': 'new',
-            'context': {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Subir archivo',
+            'res_model' : 'documento.ruta',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'target'    : 'new',
+            'context'   : {
                 'default_documento_id': self.id,
             },
         }
-
-    def subir_cv(self):
-        self.ensure_one()
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Subir_archivo_CV(self):
+        """
+            Método para subir específicamente un CV en el apartado de contratista
+            al momento de realizar su solicitud de un nuevo candidato.
+        """
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
-        if not view_id:
-            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
-        existe_cv = self.rutas_id.filtered(lambda ruta: ruta.campo == 'CV')
+        # Verifica si ya se ha subido un CV antes, si es así abre un form con la 
+        # información de este CV.
+        existe_cv = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'CV')
         if existe_cv:
             return {
-                'type': 'ir.actions.act_window',
-                'name': 'Subir archivo',
-                'res_model': 'ruta',
-                'view_mode': 'form',
-                'view_id': view_id,
-                'res_id': existe_cv.id,
-                'target': 'new',
+                'type'      : 'ir.actions.act_window',
+                'name'      : 'Subir CV',
+                'res_model' : 'documento.ruta',
+                'res_id'    :  existe_cv.id,
+                'view_id'   :  view_id,
+                'view_mode' : 'form',
+                'target'    : 'new',
             }
-        self.descripcion = "Documentos personales"
+        # Si no se ha subido un CV crea un nuevo form del modelo Ruta.
         return {
-            'type': 'ir.actions.act_window',
-            'name': 'Subir archivo',
-            'res_model': 'ruta',
-            'view_mode': 'form',
-            'view_id': view_id,
-            'target': 'new',
-            'context': {
-                'default_documento_id': self.id,
-                'default_campo': 'CV',
-                'default_campo_contrat': 'CV'
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Subir cv',
+            'res_model' : 'documento.ruta',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'target'    : 'new',
+            'context'   : {
+                'default_documento'     : self.id,
+                'default_cat_archivo'   : 'CV',
+                'default_nombre_archivo': 'CV'
             },
         }
-    
-    def subir_dpi(self):
-        self.ensure_one()
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Subir_archivo_DPI(self):
+        """
+            Método para subir específicamente un DPI en el apartado de contratista
+            al momento de realizar su solicitud de un nuevo candidato.
+        """
         view_id = self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv_ruta').id
-        if not view_id:
-            raise ValidationError("Vista no encontrada. Comuníquese con el administrador.")
-        existe_dpi = self.rutas_id.filtered(lambda ruta: ruta.campo == 'DPI')
+        # Verifica si ya se ha subido un DPI antes, si es así abre un form con la 
+        # información de este DPI.
+        existe_dpi = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'DPI')
         if existe_dpi:
             return {
-                'type': 'ir.actions.act_window',
-                'name': 'Subir archivo',
-                'res_model': 'ruta',
-                'view_mode': 'form',
-                'view_id': view_id,
-                'res_id': existe_dpi.id,
-                'target': 'new',
+                'type'      : 'ir.actions.act_window',
+                'name'      : 'Subir DPI',
+                'res_model' : 'documento.ruta',
+                'res_id'    : existe_dpi.id,
+                'view_id'   : view_id,
+                'view_mode' : 'form',
+                'target'    : 'new',
             }
-        self.descripcion = "Documentos personales"
+        # Si no se ha subido un CV crea un nuevo form del modelo Ruta.
         return {
-            'type': 'ir.actions.act_window',
-            'name': 'Subir archivo',
-            'res_model': 'ruta',
-            'view_mode': 'form',
-            'view_id': view_id,
-            'target': 'new',
-            'context': {
-                'default_documento_id': self.id,
-                'default_campo': 'DPI',
-                'default_campo_contrat': 'DPI'
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Subir DPI',
+            'res_model' : 'documento.ruta',
+            'view_mode' : 'form',
+            'view_id'   : view_id,
+            'target'    : 'new',
+            'context'   : {
+                'default_documento'     : self.id,
+                'default_cat_archivo'   : 'DPI',
+                'default_nombre_archivo': 'DPI'
             },
         }
-    
-    def guardar_documento(self, rutas_id, solicitud_id):
-        for ruta in rutas_id:
-            #Los archivos estan en /mnt/extra-addons/Habilitacion_contratistas/tmp/
-            #Su nombre esta en ruta.nombre_archivo
-            path_src_file = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/' + ruta.nombre_archivo 
-            path_dst = solicitud_id.path_folder
-            uuid_file = document_api.uploadDocument(path_src_file, path_dst, ruta.nombre_archivo )
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Guardar_documento(self, rutas, solicitud):
+        """
+            Método para guardar documentos que se encuentran en /tmp/ 
+            en OpenKM y eliminarlos de /tmp/ 
+        """
+        # Guardar documentos del archivo /tmp/ en OpenKM
+        for ruta in rutas:
+            path_dst    = solicitud.path_folder
+            uuid_file   = document_api.uploadDocument(tmp_folder + ruta.nombre_archivo, path_dst, ruta.nombre_archivo )
             ruta.write({
-                #AQUI SOBREESCRIBIR LOS CAMPOS
-                'ruta': path_dst + ruta.nombre_archivo,
-                'openkm_uid': uuid_file
+                'ruta'    : path_dst + ruta.nombre_archivo,
+                'openkm_uid'        : uuid_file
             })
-        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/'
+        # Eliminar archivos de /tmp/
         for filename in os.listdir(tmp_folder):
             file_path = os.path.join(tmp_folder, filename)
             try:
@@ -124,131 +148,125 @@ class Documento(models.Model):
                     os.remove(file_path)
             except Exception as e:
                 pass
-    
-    def guardar_documento_aprobar(self):
-        self.guardar_documento(self.rutas_id, self.solicitud_id)
-        if self.estado == 'providencia':
-            self.solicitud_id.estado = 'finalizada'
-            self.solicitud_id.apr_provid = self.env.user
-            self.solicitud_id.candidato_id.estado = 'activo'
-            self.solicitud_id.fecha_fin_solic = datetime.now()
-        return {
-                'type': 'ir.actions.client',
-                'tag': 'display_notification',
-                'params': {
-                    'title': 'Documentos guardados',
-                    'message': 'Los documentos han sido guardados con éxito.',
-                    'sticky': False
-                }
-            }
-    
-    def guardar_documento_contratista(self):
-        existe_cv = self.rutas_id.filtered(lambda ruta: ruta.campo == 'CV')
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Contratista_aprobar_solicitud(self):
+        """
+            Método para aprobar la solicitud desde el lado del contratista
+            verificando la existencia de los documentos CV y DPI
+        """
+        # Verificar la existencia del documento CV
+        existe_cv = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'CV')
         if not existe_cv or not existe_cv.nombre_archivo:
             return {
-                    'type': 'ir.actions.client',
-                    'tag': 'display_notification',
+                    'type'  : 'ir.actions.client',
+                    'tag'   : 'display_notification',
                     'params': {
-                        'title': 'Error en CV',
-                        'message': 'Por favor suba un CV válido.',
-                        'sticky': False
+                        'sticky'    : False,
+                        'title'     : 'Error en CV',
+                        'message'   : 'Por favor suba un CV válido.',
                     }
                 }
-        existe_dpi = self.rutas_id.filtered(lambda ruta: ruta.campo == 'DPI')
+        # Verificar la existencia del documento DPI
+        existe_dpi = self.rutas.filtered(lambda ruta: ruta.cat_archivo == 'DPI')
         if not existe_dpi or not existe_dpi.nombre_archivo:
             return {
-                    'type': 'ir.actions.client',
-                    'tag': 'display_notification',
+                    'type'  : 'ir.actions.client',
+                    'tag'   : 'display_notification',
                     'params': {
-                        'title': 'Error en DPI',
-                        'message': 'Por favor suba un documento de DPI válido.',
-                        'sticky': False
+                        'sticky'    : False,
+                        'title'     : 'Error en DPI',
+                        'message'   : 'Por favor suba un documento de DPI válido.',
                     }
                 }
-
-        self.guardar_documento(self.rutas_id, self.solicitud_id)
-        self.solicitud_id.estado = 'autorizacion'
-        candidato = self.env['candidato'].search([('dpi', '=', self.solicitud_id.dpi_search)])
+        # Crea la carpeta en OpenKM 
+        self.solicitud.write({
+            'path_folder'   : document_api.create_new_folder_request(
+                                    datetime.now().year, 
+                                    datetime.now().month, 
+                                    datetime.now().day,
+                                    'SOLI'+str(self.solicitud.id)+'-'+ self.solicitud.dpi_search
+                                ),
+        })
+        # Inicia el registro de tiempo para el gestor
+        estado  = self.env['solicitud.estado'].search([('codigo', '=', 'gestor')]) 
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'solicitud'     : self.solicitud.id,
+        })
+        # Guarda los documentos subidos en OpenKM
+        self.Guardar_documento(self.rutas, self.solicitud)
+        # Actualiza los datos de candidato
+        candidato = self.env['candidato'].search([('dpi', '=', self.solicitud.dpi_search)])
         candidato.write({
-            'estado': 'en_proceso',
-            'fecha_ingreso': datetime.now()
+            'estado'        : 'en_proceso',
+            'fecha_ingreso' : datetime.now()
         })
-        self.solicitud_id.write({
-            'candidato_id': candidato,
-            'estado': 'autorizacion',
-            'fecha_solicitud': datetime.now()
+        # Actualiza los datos de solicitud
+        self.solicitud.write({
+            'estado'            : estado,
+            'candidato'         : candidato,
+            'fecha_solicitud'   : datetime.now(),
+            'contratista'       : self.env.user
         })
+        # Regresa un mensaje de éxito
         return {
-                'type': 'ir.actions.client',
-                'tag': 'display_notification',
+                'type'  : 'ir.actions.client',
+                'tag'   : 'display_notification',
                 'params': {
-                    'title': 'Candidato solicitado',
-                    'message': 'El candidato ha sido solicitado con éxito.',
-                    'sticky': False
+                    'sticky'    : False,
+                    'title'     : 'Candidato solicitado',
+                    'message'   : 'El candidato ha sido solicitado con éxito.',
                 }
             }
-    
-    def guardar_documento_rechazar(self):
-        self.guardar_documento(self.rutas_id, self.solicitud_id)
-        if self.estado == 'autorizacion':
-            self.solicitud_id.estado = 'rechazada'
-            self.solicitud_id.apr_gestor = self.env.user
-            self.solicitud_id.candidato_id.estado = 'activo'
-        elif self.estado == 'providencia':
-            self.solicitud_id.estado = 'rechazada'
-            self.solicitud_id.apr_provid = self.env.user
-            self.solicitud_id.candidato_id.estado = 'hold'
-            self.solicitud_id.fecha_hold = datetime.now() + timedelta(6 * 30)
-        self.solicitud_id.fecha_fin_solic = datetime.now()
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Generico_aprobar_solicitud(self):
+        """
+            Método para cambiar el estado de la solicitud actual al 
+            siguiente paso y actualizar los datos de la solicitud así como 
+            crear un nuevo registro de tipo solicitud.tiempos
+        """
+        self.Guardar_documento(self.rutas, self.solicitud)
+        # Pasar del estado actual al siguiente
+        if self.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
+            self.solicitud.Cambiar_a_siguiente_tiempo('final')
+            self.solicitud.candidato.estado = 'activo'
+        # Regresa un pop-up indicando el éxito de la solicitud
         return {
-                'type': 'ir.actions.client',
-                'tag': 'display_notification',
+                'type'  : 'ir.actions.client',
+                'tag'   : 'display_notification',
                 'params': {
-                    'title': 'Candidato rechazado',
-                    'message': 'El candidato ha sido rechazado con éxito.',
-                    'sticky': False
+                    'sticky'    :  False,
+                    'title'     : 'Solicitud aprobada',
+                    'message'   : 'Los documentos han sido guardados y la solicitud ha sido aprobada con éxito.',
                 }
             }
-
-
-class Ruta(models.Model):
-    _name           = 'ruta'
-    _description    = 'Rutas de documentos'
-    documento_id    = fields.Many2one('documento', 'Documento')
-    archivo         = fields.Binary(string='Archivo', required=True)
-    ruta            = fields.Char(string='Ruta')
-    openkm_uid      = fields.Char(string='OpenKM UID')
-    campo           = fields.Char(string='Campo', help='Nombre del archivo.')
-    campo_contrat   = fields.Char(string='Campo', help='Nombre del archivo.', readonly=True)
-    nombre_archivo  = fields.Char(string='Nombre del archivo')
-
-    @api.model
-    def create(self, vals):
-        tmp_folder = '/mnt/extra-addons/Habilitacion_contratistas/static/tmp/'
-        if not os.path.exists(tmp_folder):
-            os.makedirs(tmp_folder)
-        record = super(Ruta, self).create(vals)
-        if not record.documento_id.descripcion:
-            raise ValidationError("Ingrese primero una descripción.")
-        if not vals['campo']:
-            raise ValidationError("Ingrese un nombre para identificar al archivo.")
-        record.nombre_archivo = record.documento_id.descripcion + ' - '+ vals['campo'] + '.pdf'
-        file_path = os.path.join(tmp_folder, record.nombre_archivo)
-        with open(file_path, 'wb') as file:
-            file.write(base64.b64decode(vals["archivo"]))
-        compress_pdf(file_path)
-        record.archivo = False
-        return record
-    
-    def descargar_archivo(self):
-        tmp_folder = '/Habilitacion_contratistas/static/tmp/'
-        #Codigo para descargar
-        document_api.getDocument(self.openkm_uid, self.nombre_archivo)
-        return {             
-            'type': 'ir.actions.act_url',             
-            'url': tmp_folder + self.nombre_archivo,             
-            'target': 'new',             
-            'download_filename': self.nombre_archivo,         
-        }
-    
-       
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Generico_rechazar_solicitud(self):
+        """
+            Método para rechazar la solicitud actual al y actualizar los 
+            datos de la solicitud.
+        """
+        # Guardar los documentos subidos en OpenKM
+        self.Guardar_documento(self.rutas, self.solicitud)
+        # Pasar del estado actual al rechazado
+        self.solicitud.Cambiar_a_siguiente_tiempo('rechazo')
+        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
+        # a su siguiente proceso
+        self.solicitud.candidato.estado = 'hold'
+        self.solicitud.candidato.fecha_hold = datetime.now() + timedelta(tiempo_hold * 30)
+        # Regresar un pop-up indicando que la solicitud ha sido rechazada
+        return {
+                'type'  : 'ir.actions.client',
+                'tag'   : 'display_notification',
+                'params': {
+                    'sticky'    :  False,
+                    'title'     : 'Candidato rechazado',
+                    'message'   : 'El candidato ha sido rechazado con éxito.',
+                }
+            }
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------

@@ -1,0 +1,7 @@
+"id","codigo","estado","estado_detalle"
+estado_1,"final","Final","Solicitud finalizada"
+estado_2,"rechazo","Rechazo","Solicitud rechazada"
+estado_3,"busqueda","Busqueda","Buscado"
+estado_4,"gestor","Gestor","En espera de autorización por parte del gestor"
+estado_5,"probidad1","Probidad","En prueba de probidad (Pendiente de programación)"
+estado_6,"probidad2","Probidad","En prueba de probidad (Prueba programada)"
