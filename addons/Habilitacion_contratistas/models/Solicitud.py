@@ -1,6 +1,6 @@
 from ..code.OKMDocuments import OkmDocument
 from ..code.Verificacion import NumberIs
-from datetime import datetime
+from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
@@ -31,21 +31,23 @@ class Solicitud(models.Model):
     dpi_search      = fields.Char(string='DPI')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
-    fecha_probidad  = fields.Datetime(string='Fecha de prueba probidad', readonly=True)
+    fecha_probidad  = fields.Datetime(string='Fecha de prueba probidad')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    @api.model
     def write(self, vals):
         # Verificar si lo que se intenta editar es la fecha programada para la prueba
         # de probidad
         if 'fecha_probidad' in vals:
-            fecha = datetime.strptime(vals['fecha_probidad'].split()[0], '%Y-%m-%d')
-            if fecha < datetime.now():
-                raise ValidationError("La fecha debe ser mayor que la fecha actual.")
+            fecha = datetime.strptime(vals['fecha_probidad'], '%Y-%m-%d %H:%M:%S') - timedelta(hours=6)
+            now = datetime.now()
+            if fecha < now:
+                raise ValidationError("La fecha programada debe ser mayor a la fecha actual.")
+            if fecha.date() == now.date() and fecha.time() < now.time():
+                raise ValidationError("La hora programada debe de ser posterior a la actual.")
             # Pasar del estado actual a Probidad programada
-            self.Cambiar_a_siguiente_tiempo('estado_6')
+            self.Cambiar_a_siguiente_tiempo('probidad2')
         return super(Solicitud, self).write(vals)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -273,10 +275,10 @@ class Solicitud(models.Model):
         solicitud_tiempo.fecha_fin  = datetime.now()
         solicitud_tiempo.autor      = self.env.user
         # Inicia el registro del tiempo para la siguiente fase
-        estado      = self.env['solicitud.estado'].search([('codigo', '=', codigo)]).id
+        estado      = self.env['solicitud.estado'].search([('codigo', '=', codigo)])
         self.estado = estado
         self.env['solicitud.tiempos'].create({
-            'estado'        : estado,
+            'estado'        : estado.id,
             'fecha_inicio'  : datetime.now(),
             'solicitud'     : self.id,
         })

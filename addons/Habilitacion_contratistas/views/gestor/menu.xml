@@ -6,7 +6,7 @@
             <field name="name">Autorizar candidato</field>
             <field name="res_model">solicitud</field>
             <field name="view_mode">tree,form</field>
-            <field name="domain">[('estado','=','autorizacion')]</field> 
+            <field name="domain">[('estado.codigo','=','gestor')]</field> 
             <field name="view_ids"
                    eval="[
                             (5, 0, 0),

@@ -137,7 +137,7 @@ class Documento(models.Model):
             path_dst    = solicitud.path_folder
             uuid_file   = document_api.uploadDocument(tmp_folder + ruta.nombre_archivo, path_dst, ruta.nombre_archivo )
             ruta.write({
-                'documento.ruta'    : path_dst + ruta.nombre_archivo,
+                'ruta'    : path_dst + ruta.nombre_archivo,
                 'openkm_uid'        : uuid_file
             })
         # Eliminar archivos de /tmp/
@@ -191,7 +191,7 @@ class Documento(models.Model):
         # Inicia el registro de tiempo para el gestor
         estado  = self.env['solicitud.estado'].search([('codigo', '=', 'gestor')]) 
         self.env['solicitud.tiempos'].create({
-            'estado'        : estado,
+            'estado'        : estado.id,
             'fecha_inicio'  : datetime.now(),
             'solicitud'     : self.solicitud.id,
         })
@@ -230,8 +230,8 @@ class Documento(models.Model):
         """
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al siguiente
-        if self.estado.codigo == 'estado_6':     # Estado de probidad programada -> Finalizado
-            self.solicitud.Cambiar_a_siguiente_tiempo(self.solicitud, 'final')
+        if self.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
+            self.solicitud.Cambiar_a_siguiente_tiempo('final')
             self.solicitud.candidato.estado = 'activo'
         # Regresa un pop-up indicando el éxito de la solicitud
         return {

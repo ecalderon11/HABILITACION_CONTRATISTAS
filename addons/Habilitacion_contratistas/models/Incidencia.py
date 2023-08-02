@@ -65,7 +65,7 @@ class Incidencia(models.Model):
             solicitud_tiempo.fecha_fin  = datetime.now()
             solicitud_tiempo.autor      = self.env.user
             # Actualiza la solicitud actual para terminarla y marcarla como "Rechazada"
-            solicitud.estado            = self.env['solicitud.estado'].search([('codigo', '=', 'rechazo')])  
+            solicitud.estado            = self.env['solicitud.estado'].search([('codigo', '=', 'rechazo')]).id 
             solicitud.fecha_fin_solic   = datetime.now()
         return incidencia
     #-----------------------------------------------------------------

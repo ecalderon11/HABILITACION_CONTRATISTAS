@@ -8,7 +8,20 @@
             <field name="view_mode">form</field>
             <field name="view_id" ref="view_contratista_buscar_candidatos"/>
         </record>
-        <record model="ir.actions.act_window" id="action_contratista_ver_solicitudes">
+        <record model="ir.actions.act_window" id="action_contratista_ver_solicitudes_realizadas">
+            <field name="name">Log de solicitudes</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('candidato','!=',False),('contratista','=',uid)]</field> 
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_contratista_ver_solicitudes')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
+                        ]"
+            />
+        </record>
+        <record model="ir.actions.act_window" id="action_contratista_ver_solicitudes_todas">
             <field name="name">Log de solicitudes</field>
             <field name="res_model">solicitud</field>
             <field name="view_mode">tree,form</field>
@@ -31,10 +44,15 @@
                     parent="menu_contratista" 
                     action="action_contratista_buscar_candidatos"
                     groups="group_administrador,group_contratista"/>
-        <menuitem   id="menu_contratista_ver_solicitudes" 
+        <menuitem   id="menu_contratista_ver_solicitudes_realizadas" 
                     name="Ver solicitudes" 
                     parent="menu_contratista" 
-                    action="action_contratista_ver_solicitudes"
-                    groups="group_administrador,group_rrhh"/>
+                    action="action_contratista_ver_solicitudes_realizadas"
+                    groups="group_contratista"/>
+        <menuitem   id="menu_contratista_ver_solicitudes_todas" 
+                    name="Ver solicitudes" 
+                    parent="menu_contratista" 
+                    action="action_contratista_ver_solicitudes_todas"
+                    groups="group_administrador"/>
     </data>
 </odoo>
