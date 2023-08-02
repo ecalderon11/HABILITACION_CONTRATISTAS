@@ -34,7 +34,7 @@ class Candidato(models.Model):
     usuario         = fields.Char(string='Usuario', help='Usuario asociado al candidato.')
     fecha_egreso    = fields.Date(string='Fecha egreso', help='Fecha de egreso de solicitud.')
     fecha_ingreso   = fields.Date(string='Fecha ingreso', help='Fecha de ingreso de solicitud.')
-    fecha_hold      = fields.Date(string='Fecha de finalización de espera por prueba de probidad fallida', readonly=True, help='Fecha acordada al fallar una probidad e iniciar el periodo de espera de 6 meses.')
+    fecha_hold      = fields.Date(string='Fecha de finalización de espera por proceso rechazado', readonly=True, help='Fecha en la cual el candidato puede volver a intentar un proceso de reclutamiento.')
     fecha_modif     = fields.Date(string='Fecha de actualización de datos', readonly=True, help='Fecha de modificación de datos del candidato.')
     fecha_nac       = fields.Date(string='Fecha de nacimiento', required=True, help='Fecha de nacimiento del candidato.')
     foto            = fields.Image(string='Fotografia', max_width=500, max_height=500, help='Foto más reciente del candidato.')
@@ -176,6 +176,25 @@ class Candidato(models.Model):
         if not recs:
             recs = self.search([('dpi_formatted', operator, name)] + args, limit=limit)
         return recs.getFullName(name)
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def write(self, vals):
+        """
+            Método sobreescrito (@override) que se ejecuta cada vez que se 
+            actualiza un registro de tipo Candidato, este método se está modificando
+            para que al actualizar el modelo Candidato cree un nuevo registro en 
+            el modelo Candidato Historico
+        """
+        # Escribe los cambios de Candidato
+        res = super(Candidato, self).write(vals)
+        # Obtiene la solicitud actual del candidato (si es que existe)
+        solicitud_actual = self.solicitudes.filtered(
+            lambda solicitud: solicitud.estado.codigo not in ['rechazo', 'final', 'busqueda']
+        )
+        if solicitud_actual:
+            # Llama el método para crear el registro de tipo Candidato historico
+            solicitud_actual._compute_candidato_hist()
+        return res
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def getFullName(self, name):

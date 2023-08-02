@@ -36,6 +36,90 @@
                                     </form>
                                 </field>
                             </page>
+                            <page name="historial" string="Historial del candidato" groups="Habilitacion_contratistas.group_administrador">
+                                <field name="candidato_hist" readonly="True">
+                                    <tree>
+                                        <field name="fecha_modif"/>
+                                        <field name="dpi_formatted"/>
+                                        <field name="nombre"/>
+                                        <field name="apellido_1"/>
+                                        <field name="estado_solicit"/>
+                                    </tree>
+                                    <form readonly="True">
+                                        <sheet>
+                                            <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
+                                            <div class="oe_title">
+                                                <b>Nombre:</b> 
+                                                <h1>
+                                                    <field name="nombre" placeholder="Nombre del candidato" required="True"/>
+                                                </h1>
+                                                <b>Primer apellido: </b> 
+                                                <h2>
+                                                    <field name="apellido_1" placeholder="Primer apellido"/>
+                                                </h2>
+                                                <b>Segundo apellido: </b> 
+                                                <h2>
+                                                    <field name="apellido_2" placeholder="Segundo apellido"/>
+                                                </h2>
+                                                <hr size="2px"/>
+                                            </div>
+                                            <group>
+                                                <group>
+                                                    <field name="empresa" required="True"/>
+                                                    <field name="email_1" widget="email"/>
+                                                    <field name="email_2" widget="email"/>
+                                                    <field name="telefono" widget="phone"/>
+                                                </group>
+                                                <group>
+                                                    <field name="dpi" required="True"/>
+                                                    <field name="usuario"/>
+                                                    <field name="pasaporte"/>
+                                                    <field name="fecha_nac"/>
+                                                </group>
+                                                <notebook>
+                                                    <page name="personal_information" string="Información personal">
+                                                        <group>
+                                                            <group string="Domicilio">
+                                                                <field name="direccion"/>
+                                                                <field name="departamento" options="{'no_open': True}"/>
+                                                                <field name="municipio" options="{'no_open': True}" domain="[('departamento','=',departamento)]"/>
+                                                                <field name="departamento_ex" options="{'no_open': True}"/>
+                                                                <field name="municipio_ex" options="{'no_open': True}" domain="[('departamento','=',departamento)]"/>
+                                                            </group>
+                                                            <group string="Estado familiar">
+                                                                <field name="estado_civil"/>
+                                                                <field name="cantidad_hijos"/>
+                                                            </group>
+                                                            <group string="Educación">
+                                                                <field name="nivel_estudio"/>
+                                                                <field name="ocupacion"/>
+                                                            </group>
+                                                            <group string="Emergencia">
+                                                                <field name="tipo_sangre"/>
+                                                                <field name="emerg_nombre"/>
+                                                                <field name="emerg_telefono" widget="phone"/>
+                                                            </group>
+                                                        </group>
+                                                    </page>
+                                                    <page name="personal_information" string="Información del proceso actual">
+                                                        <group>
+                                                            <group string="Fechas">
+                                                                <field name="fecha_ingreso" readonly="True"/>
+                                                                <field name="fecha_egreso" readonly="True"/>
+                                                            </group>
+                                                            <group string="Estado del proceso">
+                                                                <field name="estado" readonly="True"/>
+                                                                <field name="fecha_hold" readonly="True" attrs="{'invisible': [('fecha_hold', '=', False)]}"/>
+                                                            </group>
+                                                        </group>
+                                                    </page>
+                                                </notebook>
+                                            </group>
+                                        </sheet>
+
+                                    </form>
+                                </field>
+                            </page>
                         </notebook>
                     </sheet>
                 </form>

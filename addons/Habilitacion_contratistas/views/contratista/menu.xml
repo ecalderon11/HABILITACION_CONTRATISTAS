@@ -21,19 +21,6 @@
                         ]"
             />
         </record>
-        <record model="ir.actions.act_window" id="action_contratista_ver_solicitudes_todas">
-            <field name="name">Log de solicitudes</field>
-            <field name="res_model">solicitud</field>
-            <field name="view_mode">tree,form</field>
-            <field name="domain">[('candidato','!=',False)]</field> 
-            <field name="view_ids"
-                   eval="[
-                            (5, 0, 0),
-                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_contratista_ver_solicitudes')}),
-                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
-                        ]"
-            />
-        </record>
 
         <!-- Barra para contratista -->
         <menuitem   id="menu_contratista" 
@@ -49,10 +36,5 @@
                     parent="menu_contratista" 
                     action="action_contratista_ver_solicitudes_realizadas"
                     groups="group_contratista"/>
-        <menuitem   id="menu_contratista_ver_solicitudes_todas" 
-                    name="Ver solicitudes" 
-                    parent="menu_contratista" 
-                    action="action_contratista_ver_solicitudes_todas"
-                    groups="group_administrador"/>
     </data>
 </odoo>

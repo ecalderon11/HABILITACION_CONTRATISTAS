@@ -2,6 +2,19 @@
 <odoo>
     <data>
         <!-- Menu para candidato -->
+        <record model="ir.actions.act_window" id="action_candidato_ver_solicitudes">
+            <field name="name">Log de solicitudes</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('candidato','!=',False)]</field> 
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_candidato_ver_solicitudes')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
+                        ]"
+            />
+        </record>
         <record model="ir.actions.act_window" id="action_candidato_ver_todos">
             <field name="name">Ver Candidatos</field>
             <field name="res_model">candidato</field>
@@ -19,6 +32,11 @@
         <menuitem   id="menu_candidato" 
                     name="Candidato" 
                     parent="menu_principal"
+                    groups="group_administrador"/>
+        <menuitem   id="menu_candidato_ver_solicitudes" 
+                    name="Ver solicitudes" 
+                    parent="menu_candidato" 
+                    action="action_candidato_ver_solicitudes"
                     groups="group_administrador"/>
         <menuitem   id="menu_candidato_todos" 
                     name="Ver todos" 
