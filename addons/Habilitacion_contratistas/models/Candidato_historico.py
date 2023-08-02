@@ -8,6 +8,7 @@ class Candidato(models.Model):
     """
     _name           = 'candidato.historico'
     _description    = 'Registro historico de candidato en solicitud'
+    autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     departamento    = fields.Many2one('departamento', 'Departamento')
     departamento_ex = fields.Many2one('departamento', string='Departamento de origen')
     empresa         = fields.Many2one('res.company', string='Empresa')

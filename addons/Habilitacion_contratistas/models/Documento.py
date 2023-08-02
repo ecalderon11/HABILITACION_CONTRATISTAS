@@ -20,12 +20,12 @@ class Documento(models.Model):
     """
     _name           = 'documento'
     _description    = 'Documentos de evidencia'
-    autor           = fields.Many2one('res.users', string='Autor', readonly=True)
+    autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     estado          = fields.Many2one('solicitud.estado')
     solicitud       = fields.Many2one('solicitud', string='Solicitud')
     rutas           = fields.One2many('documento.ruta', 'documento')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
-    fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True)
+    fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True, default=fields.Datetime.now)
     cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
