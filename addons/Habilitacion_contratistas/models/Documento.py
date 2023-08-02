@@ -230,9 +230,10 @@ class Documento(models.Model):
         """
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al siguiente
-        if self.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
+        if self.solicitud.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
             self.solicitud.Cambiar_a_siguiente_tiempo('final')
             self.solicitud.candidato.estado = 'activo'
+            self.solicitud.fecha_fin_solic  = datetime.now()
         # Regresa un pop-up indicando el éxito de la solicitud
         return {
                 'type'  : 'ir.actions.client',

@@ -285,7 +285,7 @@ class Solicitud(models.Model):
             'target'    : 'current',
             'view_id'   : view_id,
             'context'   : {
-                'default_estado'    : self.estado,
+                'default_estado'    : self.estado.id,
                 'default_solicitud' : self.id
             }
         } 
@@ -305,7 +305,7 @@ class Solicitud(models.Model):
             'target'    : 'current',
             'view_id'   :  view_id,
             'context'   : {
-                'default_estado'    : self.estado,
+                'default_estado'    : self.estado.id,
                 'default_solicitud' : self.id
             }
         } 
