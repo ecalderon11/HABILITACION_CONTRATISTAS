@@ -1,6 +1,6 @@
 from ..code.OKMDocuments import OkmDocument
 from ..code.Verificacion import NumberIs
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from dotenv import load_dotenv
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
@@ -26,6 +26,7 @@ class Solicitud(models.Model):
     candidato       = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', 'Contratista')
     estado          = fields.Many2one('solicitud.estado', readonly=True)
+    candidato_hist  = fields.One2many('candidato.historico', 'solicitud', compute='_compute_candidato_hist', store=True)
     documentos      = fields.One2many('documento', 'solicitud', string='Documentos')
     tiempos         = fields.One2many('solicitud.tiempos', 'solicitud')
     dpi_search      = fields.Char(string='DPI')
@@ -34,6 +35,46 @@ class Solicitud(models.Model):
     fecha_probidad  = fields.Datetime(string='Fecha de prueba probidad')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True)
     #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    @api.depends('candidato')
+    def _compute_candidato_hist(self):
+        if self.candidato:
+            candidato_hist = {
+                'departamento'      : self.candidato.departamento,
+                'departamento_ex'   : self.candidato.departamento_ex,
+                'empresa'           : self.candidato.empresa,
+                'municipio'         : self.candidato.municipio,
+                'municipio_ex'      : self.candidato.municipio_ex,
+                'apellido_1'        : self.candidato.apellido_1,
+                'apellido_2'        : self.candidato.apellido_2,
+                'direccion'         : self.candidato.direccion,
+                'dpi'               : self.candidato.dpi,
+                'dpi_formatted'     : self.candidato.dpi_formatted,
+                'dpi_search'        : self.candidato.dpi_search,
+                'email_1'           : self.candidato.email_1,
+                'email_2'           : self.candidato.email_2,
+                'emerg_nombre'      : self.candidato.emerg_nombre,
+                'emerg_telefono'    : self.candidato.emerg_telefono,
+                'nombre'            : self.candidato.nombre,
+                'ocupacion'         : self.candidato.ocupacion,
+                'pasaporte'         : self.candidato.pasaporte,
+                'telefono'          : self.candidato.telefono,
+                'usuario'           : self.candidato.usuario,
+                'fecha_egreso'      : self.candidato.fecha_egreso,
+                'fecha_ingreso'     : self.candidato.fecha_ingreso,
+                'fecha_hold'        : self.candidato.fecha_hold,
+                'fecha_modif'       : date.now(),
+                'fecha_nac'         : self.candidato.fecha_nac,
+                'foto'              : self.candidato.foto,
+                'cantidad_hijos'    : self.candidato.cantidad_hijos,
+                'estado'            : self.candidato.estado,
+                'estado_civil'      : self.candidato.estado_civil,
+                'genero'            : self.candidato.genero,
+                'nivel_estudio'     : self.candidato.nivel_estudio,
+                'tipo_sangre'       : self.candidato.tipo_sangre,
+            }
+            self.copia_actual_candidato = [(0, 0, candidato_hist)]
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def write(self, vals):

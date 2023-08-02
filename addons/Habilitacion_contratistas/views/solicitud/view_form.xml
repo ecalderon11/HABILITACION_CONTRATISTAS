@@ -36,6 +36,17 @@
                                     </form>
                                 </field>
                             </page>
+                            <page name="historial" string="Historial del candidato" groups="Habilitacion_contratistas.group_administrador">
+                                <field name="candidato_hist" readonly="True">
+                                    <tree>
+                                        <field name="fecha_modif"/>
+                                        <field name="dpi_formatted"/>
+                                        <field name="nombre"/>
+                                        <field name="apellido_1"/>
+                                        <field name="email_1"/>
+                                    </tree>
+                                </field>
+                            </page>
                         </notebook>
                     </sheet>
                 </form>

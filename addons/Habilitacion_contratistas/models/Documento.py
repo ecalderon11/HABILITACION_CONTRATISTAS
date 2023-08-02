@@ -259,7 +259,8 @@ class Documento(models.Model):
         self.solicitud.candidato.estado = 'hold'
         # Establecer el tiempo de 'hold'
         meses_hold = self.env['ir.config_parameter'].sudo().get_param('Habilitacion_contratistas.meses_hold', default='6')
-        self.solicitud.candidato.fecha_hold = datetime.now() + timedelta(int(meses_hold) * 30)
+        self.solicitud.candidato.fecha_fin_solic    = datetime.now()
+        self.solicitud.candidato.fecha_hold         = datetime.now() + timedelta(int(meses_hold) * 30)
         # Regresar un pop-up indicando que la solicitud ha sido rechazada
         return {
                 'type'  : 'ir.actions.client',

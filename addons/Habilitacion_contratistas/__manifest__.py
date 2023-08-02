@@ -19,6 +19,7 @@
         'views/menu_principal.xml',
         'views/filtro.xml',
 
+        'views/candidato/view_ver_solicitudes.xml',
         'views/candidato/view_ver_todos.xml',
         'views/candidato/view_form.xml',
         'views/candidato/menu.xml',

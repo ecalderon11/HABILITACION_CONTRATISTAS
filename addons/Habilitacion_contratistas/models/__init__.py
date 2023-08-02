@@ -1,3 +1,4 @@
+from . import Candidato_historico
 from . import Candidato
 from . import Departamento
 from . import Documento
