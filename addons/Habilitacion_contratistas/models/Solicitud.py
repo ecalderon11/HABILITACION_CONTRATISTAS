@@ -1,6 +1,6 @@
 from ..code.OKMDocuments import OkmDocument
 from ..code.Verificacion import NumberIs
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
@@ -41,11 +41,12 @@ class Solicitud(models.Model):
     def _compute_candidato_hist(self):
         if self.candidato:
             candidato_hist = {
-                'departamento'      : self.candidato.departamento,
-                'departamento_ex'   : self.candidato.departamento_ex,
-                'empresa'           : self.candidato.empresa,
-                'municipio'         : self.candidato.municipio,
-                'municipio_ex'      : self.candidato.municipio_ex,
+                'departamento'      : self.candidato.departamento.id,
+                'departamento_ex'   : self.candidato.departamento_ex.id,
+                'empresa'           : self.candidato.empresa.id,
+                'estado_solicit'    : self.estado.id,
+                'municipio'         : self.candidato.municipio.id,
+                'municipio_ex'      : self.candidato.municipio_ex.id,
                 'apellido_1'        : self.candidato.apellido_1,
                 'apellido_2'        : self.candidato.apellido_2,
                 'direccion'         : self.candidato.direccion,
@@ -64,7 +65,7 @@ class Solicitud(models.Model):
                 'fecha_egreso'      : self.candidato.fecha_egreso,
                 'fecha_ingreso'     : self.candidato.fecha_ingreso,
                 'fecha_hold'        : self.candidato.fecha_hold,
-                'fecha_modif'       : date.now(),
+                'fecha_modif'       : datetime.now(),
                 'fecha_nac'         : self.candidato.fecha_nac,
                 'foto'              : self.candidato.foto,
                 'cantidad_hijos'    : self.candidato.cantidad_hijos,
@@ -74,7 +75,7 @@ class Solicitud(models.Model):
                 'nivel_estudio'     : self.candidato.nivel_estudio,
                 'tipo_sangre'       : self.candidato.tipo_sangre,
             }
-            self.copia_actual_candidato = [(0, 0, candidato_hist)]
+            self.candidato_hist = [(0, 0, candidato_hist)]
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def write(self, vals):

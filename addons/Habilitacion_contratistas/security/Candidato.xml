@@ -149,5 +149,42 @@
             <field name="perm_create" eval="False"/>
             <field name="perm_unlink" eval="False"/>
         </record>
+        <!-- Permiso para el modelo Candidato Historial-->
+        <record model="ir.model.access" id="access_admin_candidato_historico">
+            <field name="name">Access Candidato Historial Administrador</field>
+            <field name="model_id" ref="model_candidato_historico"/>
+            <field name="group_id" ref="group_administrador"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_contratista_candidato_historico">
+            <field name="name">Access Candidato Historial Contratista</field>
+            <field name="model_id" ref="model_candidato_historico"/>
+            <field name="group_id" ref="group_contratista"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_gestor_candidato_historico">
+            <field name="name">Access Candidato Historial Gestor</field>
+            <field name="model_id" ref="model_candidato_historico"/>
+            <field name="group_id" ref="group_gestor"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_rrhh_candidato_historico">
+            <field name="name">Access Candidato Historial RRHH</field>
+            <field name="model_id" ref="model_candidato_historico"/>
+            <field name="group_id" ref="group_rrhh"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
     </data>
 </odoo>
