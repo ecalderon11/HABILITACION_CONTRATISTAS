@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import datetime
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------
@@ -6,12 +6,12 @@ from odoo.exceptions import ValidationError
 class Incidencia(models.Model):
     _name                       = 'candidato.incidencia'
     _description                = 'Incidencias cometidas por el candidato'
-    autor                       = fields.Many2one('res.users', string='Autor', readonly=True)
+    autor                       = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     candidato                   = fields.Many2one('candidato', 'Candidato', readonly=True)
     razon                       = fields.Char(string='Razón', required=True)
     detalle                     = fields.Text(string='Detalle', required=True)
     fecha_alta                  = fields.Date(string='Fecha de alta')
-    fecha_creacion              = fields.Datetime(string='Fecha de Creación', readonly=True)
+    fecha_creacion              = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
     tiempo_penalizacion         = fields.Selection([
                                     ('definido', 'Definido'), 
                                     ('indefinido', 'Indefinido')
@@ -49,8 +49,8 @@ class Incidencia(models.Model):
         if values.get('tiempo_penalizacion') == 'definido' and not values.get('fecha_alta'):
             raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
         elif values.get('fecha_alta'):
-            fecha_alta = values.get('fecha_alta')
-            if fecha_alta <= date.now():
+            fecha_alta = datetime.strptime(values.get('fecha_alta'), '%Y-%m-%d')
+            if fecha_alta <= datetime.now():
                 raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
         incidencia  = super(Incidencia, self).create(values)
         # Actualiza los datos de incidencia para mover al candidato a lista_negra
@@ -58,15 +58,10 @@ class Incidencia(models.Model):
         candidato.estado        = 'lista_negra'
         # Actualiza la solicitud para colocarla como "rechazada" si es que esta se encuentra activa
         # o en proceso
-        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.codigo != "final" or solicitud.estado != "rechazo")
+        solicitud = candidato.solicitudes.filtered(lambda solicitud: solicitud.estado.codigo != "final" or solicitud.estado != "rechazo")
         if solicitud:
             # Termina el registro del tiempo del proceso actual
-            solicitud_tiempo            = solicitud.tiempos.filtered(lambda tiempo: tiempo.estado == solicitud.estado)
-            solicitud_tiempo.fecha_fin  = datetime.now()
-            solicitud_tiempo.autor      = self.env.user
-            # Actualiza la solicitud actual para terminarla y marcarla como "Rechazada"
-            solicitud.estado            = self.env['solicitud.estado'].search([('codigo', '=', 'rechazo')]).id 
-            solicitud.fecha_fin_solic   = datetime.now()
+            solicitud.Cambiar_a_siguiente_tiempo('rechazo')
         return incidencia
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------

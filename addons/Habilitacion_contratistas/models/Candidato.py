@@ -221,13 +221,12 @@ class Candidato(models.Model):
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Crear incidencia',
-            'res_model' : 'incidencia',
+            'res_model' : 'candidato.incidencia',
             'view_mode' : 'form',
             'view_type' : 'form',
             'view_id'   :  view_id,
             'target'    : 'new',
             'context'   : {
-                'default_model_id'  : self._name,
                 'default_candidato' : self.id,
             },
         }
