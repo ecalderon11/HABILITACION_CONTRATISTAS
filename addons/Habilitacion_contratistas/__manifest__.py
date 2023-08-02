@@ -19,14 +19,14 @@
         'views/menu_principal.xml',
         'views/filtro.xml',
 
+        'views/solicitud/view_form.xml',
+
         'views/candidato/view_ver_solicitudes.xml',
         'views/candidato/view_ver_todos.xml',
         'views/candidato/view_form.xml',
         'views/candidato/menu.xml',
         
         'views/documento/view_subir_documento.xml',
-
-        'views/solicitud/view_form.xml',
 
         'views/contratista/view_ver_solicitudes_realizadas.xml',
         'views/contratista/view_buscar_candidatos.xml',
