@@ -12,12 +12,14 @@
         'data/res.company.csv',
         'data/gerencia.csv',
         'data/subgerencia.csv',
+        'data/proceso.csv',
         
         'security/Groups.xml',
         'security/Candidato.xml',
         'security/Solicitud.xml',
         'security/Documento.xml',
         'security/Gerencia.xml',
+        'security/Proceso.xml',
         
         'views/menu_principal.xml',
         'views/filtro.xml',

@@ -1,0 +1,16 @@
+"id","codigo","nombre","subgerencia:id"
+proceso_0,"00","Gerencia General","sub_gerencia_0"
+proceso_1,"01","Auditoría Interna","sub_gerencia_1"
+proceso_3,"03","Recursos Humanos y Comunicación","sub_gerencia_3"
+proceso_303,"0303","Relaciones Laborales","sub_gerencia_3"
+proceso_304,"0304","Salud Laboral","sub_gerencia_3"
+proceso_307,"0307","Organización, Normativa y Proyectos","sub_gerencia_3"
+proceso_308,"0308","Desarrollo, Cultura y RSE","sub_gerencia_3"
+proceso_310,"0310","Comunicación y Relaciones Externas","sub_gerencia_3"
+proceso_311,"0311","Compensación, Beneficios y Servicios Contratados","sub_gerencia_3"
+proceso_4,"04","Regulación y Tarifas","sub_gerencia_4"
+proceso_401,"0401","Compras de Energía","sub_gerencia_4"
+proceso_402,"0402","Tarifas","sub_gerencia_4"
+proceso_403,"0403","Normativa Regulatoria","sub_gerencia_4"
+
+

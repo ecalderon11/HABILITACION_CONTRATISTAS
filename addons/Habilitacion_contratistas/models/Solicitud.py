@@ -25,7 +25,7 @@ class Solicitud(models.Model):
     _description    = 'Solicitudes realizadas'   
     candidato       = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', 'Contratista')
-    subgerencia     = fields.Many2one('subgerencia', string='Subgerencia')
+    proceso         = fields.Many2one('proceso', string='Proceso', editable=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     candidato_hist  = fields.One2many('candidato.historico', 'solicitud', compute='_compute_candidato_hist', store=True)
     documentos      = fields.One2many('documento', 'solicitud', string='Documentos')
@@ -264,6 +264,23 @@ class Solicitud(models.Model):
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Programar prueba de probidad',
+            'res_model' : 'solicitud',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'res_id'    :  self.id,
+            'target'    : 'new',
+        } 
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Gestor_asignar_proceso(self):
+        """
+            Método que abre un form que permite seleccionar el proceso en la cual
+            se someterá al candidato
+        """
+        view_id = self.env.ref('Habilitacion_contratistas.solicitud_proceso_view_form').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Asignación de proceso',
             'res_model' : 'solicitud',
             'view_mode' : 'form',
             'view_id'   :  view_id,
