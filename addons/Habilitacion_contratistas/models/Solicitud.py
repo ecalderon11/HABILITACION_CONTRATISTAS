@@ -32,6 +32,7 @@ class Solicitud(models.Model):
     tiempos         = fields.One2many('solicitud.tiempos', 'solicitud')
     dpi_search      = fields.Char(string='DPI')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
+    probidad        = fields.Boolean(string= 'probidad')
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
     fecha_probidad  = fields.Datetime(string='Fecha de prueba probidad')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True)
@@ -243,7 +244,11 @@ class Solicitud(models.Model):
             aprobación del candidato a esperando la prueba de probidad.
         """
         # Pasar del estado actual a Probidad por programar
-        self.Cambiar_a_siguiente_tiempo('probidad1')
+        self.probidad = self.proceso.probidad
+        if self.probidad:
+            self.Cambiar_a_siguiente_tiempo('probidad1')
+        else:
+            self.Cambiar_a_siguiente_tiempo('final')
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',

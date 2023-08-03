@@ -58,7 +58,7 @@ class Incidencia(models.Model):
         candidato.estado        = 'lista_negra'
         # Actualiza la solicitud para colocarla como "rechazada" si es que esta se encuentra activa
         # o en proceso
-        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.codigo != "final" or solicitud.estado != "rechazo")
+        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.codigo != "final" and solicitud.estado != "rechazo")
         if solicitud:
             # Termina el registro del tiempo del proceso actual
             solicitud_tiempo            = solicitud.tiempos.filtered(lambda tiempo: tiempo.estado == solicitud.estado)

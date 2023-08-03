@@ -6,6 +6,7 @@ class Proceso(models.Model):
     subgerencia = fields.Many2one('subgerencia', string='SubGerencia')
     codigo = fields.Integer(string = 'Codigo')
     nombre = fields.Char(string = 'Nombre')
+    probidad = fields.Boolean(string = 'probidad')
 
     @api.model
     def name_get(self, id=''):

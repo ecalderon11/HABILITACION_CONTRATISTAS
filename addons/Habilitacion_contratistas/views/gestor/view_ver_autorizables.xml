@@ -1,5 +1,17 @@
 <odoo>
     <data>
+        <!-- Vista de lista para los procesos -->
+        <record id="proceso_view_tree" model="ir.ui.view">
+            <field name="name">proceso.view.tree</field>
+            <field name="model">proceso</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
+
         <!-- Vista de busqueda de candidatos autorizables -->
         <record model="ir.ui.view" id="view_gestor_ver_autorizables">
             <field name="name">gestor.ver.autorizables</field>
