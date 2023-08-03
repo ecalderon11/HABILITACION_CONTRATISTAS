@@ -10,17 +10,22 @@
         'data/departamento.csv',
         'data/departamento.municipio.csv',
         'data/res.company.csv',
+        'data/gerencia.csv',
+        'data/subgerencia.csv',
+        'data/proceso.csv',
         
         'security/Groups.xml',
         'security/Candidato.xml',
         'security/Solicitud.xml',
         'security/Documento.xml',
+        'security/Gerencia.xml',
+        'security/Proceso.xml',
         
         'views/menu_principal.xml',
         'views/filtro.xml',
 
         'views/solicitud/view_form.xml',
-
+        
         'views/candidato/view_ver_solicitudes.xml',
         'views/candidato/view_ver_todos.xml',
         'views/candidato/view_form.xml',
@@ -38,6 +43,12 @@
 
         'views/probidad/view_ver_autorizables.xml',
         'views/probidad/menu.xml',
+
+        
+        'views/gerencia/view_form.xml',
+        'views/gerencia/view_tree.xml',
+        'views/gerencia/menu.xml',
+        
 
     ],
     'external_dependencies': {

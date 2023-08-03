@@ -8,3 +8,5 @@ from . import Municipio
 from . import Ruta
 from . import Solicitud
 from . import TiemposSolicitud
+from . import Gerencia
+from . import Proceso

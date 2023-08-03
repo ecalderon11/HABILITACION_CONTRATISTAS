@@ -25,12 +25,14 @@ class Solicitud(models.Model):
     _description    = 'Solicitudes realizadas'   
     candidato       = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', 'Contratista')
+    proceso         = fields.Many2one('proceso', string='Proceso', editable=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     candidato_hist  = fields.One2many('candidato.historico', 'solicitud', compute='_compute_candidato_hist', store=True)
     documentos      = fields.One2many('documento', 'solicitud', string='Documentos')
     tiempos         = fields.One2many('solicitud.tiempos', 'solicitud')
     dpi_search      = fields.Char(string='DPI')
     path_folder     = fields.Char(string='Path Folder', readonly=True)
+    probidad        = fields.Boolean(string= 'probidad')
     fecha_fin_solic = fields.Datetime(string='Fecha de fin de solicitud', readonly=True)
     fecha_probidad  = fields.Datetime(string='Fecha de prueba probidad')
     fecha_solicitud = fields.Datetime(string='Fecha de solicitud', readonly=True)
@@ -242,7 +244,11 @@ class Solicitud(models.Model):
             aprobación del candidato a esperando la prueba de probidad.
         """
         # Pasar del estado actual a Probidad por programar
-        self.Cambiar_a_siguiente_tiempo('probidad1')
+        self.probidad = self.proceso.probidad
+        if self.probidad:
+            self.Cambiar_a_siguiente_tiempo('probidad1')
+        else:
+            self.Cambiar_a_siguiente_tiempo('final')
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
@@ -263,6 +269,23 @@ class Solicitud(models.Model):
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Programar prueba de probidad',
+            'res_model' : 'solicitud',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'res_id'    :  self.id,
+            'target'    : 'new',
+        } 
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Gestor_asignar_proceso(self):
+        """
+            Método que abre un form que permite seleccionar el proceso en la cual
+            se someterá al candidato
+        """
+        view_id = self.env.ref('Habilitacion_contratistas.solicitud_proceso_view_form').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Asignación de proceso',
             'res_model' : 'solicitud',
             'view_mode' : 'form',
             'view_id'   :  view_id,

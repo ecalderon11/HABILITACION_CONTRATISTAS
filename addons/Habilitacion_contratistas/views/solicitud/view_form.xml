@@ -8,6 +8,7 @@
                     <sheet>
                         <group>
                             <field name="candidato"/>
+                            <field name="proceso" readonly='True'/>
                         </group>
                         <notebook>
                             <page name="documento" string="Documentos">
