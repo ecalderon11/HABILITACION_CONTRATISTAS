@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- Permiso para el modelo Gerencia-->
+        <record model="ir.model.access" id="access_admin_gerencia">
+            <field name="name">Access gerencia Administrador</field>
+            <field name="model_id" ref="model_gerencia"/>
+            <field name="group_id" ref="group_administrador"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record> 
+        
+    
+    </data>
+    
+
+</odoo>
