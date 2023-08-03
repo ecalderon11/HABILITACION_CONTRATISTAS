@@ -1,5 +1,15 @@
 <odoo>
     <data>
+        <record id="subgerencia_view_tree" model="ir.ui.view">
+            <field name="name">subgerencia.view.tree</field>
+            <field name="model">subgerencia</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
         <!-- Vista de búsqueda del candidato por DPI -->
         <record model="ir.ui.view" id="view_contratista_buscar_candidatos">
             <field name="name">contratista.buscar.candidatos</field>
@@ -7,6 +17,7 @@
             <field name="arch" type="xml">
                 <form>
                     <group>
+                        <field name="subgerencia" options="{'no_open': True}"/>
                         <field name="dpi_search"/>
                     </group>
                         <button name="Contratista_buscar_candidato" string="Buscar" type="object"/>

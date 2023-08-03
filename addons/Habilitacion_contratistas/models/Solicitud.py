@@ -25,6 +25,7 @@ class Solicitud(models.Model):
     _description    = 'Solicitudes realizadas'   
     candidato       = fields.Many2one('candidato', 'Candidato')
     contratista     = fields.Many2one('res.users', 'Contratista')
+    subgerencia     = fields.Many2one('subgerencia', string='Subgerencia')
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     candidato_hist  = fields.One2many('candidato.historico', 'solicitud', compute='_compute_candidato_hist', store=True)
     documentos      = fields.One2many('documento', 'solicitud', string='Documentos')

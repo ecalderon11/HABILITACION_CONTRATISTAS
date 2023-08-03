@@ -11,6 +11,7 @@
         'data/departamento.municipio.csv',
         'data/res.company.csv',
         'data/gerencia.csv',
+        'data/subgerencia.csv',
         
         'security/Groups.xml',
         'security/Candidato.xml',
