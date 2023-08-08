@@ -38,6 +38,15 @@
             <field name="perm_create" eval="False"/>
             <field name="perm_unlink" eval="False"/>
         </record>
+        <record model="ir.model.access" id="access_cesegua_solicitud">
+            <field name="name">Access Solicitud Cesegua</field>
+            <field name="model_id" ref="model_solicitud"/>
+            <field name="group_id" ref="group_cesegua"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
         <!-- Permiso para el modelo Estado-->
         <record model="ir.model.access" id="access_admin_solicitud_estado">
             <field name="name">Access Estado Administrador</field>
@@ -75,6 +84,15 @@
             <field name="perm_create" eval="False"/>
             <field name="perm_unlink" eval="False"/>
         </record>
+        <record model="ir.model.access" id="access_cesegua_solicitud_estado">
+            <field name="name">Access Estado Cesegua</field>
+            <field name="model_id" ref="model_solicitud_estado"/>
+            <field name="group_id" ref="group_cesegua"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
         <!-- Permiso para el modelo Tiempos de solicitud-->
         <record model="ir.model.access" id="access_admin_solicitud_tiempos">
             <field name="name">Access Tiempos Administrador</field>
@@ -107,6 +125,15 @@
             <field name="name">Access Tiempos RRHH</field>
             <field name="model_id" ref="model_solicitud_tiempos"/>
             <field name="group_id" ref="group_rrhh"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_cesegua_solicitud_tiempos">
+            <field name="name">Access Tiempos Cesegua</field>
+            <field name="model_id" ref="model_solicitud_tiempos"/>
+            <field name="group_id" ref="group_cesegua"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>
             <field name="perm_create" eval="True"/>
