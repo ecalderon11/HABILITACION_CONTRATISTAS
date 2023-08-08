@@ -22,7 +22,7 @@ class DocumentoIncidencia(models.Model):
     _description    = 'Documentos de evidencia'
     autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     estado          = fields.Many2one('candidato.incidencia.estado')
-    incidencia      = fields.Many2one('candidato.incidencia', string='Solicitud')
+    incidencia      = fields.Many2one('candidato.incidencia', string='Incidencia')
     rutas           = fields.One2many('candidato.incidencia.documento.ruta', 'documento')
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True, default=fields.Datetime.now)
@@ -43,7 +43,7 @@ class DocumentoIncidencia(models.Model):
         """
             Método que abre un form del modelo Ruta para subir un archivo.
         """
-        view_id = self.env.ref('Habilitacion_contratistas.view_ruta_form').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_ruta_form').id
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Subir archivo',
@@ -91,13 +91,13 @@ class DocumentoIncidencia(models.Model):
                 pass
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Gestor_aprobar(self):
+    def Gestor_autorizar(self):
         """
             Método para pasar de la verificacion del gestor a la verificacion
             y aprobacion por parte de CESEGUA
         """
         self.Guardar_documento(self.rutas, self.incidencia)
-        self.incidencia.Cambiar_a_siguiente_fase('verificarCesegua')
+        self.incidencia.Cambiar_a_siguiente_fase('aprobarCesegua')
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
@@ -117,7 +117,7 @@ class DocumentoIncidencia(models.Model):
         self.Guardar_documento(self.rutas, self.incidencia)
         # Verifica si la incidencia será de tipo baja o amonestacion
         incidencia = self.incidencia
-        if incidencia.tipo_incidencia == 'baja':
+        if incidencia.tipo_penalizacion == 'baja':
             # Actualiza los datos de incidencia para mover al candidato a lista_negra
             incidencia.candidato.estado = 'lista_negra'
             # Actualiza la solicitud para colocarla como "rechazada" si es que esta se encuentra activa

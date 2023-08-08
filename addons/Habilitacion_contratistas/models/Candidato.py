@@ -212,12 +212,32 @@ class Candidato(models.Model):
         return result
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Incidencia_abrir_form(self):
+    def Incidencia_iniciar_form(self):
+        """
+            Método encargado de abrir un form para crear una nueva incidencia 
+            realizada por CESEGUA.
+        """
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_iniciar_form').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Crear incidencia',
+            'res_model' : 'candidato.incidencia',
+            'view_mode' : 'form',
+            'view_type' : 'form',
+            'view_id'   :  view_id,
+            'target'    : 'new',
+            'context'   : {
+                'default_candidato' : self.id,
+            },
+        }
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Incidencia_solicitar_form(self):
         """
             Método encargado de abrir un form para crear una nueva solicitud de
-            incidencia realizada por el candidato.
+            incidencia realizada por el contratista o el gestor.
         """
-        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_form').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_solicitar_form').id
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Crear incidencia',

@@ -23,19 +23,30 @@
             </field>
         </record>
         <!-- Vista del formulario de Incidencia -->
-        <record model="ir.ui.view" id="view_incidencia_form">
+        <record model="ir.ui.view" id="view_incidencia_iniciar_form">
             <field name="name">incidencia.form</field>
             <field name="model">candidato.incidencia</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <group name="tiempo_penalizacion" string="Tiempo de penalización">
-                            <field name="tiempo_penalizacion" required="True"/>
-                            <field name="fecha_alta" attrs="{'invisible': [('tiempo_penalizacion', '!=', 'definido')]}"/>
+                        <group name="falta" string="Ingrese los detalles del inicio de la incidencia.">
+                            <field name="razon_motivo" required="True"/>
                         </group>
-                        <group name="falta" string="Falta">
-                            <field name="razon" required="True"/>
-                            <field name="detalle" required="True"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- Vista del formulario de Incidencia -->
+        <record model="ir.ui.view" id="view_incidencia_solicitar_form">
+            <field name="name">incidencia.form</field>
+            <field name="model">candidato.incidencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group name="falta" string="Ingrese los detalles de su solicitud de incidencia.">
+                            <field name="razon_motivo" required="True"/>
+                            <field name="tipo_penalizacion" required="True"
+                            groups="Habilitacion_contratistas.group_contratista,Habilitacion_contratistas.group_gestor"/>
                         </group>
                     </sheet>
                 </form>
@@ -48,8 +59,10 @@
             <field name="arch" type="xml">
                 <form string="Candidato">
                     <header>
-                        <button name="Incidencia_abrir_form" string="Crear incidencia" type="object" class="oe_highlight"
-                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
+                        <button name="Incidencia_iniciar_form" string="Iniciar incidencia" type="object" class="oe_highlight"
+                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_cesegua"/>
+                        <button name="Incidencia_solicitar_form" string="Solicitar incidencia" type="object" class="oe_highlight"
+                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_contratista,Habilitacion_contratistas.group_gestor"/>
                     </header>
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
@@ -121,9 +134,9 @@
                                         <tree>
                                             <field name="autor" widget="many2one_avatar_user"/>
                                             <field name="fecha_creacion"/>
-                                            <field name="razon"/>
-                                            <field name="tiempo_fecha_penalizacion" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penalizacion"/>
-                                            <field name="detalle"/>
+                                            <field name="razon_motivo"/>
+                                            <field name="estado" readonly="True"/>
+                                            <field name="tipo_penalizacion"/>
                                         </tree>
                                     </field>
                                 </page>

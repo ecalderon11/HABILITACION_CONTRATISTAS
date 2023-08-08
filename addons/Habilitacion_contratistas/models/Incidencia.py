@@ -4,19 +4,20 @@ from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Incidencia(models.Model):
-    _name           = 'candidato.incidencia'
-    _description    = 'Incidencias cometidas por el candidato'
-    autor           = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
-    candidato       = fields.Many2one('candidato', 'Candidato', readonly=True)
-    estado          = fields.Many2one('candidato.incidencia.estado', readonly=True)
-    fases           = fields.One2many('candidato.incidencia.fases', 'incidencia')
-    path_folder     = fields.Char(string='Path Folder', readonly=True)
-    razon_motivo    = fields.Char(string='Razon o motivo del inicio de la incidencia', required=True)
-    fecha_creacion  = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
-    tipo_incidencia = fields.Selection([
-                            ('amonestar', 'Amonestación'), 
-                            ('baja', 'Dar de baja')
-                        ], string='Tipo de incidencia')
+    _name               = 'candidato.incidencia'
+    _description        = 'Incidencias cometidas por el candidato'
+    autor               = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
+    candidato           = fields.Many2one('candidato', 'Candidato', readonly=True)
+    estado              = fields.Many2one('candidato.incidencia.estado', readonly=True)
+    documentos          = fields.One2many('candidato.incidencia.documento', 'incidencia', string='Documentos')
+    fases               = fields.One2many('candidato.incidencia.fases', 'incidencia')
+    path_folder         = fields.Char(string='Path Folder', readonly=True)
+    razon_motivo        = fields.Char(string='Razon o motivo del inicio de la incidencia', required=True)
+    fecha_creacion      = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
+    tipo_penalizacion   = fields.Selection([
+                                ('amonestar', 'Amonestación'), 
+                                ('baja', 'Dar de baja')
+                            ], string='Tipo de penalización')
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------

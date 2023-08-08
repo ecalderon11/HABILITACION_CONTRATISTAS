@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu para gestor -->
+        <record model="ir.actions.act_window" id="action_incidencia_por_autorizar">
+            <field name="name">Autorizar incidencias</field>
+            <field name="res_model">candidato.incidencia</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">['|',('estado.codigo','=','verificarGestor'),('estado.codigo','=','aprobarCesegua')]</field> 
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_incidencia_aprobar_tree')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_incidencia_aprobar_form')}),
+                        ]"
+            />
+        </record>
+        <!-- Menu para cesegua -->
+        <record model="ir.actions.act_window" id="action_incidencia_por_aprobar">
+            <field name="name">Aprobar incidencias</field>
+            <field name="res_model">candidato.incidencia</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('estado.codigo','=','verificarCesegua')]</field> 
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_incidencia_aprobar_tree')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_incidencia_aprobar_form')}),
+                        ]"
+            />
+        </record>
+        <!-- Menu para cesegua -->
+        <record model="ir.actions.act_window" id="action_incidencia_realizadas">
+            <field name="name">Incidencias iniciadas</field>
+            <field name="res_model">candidato.incidencia</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('autor','=',uid)]</field> 
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_incidencia_aprobar_tree')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_incidencia_todas_form')}),
+                        ]"
+            />
+        </record>
+        <!-- Menu para administrador -->
+        <record model="ir.actions.act_window" id="action_incidencia_todas">
+            <field name="name">Historial de incidencias</field>
+            <field name="res_model">candidato.incidencia</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_incidencia_aprobar_tree')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_incidencia_todas_form')}),
+                        ]"
+            />
+        </record>
+
+        <!-- Barra para incidencia -->
+        <menuitem   id="menu_incidencia" 
+                    name="Incidencias" 
+                    parent="menu_principal"/>
+        <menuitem   id="menu_incidencia_por_autorizar" 
+                    name="Por autorizar" 
+                    parent="menu_incidencia" 
+                    action="action_incidencia_por_autorizar"
+                    groups="group_administrador,group_gestor"/>
+        <menuitem   id="menu_incidencia_por_aprobar" 
+                    name="Por aprobar" 
+                    parent="menu_incidencia" 
+                    action="action_incidencia_por_aprobar"
+                    groups="group_administrador,group_cesegua"/>
+        <menuitem   id="menu_incidencia_realizadas" 
+                    name="Realizadas" 
+                    parent="menu_incidencia" 
+                    action="action_incidencia_realizadas"
+                    groups="group_cesegua"/>
+        <menuitem   id="menu_incidencia_todas" 
+                    name="Todas" 
+                    parent="menu_incidencia" 
+                    action="action_incidencia_todas"
+                    groups="group_administrador"/>
+    </data>
+</odoo>
