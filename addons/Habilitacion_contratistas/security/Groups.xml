@@ -11,6 +11,9 @@
         <record id="group_gestor" model="res.groups">
             <field name="name">Gestor de contratación</field>
         </record>
+        <record id="group_cesegua" model="res.groups">
+            <field name="name">CESEGUA</field>
+        </record>
         <record id="group_rrhh" model="res.groups">
             <field name="name">RRHH</field>
         </record>

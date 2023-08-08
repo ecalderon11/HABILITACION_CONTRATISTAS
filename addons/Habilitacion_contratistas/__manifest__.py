@@ -2,7 +2,7 @@
     'name': 'Habilitación de contratistas',
     'summary': 'Módulo para gestionar contrataciones de candidatos y pruebas.',
     'description': 'Módulo de gestión de contrataciones de candidatos y el seguimiento de estos durante su proceso.',
-    'version': '1.4.1',
+    'version': '1.5.1',
     'category': 'Human Resources',
     'author': 'Energuate',
     'data': [
@@ -11,6 +11,7 @@
         'data/departamento.municipio.csv',
         'data/res.company.csv',
         'data/gerencia.csv',
+        'data/incidencia.estado.csv',
         'data/subgerencia.csv',
         'data/proceso.csv',
         
