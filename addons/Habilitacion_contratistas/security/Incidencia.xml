@@ -2,7 +2,7 @@
 <odoo>
     <data>
         <!-- Permiso para el modelo Incidencia-->
-        <record model="ir.model.access" id="access_admin_inciencia">
+        <record model="ir.model.access" id="access_admin_incidencia">
             <field name="name">Access Incidencia Administrador</field>
             <field name="model_id" ref="model_candidato_incidencia"/>
             <field name="group_id" ref="group_administrador"/>
@@ -41,6 +41,98 @@
         <record model="ir.model.access" id="access_cesegua_incidencia">
             <field name="name">Access Incidencia Cesegua</field>
             <field name="model_id" ref="model_candidato_incidencia"/>
+            <field name="group_id" ref="group_cesegua"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <!-- Permiso para el modelo Estado Incidencia-->
+        <record model="ir.model.access" id="access_admin_incidencia_estado">
+            <field name="name">Access Estado Incidencia Administrador</field>
+            <field name="model_id" ref="model_candidato_incidencia_estado"/>
+            <field name="group_id" ref="group_administrador"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_contratista_incidencia_estado">
+            <field name="name">Access Estado Incidencia Contratista</field>
+            <field name="model_id" ref="model_candidato_incidencia_estado"/>
+            <field name="group_id" ref="group_contratista"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_gestor_incidencia_estado">
+            <field name="name">Access Estado Incidencia Gestor</field>
+            <field name="model_id" ref="model_candidato_incidencia_estado"/>
+            <field name="group_id" ref="group_gestor"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_rrhh_incidencia_estado">
+            <field name="name">Access Estado Incidencia RRHH</field>
+            <field name="model_id" ref="model_candidato_incidencia_estado"/>
+            <field name="group_id" ref="group_rrhh"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_cesegua_incidencia_estado">
+            <field name="name">Access Estado Incidencia Cesegua</field>
+            <field name="model_id" ref="model_candidato_incidencia_estado"/>
+            <field name="group_id" ref="group_cesegua"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <!-- Permiso para el modelo Fases Incidencia-->
+        <record model="ir.model.access" id="access_admin_incidencia_fases">
+            <field name="name">Access Fases Incidencia Administrador</field>
+            <field name="model_id" ref="model_candidato_incidencia_fases"/>
+            <field name="group_id" ref="group_administrador"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_contratista_incidencia_fases">
+            <field name="name">Access Fases Incidencia Contratista</field>
+            <field name="model_id" ref="model_candidato_incidencia_fases"/>
+            <field name="group_id" ref="group_contratista"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_gestor_incidencia_fases">
+            <field name="name">Access Fases Incidencia Gestor</field>
+            <field name="model_id" ref="model_candidato_incidencia_fases"/>
+            <field name="group_id" ref="group_gestor"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_rrhh_incidencia_fases">
+            <field name="name">Access Fases Incidencia RRHH</field>
+            <field name="model_id" ref="model_candidato_incidencia_fases"/>
+            <field name="group_id" ref="group_rrhh"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_cesegua_incidencia_fases">
+            <field name="name">Access Fases Incidencia Cesegua</field>
+            <field name="model_id" ref="model_candidato_incidencia_fases"/>
             <field name="group_id" ref="group_cesegua"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>

@@ -45,8 +45,7 @@
                     <sheet>
                         <group name="falta" string="Ingrese los detalles de su solicitud de incidencia.">
                             <field name="razon_motivo" required="True"/>
-                            <field name="tipo_penalizacion" required="True"
-                            groups="Habilitacion_contratistas.group_contratista,Habilitacion_contratistas.group_gestor"/>
+                            <field name="tipo_penalizacion" required="True"/>
                         </group>
                     </sheet>
                 </form>

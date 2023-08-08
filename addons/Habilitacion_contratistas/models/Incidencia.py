@@ -17,7 +17,7 @@ class Incidencia(models.Model):
     tipo_penalizacion   = fields.Selection([
                                 ('amonestar', 'Amonestación'), 
                                 ('baja', 'Dar de baja')
-                            ], string='Tipo de penalización')
+                            ], string='Tipo de penalización', default='baja')
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -27,10 +27,12 @@ class Incidencia(models.Model):
             Método sobreescrito (@override) que es llamado siempre que se cree un nuevo registro en el
             modelo de Incidencia, aqui se verifica quien ha enviado la incidencia.
         """
-        self.estado = self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')])
         incidencia  = super(Incidencia, self).create(values)
+        incidencia.write({
+            'estado': self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id
+        })
         # Verifica si el que ha enviado la incidencia es CESEGUA
-        if incidencia.autor in self.env.ref('Habilitacion_contratistas.group_cesegua'):
+        if self.env.user.has_group('Habilitacion_contratistas.group_cesegua'):
             self.Cambiar_a_siguiente_fase('verificarGestor')
         # Si el que ha enviado la incidencia es el gestor
         else:
