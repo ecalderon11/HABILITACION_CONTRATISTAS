@@ -32,7 +32,7 @@
         <menuitem   id="menu_candidato" 
                     name="Candidato" 
                     parent="menu_principal"
-                    groups="group_administrador,group_cesegua"//>
+                    groups="group_administrador,group_cesegua"/>
         <menuitem   id="menu_candidato_ver_solicitudes" 
                     name="Ver solicitudes" 
                     parent="menu_candidato" 
