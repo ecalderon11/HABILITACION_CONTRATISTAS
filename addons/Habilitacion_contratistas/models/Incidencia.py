@@ -27,16 +27,31 @@ class Incidencia(models.Model):
             Método sobreescrito (@override) que es llamado siempre que se cree un nuevo registro en el
             modelo de Incidencia, aqui se verifica quien ha enviado la incidencia.
         """
-        incidencia  = super(Incidencia, self).create(values)
-        incidencia.write({
-            'estado': self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id
-        })
+        incidencia      = super(Incidencia, self).create(values)
+        incidencia_fase = self.env['candidato.incidencia.fases'].create({
+                            'estado'        : self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id,
+                            'fecha_inicio'  : datetime.now(),
+                            'incidencia'    : incidencia.id,
+                        })
+        # Termina el registro de  la fase actual
+        incidencia_fase.fecha_fin   = datetime.now()
+        incidencia_fase.autor       = self.env.user
         # Verifica si el que ha enviado la incidencia es CESEGUA
         if self.env.user.has_group('Habilitacion_contratistas.group_cesegua'):
-            self.Cambiar_a_siguiente_fase('verificarGestor')
+            codigo = 'verificarGestor'
         # Si el que ha enviado la incidencia es el gestor
         else:
-            self.Cambiar_a_siguiente_fase('verificarCesegua')
+            codigo = 'verificarCesegua'
+        # Inicia el registro para la siguiente fase
+        estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
+        incidencia.write({
+            'estado': estado.id
+        })
+        self.env['candidato.incidencia.fases'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'incidencia'    : incidencia.id,
+        })
         return incidencia
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -61,12 +76,12 @@ class Incidencia(models.Model):
     #-----------------------------------------------------------------
     def Cambiar_a_siguiente_fase(self, codigo):
         # Termina el registro de  la fase actual
-        incidencia_fase             = self.fases.filtered(lambda fase: fase.estado == self.estado)
+        incidencia_fase = self.fases.filtered(lambda fase: fase.estado == self.estado)
         incidencia_fase.fecha_fin   = datetime.now()
         incidencia_fase.autor       = self.env.user
         # Inicia el registro para la siguiente fase
         estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
-        self.estado = estado
+        self.estado = estado.id
         self.env['candidato.incidencia.fases'].create({
             'estado'        : estado.id,
             'fecha_inicio'  : datetime.now(),
