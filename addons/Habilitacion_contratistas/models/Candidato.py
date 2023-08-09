@@ -11,10 +11,10 @@ class Candidato(models.Model):
     _name           = 'candidato'
     _description    = 'Candidato'
     departamento    = fields.Many2one('departamento', 'Departamento', required=True, help='Departamento.')
-    departamento_ex = fields.Many2one('departamento', string='Departamento de origen', required=True)
+    departamento_ex = fields.Many2one('departamento', string='Departamento de origen')
     empresa         = fields.Many2one('res.company', string='Empresa', help='Empresa solicitante.')
     municipio       = fields.Many2one('departamento.municipio', 'Municipio', required=True, help='Municipio o provincia (Seleccionar primero un departamento).')
-    municipio_ex    = fields.Many2one('departamento.municipio', string='Municipio o provincia de origen', required=True)
+    municipio_ex    = fields.Many2one('departamento.municipio', string='Municipio o provincia de origen')
     incidencias     = fields.One2many('candidato.incidencia', 'candidato', string='Incidencias')
     solicitudes     = fields.One2many('solicitud', 'candidato', string='Solicitudes')
     apellido_1      = fields.Char(string='Primer apellido', help='Primer apellido del candidato.')
@@ -212,12 +212,32 @@ class Candidato(models.Model):
         return result
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Incidencia_abrir_form(self):
+    def Incidencia_iniciar_form(self):
+        """
+            Método encargado de abrir un form para crear una nueva incidencia 
+            realizada por CESEGUA.
+        """
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_iniciar_form').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Crear incidencia',
+            'res_model' : 'candidato.incidencia',
+            'view_mode' : 'form',
+            'view_type' : 'form',
+            'view_id'   :  view_id,
+            'target'    : 'new',
+            'context'   : {
+                'default_candidato' : self.id,
+            },
+        }
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Incidencia_solicitar_form(self):
         """
             Método encargado de abrir un form para crear una nueva solicitud de
-            incidencia realizada por el candidato.
+            incidencia realizada por el contratista o el gestor.
         """
-        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_form').id
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_solicitar_form').id
         return {
             'type'      : 'ir.actions.act_window',
             'name'      : 'Crear incidencia',

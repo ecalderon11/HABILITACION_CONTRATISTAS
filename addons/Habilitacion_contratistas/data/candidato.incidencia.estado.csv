@@ -1,0 +1,7 @@
+"id","codigo","estado","estado_detalle"
+estado_incidencia_1,"crear","Creada","Solicitud de incidencia creada"
+estado_incidencia_2,"verificarGestor","Verificando","En espera de verificación por parte del gestor correspondiente"
+estado_incidencia_3,"verificarCesegua","Verificando","En espera de verificación por parte de CESEGUA"
+estado_incidencia_4,"aprobarCesegua","En espera de aprobación","En espera de aprobación por parte de CESEGUA"
+estado_incidencia_5,"aprobar","Aprobada","Incidencia aprobada"
+estado_incidencia_6,"rechazo","Rechazada","Incidencia rechazada"
