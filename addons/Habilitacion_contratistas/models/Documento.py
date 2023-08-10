@@ -232,6 +232,9 @@ class Documento(models.Model):
         # Pasar del estado actual al siguiente
         if self.solicitud.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
             self.solicitud.Cambiar_a_siguiente_tiempo('final')
+            solicitud_tiempo            = self.solicitud.tiempos.filtered(lambda tiempo: tiempo.estado.codigo == 'final')
+            solicitud_tiempo.fecha_fin  = datetime.now()
+            solicitud_tiempo.autor      = self.env.user
             self.solicitud.candidato.estado = 'activo'
             self.solicitud.fecha_fin_solic  = datetime.now()
         # Regresa un pop-up indicando el éxito de la solicitud
@@ -255,6 +258,10 @@ class Documento(models.Model):
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al rechazado
         self.solicitud.Cambiar_a_siguiente_tiempo('rechazo')
+        solicitud_tiempo            = self.solicitud.tiempos.filtered(lambda tiempo: tiempo.estado.codigo == 'rechazo')
+        solicitud_tiempo.fecha_fin  = datetime.now()
+        solicitud_tiempo.autor      = self.env.user
+
         # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
         # a su siguiente proceso
         self.solicitud.candidato.estado = 'hold'
