@@ -349,3 +349,47 @@ class Solicitud(models.Model):
         })
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
+    def Rechazar_solicitud(self):
+        # Termina el registro de tiempo de la fase actual
+        solicitud_tiempo            = self.tiempos.filtered(lambda tiempo: tiempo.estado == self.estado)
+        solicitud_tiempo.fecha_fin  = datetime.now()
+        solicitud_tiempo.autor      = self.env.user
+        # Inicia el registro del tiempo para la siguiente fase
+        estado      = self.env['solicitud.estado'].search([('codigo', '=', 'rechazo')])
+        self.estado = estado
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'fecha_fin'     : datetime.now(),
+            'solicitud'     : self.id,
+            'autor'         : self.env.user,
+        })
+        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
+        # a su siguiente proceso
+        self.candidato.estado = 'hold'
+        self.fecha_fin_solic  = datetime.now()
+        # Establecer el tiempo de 'hold'
+        meses_hold = self.env['ir.config_parameter'].sudo().get_param('Habilitacion_contratistas.meses_hold', default='6')
+        self.candidato.fecha_hold = datetime.now() + timedelta(int(meses_hold) * 30)
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Finalizar_solicitud(self):
+        # Termina el registro de tiempo de la fase actual
+        solicitud_tiempo            = self.tiempos.filtered(lambda tiempo: tiempo.estado == self.estado)
+        solicitud_tiempo.fecha_fin  = datetime.now()
+        solicitud_tiempo.autor      = self.env.user
+        # Inicia el registro del tiempo para la siguiente fase
+        estado      = self.env['solicitud.estado'].search([('codigo', '=', 'final')])
+        self.estado = estado
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'fecha_fin'     : datetime.now(),
+            'solicitud'     : self.id,
+            'autor'         : self.env.user,
+        })
+        self.candidato.estado       = 'contratado'
+        self.candidato.contratado   = True
+        self.fecha_fin_solic        = datetime.now()
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------

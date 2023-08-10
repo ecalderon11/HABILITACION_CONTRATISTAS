@@ -39,9 +39,11 @@ class Candidato(models.Model):
     fecha_nac       = fields.Date(string='Fecha de nacimiento', required=True, help='Fecha de nacimiento del candidato.')
     foto            = fields.Image(string='Fotografia', max_width=500, max_height=500, help='Foto más reciente del candidato.')
     cantidad_hijos  = fields.Integer(string='Cantidad de hijos', help='Cantidad de hijos del candidato.')
+    contratado      = fields.Boolean(string='Candidato contratado', default=False, help='Señala si el candidato ha sido contratado y se encuentra laborando.')
     estado          = fields.Selection([
                         ('hold', 'Hold'),
                         ('activo', 'Activo'),
+                        ('contratado', 'Contratado'),
                         ('en_proceso', 'En proceso'),
                         ('lista_negra', 'En lista negra')
                     ], string='Estado', default='activo', readonly=True, required=True, help='Estado actual del candidato.')

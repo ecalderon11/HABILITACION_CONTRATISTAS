@@ -8,9 +8,7 @@
             <field name="view_mode">tree,form</field>
             <field name="domain">[
                 ('estado.codigo','=','verificarGestor'),
-                ('candidato.solicitudes.estado.codigo', 'not in', ['rechazo','final','busqueda']),
-                '|',
-                ('candidato.solicitudes.contratista', '=', uid),
+                ('candidato.solicitudes.estado.codigo', 'not in', ['rechazo','busqueda']),
                 ('candidato.solicitudes.tiempos.estado.codigo', '=', 'gestor'),
                 ('candidato.solicitudes.tiempos.autor', '=', uid),
             ]</field> 
@@ -72,7 +70,7 @@
                     name="Por autorizar" 
                     parent="menu_incidencia" 
                     action="action_incidencia_por_autorizar"
-                    groups="group_administrador,group_gestor,group_contratista"/>
+                    groups="group_administrador,group_gestor"/>
         <menuitem   id="menu_incidencia_por_aprobar" 
                     name="Por aprobar" 
                     parent="menu_incidencia" 
