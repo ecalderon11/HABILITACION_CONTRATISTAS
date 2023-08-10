@@ -55,6 +55,7 @@
         'views/gerencia/view_tree.xml',
         'views/gerencia/menu.xml',
         
+        'views/user/create_user.xml',
 
     ],
     'external_dependencies': {

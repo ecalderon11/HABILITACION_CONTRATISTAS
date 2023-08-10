@@ -26,9 +26,9 @@
                     <header>
                         <button name="Gestor_autorizar" string="Autorizar incidencia" type="object" class="btn-primary"
                             groups="Habilitacion_contratistas.group_contratista,Habilitacion_contratistas.group_gestor"/>
-                        <button name="Cesegua_aprobar" string="Aprobar incidencia" type="object" class="btn-primary"
+                        <button name="Cesegua_aprobar" string="Auditar" type="object" class="btn-primary"
                             groups="Habilitacion_contratistas.group_cesegua"/>
-                        <button name="Cesegua_rechazar" string="Rechazar incidencia" type="object" class="btn-primary"
+                        <button name="Cesegua_rechazar" string="Cancelar" type="object" class="btn-primary"
                             groups="Habilitacion_contratistas.group_cesegua"/>
                     </header>
                     <sheet>

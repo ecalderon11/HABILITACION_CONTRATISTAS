@@ -1,6 +1,5 @@
 from datetime import datetime
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Incidencia(models.Model):
@@ -9,6 +8,7 @@ class Incidencia(models.Model):
     autor               = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     candidato           = fields.Many2one('candidato', 'Candidato', readonly=True)
     estado              = fields.Many2one('candidato.incidencia.estado', readonly=True)
+    proceso             = fields.Many2one('proceso', string='Proceso asociado a la incidencia', required=True)
     documentos          = fields.One2many('candidato.incidencia.documento', 'incidencia', string='Documentos')
     fases               = fields.One2many('candidato.incidencia.fases', 'incidencia')
     path_folder         = fields.Char(string='Path Folder', readonly=True)
@@ -17,8 +17,28 @@ class Incidencia(models.Model):
     tipo_penalizacion   = fields.Selection([
                                 ('amonestar', 'Amonestación'), 
                                 ('baja', 'Dar de baja')
-                            ], string='Tipo de penalización', default='baja')
+                            ], string='Tipo de penalización', default='baja', required=True)
     #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def filter_by_process(self):
+        tree_id = self.env.ref("Habilitacion_contratistas.view_incidencia_aprobar_tree")
+        form_id = self.env.ref("Habilitacion_contratistas.view_incidencia_aprobar_form")
+        proceso_codigo = self.env.user.proceso.codigo
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Autorizar incidencias',
+            'view_mode': 'tree,form',
+            'res_model': 'candidato.incidencia',
+            'domain': [
+                ('estado.codigo','=','verificarGestor'),
+                ('proceso.codigo','=',proceso_codigo)
+                ],
+            # if you don't want to specify form for example
+            # (False, 'form') just pass False 
+            'views': [(tree_id.id, 'tree'), (form_id.id, 'form')],
+            'target': 'current',
+        }
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     @api.model

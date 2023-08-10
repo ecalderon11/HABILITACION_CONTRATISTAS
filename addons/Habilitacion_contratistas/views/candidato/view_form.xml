@@ -30,6 +30,7 @@
                 <form>
                     <sheet>
                         <group name="falta" string="Ingrese los detalles del inicio de la incidencia.">
+                            <field name="proceso" required="True"/>
                             <field name="razon_motivo" required="True"/>
                         </group>
                     </sheet>
@@ -44,6 +45,7 @@
                 <form>
                     <sheet>
                         <group name="falta" string="Ingrese los detalles de su solicitud de incidencia.">
+                            <field name="proceso" required="True"/>
                             <field name="razon_motivo" required="True"/>
                             <field name="tipo_penalizacion" required="True"/>
                         </group>
@@ -57,11 +59,12 @@
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <form string="Candidato">
-                    <header>
+                    <field name="contratado" invisible="True"/>
+                    <header attrs="{'invisible': [('contratado', '=', False)]}">
                         <button name="Incidencia_iniciar_form" string="Iniciar incidencia" type="object" class="oe_highlight"
                          groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_cesegua"/>
                         <button name="Incidencia_solicitar_form" string="Solicitar incidencia" type="object" class="oe_highlight"
-                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_contratista,Habilitacion_contratistas.group_gestor"/>
+                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_gestor"/>
                     </header>
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>
