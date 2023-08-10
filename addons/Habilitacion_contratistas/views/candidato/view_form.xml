@@ -50,6 +50,10 @@
                     <header>
                         <button name="Incidencia_abrir_form" string="Crear incidencia" type="object" class="oe_highlight"
                          groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
+
+                         <button name="Incidencia_solicitud_de_alta" string="Dar de Alta" type="object" class="oe_highlight"
+                         confirm = "¿Seguro que desea dar de alta a este candidato?"
+                         groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
                     </header>
                     <sheet>
                         <field name="foto" widget="image" class="oe_avatar" options='{"zoom": true}'/>

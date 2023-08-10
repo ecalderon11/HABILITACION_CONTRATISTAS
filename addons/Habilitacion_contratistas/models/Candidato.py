@@ -245,7 +245,7 @@ class Candidato(models.Model):
             'res_model' : 'incidencia',
             'view_mode' : 'form',
             'view_type' : 'form',
-            'view_id'   :  view_id,
+            #'view_id'   :  view_id,
             'target'    : 'new',
             'context'   : {
                 'default_model_id'  : self._name,
