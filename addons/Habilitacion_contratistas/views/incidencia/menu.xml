@@ -72,7 +72,7 @@
                     name="Por autorizar" 
                     parent="menu_incidencia" 
                     action="action_incidencia_por_autorizar"
-                    groups="group_administrador,group_gestor"/>
+                    groups="group_administrador,group_gestor,group_contratista"/>
         <menuitem   id="menu_incidencia_por_aprobar" 
                     name="Por aprobar" 
                     parent="menu_incidencia" 
