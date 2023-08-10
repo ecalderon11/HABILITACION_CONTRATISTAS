@@ -41,7 +41,7 @@
             <field name="view_mode">tree,form</field>
             <field name="domain">[
                 ('candidato','!=',False),
-                ('solicitudes.tiempos.autor', '=', uid),
+                ('tiempos.autor', '=', uid),
             ]</field> 
             <field name="view_ids"
                    eval="[

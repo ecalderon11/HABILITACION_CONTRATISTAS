@@ -2,21 +2,11 @@
 <odoo>
     <data>
         <!-- Menu para gestor -->
-        <record model="ir.actions.act_window" id="action_incidencia_por_autorizar">
+        <record model="ir.actions.server" id="action_incidencia_por_autorizar">
             <field name="name">Autorizar incidencias</field>
-            <field name="res_model">candidato.incidencia</field>
-            <field name="view_mode">tree,form</field>
-            <field name="domain">[
-                ('estado.codigo','=','verificarGestor'),
-                ('proceso.codigo', '=', uid),
-            ]</field> 
-            <field name="view_ids"
-                   eval="[
-                            (5, 0, 0),
-                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_incidencia_aprobar_tree')}),
-                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_incidencia_aprobar_form')}),
-                        ]"
-            />
+            <field name="model_id" ref="model_candidato_incidencia"/>
+            <field name="state">code</field>
+            <field name="code">action = model.filter_by_process()</field>
         </record>
         <!-- Menu para cesegua -->
         <record model="ir.actions.act_window" id="action_incidencia_por_aprobar">

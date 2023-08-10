@@ -248,7 +248,8 @@ class Solicitud(models.Model):
         if self.probidad:
             self.Cambiar_a_siguiente_tiempo('probidad1')
         else:
-            self.Cambiar_a_siguiente_tiempo('final')
+            # self.Cambiar_a_siguiente_tiempo('final')
+            self.Finalizar_solicitud()
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
@@ -362,7 +363,7 @@ class Solicitud(models.Model):
             'fecha_inicio'  : datetime.now(),
             'fecha_fin'     : datetime.now(),
             'solicitud'     : self.id,
-            'autor'         : self.env.user,
+            'autor'         : self.env.user.id,
         })
         # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
         # a su siguiente proceso
@@ -384,9 +385,9 @@ class Solicitud(models.Model):
         self.env['solicitud.tiempos'].create({
             'estado'        : estado.id,
             'fecha_inicio'  : datetime.now(),
-            'fecha_fin'     : datetime.now(),
             'solicitud'     : self.id,
-            'autor'         : self.env.user,
+            'fecha_fin'     : datetime.now(),
+            'autor'         : self.env.user.id,
         })
         self.candidato.estado       = 'contratado'
         self.candidato.contratado   = True

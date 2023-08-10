@@ -59,6 +59,7 @@
             <field name="model">candidato</field>
             <field name="arch" type="xml">
                 <form string="Candidato">
+                    <field name="contratado" invisible="True"/>
                     <header attrs="{'invisible': [('contratado', '=', False)]}">
                         <button name="Incidencia_iniciar_form" string="Iniciar incidencia" type="object" class="oe_highlight"
                          groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_cesegua"/>
