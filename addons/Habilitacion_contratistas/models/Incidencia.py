@@ -9,6 +9,7 @@ class Incidencia(models.Model):
     autor               = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
     candidato           = fields.Many2one('candidato', 'Candidato', readonly=True)
     estado              = fields.Many2one('candidato.incidencia.estado', readonly=True)
+    proceso             = fields.Many2one('proceso', string='Proceso asociado a la incidencia', required=True)
     documentos          = fields.One2many('candidato.incidencia.documento', 'incidencia', string='Documentos')
     fases               = fields.One2many('candidato.incidencia.fases', 'incidencia')
     path_folder         = fields.Char(string='Path Folder', readonly=True)
@@ -17,7 +18,7 @@ class Incidencia(models.Model):
     tipo_penalizacion   = fields.Selection([
                                 ('amonestar', 'Amonestación'), 
                                 ('baja', 'Dar de baja')
-                            ], string='Tipo de penalización', default='baja')
+                            ], string='Tipo de penalización', default='baja', required=True)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------

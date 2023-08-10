@@ -8,9 +8,7 @@
             <field name="view_mode">tree,form</field>
             <field name="domain">[
                 ('estado.codigo','=','verificarGestor'),
-                ('candidato.solicitudes.estado.codigo', 'not in', ['rechazo','busqueda']),
-                ('candidato.solicitudes.tiempos.estado.codigo', '=', 'gestor'),
-                ('candidato.solicitudes.tiempos.autor', '=', uid),
+                ('proceso.codigo', '=', uid),
             ]</field> 
             <field name="view_ids"
                    eval="[
@@ -25,7 +23,11 @@
             <field name="name">Aprobar incidencias</field>
             <field name="res_model">candidato.incidencia</field>
             <field name="view_mode">tree,form</field>
-            <field name="domain">['|',('estado.codigo','=','verificarCesegua'),('estado.codigo','=','aprobarCesegua')]</field> 
+            <field name="domain">[
+                '|',
+                ('estado.codigo','=','verificarCesegua'),
+                ('estado.codigo','=','aprobarCesegua')
+            ]</field> 
             <field name="view_ids"
                    eval="[
                             (5, 0, 0),
