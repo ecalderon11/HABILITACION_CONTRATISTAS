@@ -64,7 +64,7 @@
                             </page>
                             <page name="historial" string="Historial de cambios del candidato" groups="Habilitacion_contratistas.group_administrador">
                                 <field name="candidato_hist" readonly="True">
-                                    <tree>
+                                    <tree default_order="fecha_modif desc">
                                         <field name="autor"/>
                                         <field name="fecha_modif"/>
                                         <field name="dpi_formatted"/>

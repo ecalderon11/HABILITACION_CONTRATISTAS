@@ -1,72 +1,111 @@
-from datetime import datetime, date
+from datetime import datetime
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Incidencia(models.Model):
-    _name                       = 'candidato.incidencia'
-    _description                = 'Incidencias cometidas por el candidato'
-    autor                       = fields.Many2one('res.users', string='Autor', readonly=True)
-    candidato                   = fields.Many2one('candidato', 'Candidato', readonly=True)
-    razon                       = fields.Char(string='Razón', required=True)
-    detalle                     = fields.Text(string='Detalle', required=True)
-    fecha_alta                  = fields.Date(string='Fecha de alta')
-    fecha_creacion              = fields.Datetime(string='Fecha de Creación', readonly=True)
-    tiempo_penalizacion         = fields.Selection([
-                                    ('definido', 'Definido'), 
-                                    ('indefinido', 'Indefinido')
-                                ], string='Tiempo de Penalización', required=True)
-    tiempo_fecha_penalizacion   = fields.Char(string='Fecha de alta', compute='_compute_tiempo_fecha_penalizacion')
+    _name               = 'candidato.incidencia'
+    _description        = 'Incidencias cometidas por el candidato'
+    autor               = fields.Many2one('res.users', string='Autor', readonly=True, default=lambda self: self.env.user)
+    candidato           = fields.Many2one('candidato', 'Candidato', readonly=True)
+    estado              = fields.Many2one('candidato.incidencia.estado', readonly=True)
+    proceso             = fields.Many2one('proceso', string='Proceso asociado a la incidencia', required=True)
+    documentos          = fields.One2many('candidato.incidencia.documento', 'incidencia', string='Documentos')
+    fases               = fields.One2many('candidato.incidencia.fases', 'incidencia')
+    path_folder         = fields.Char(string='Path Folder', readonly=True)
+    razon_motivo        = fields.Char(string='Razon o motivo del inicio de la incidencia', required=True)
+    fecha_creacion      = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
+    tipo_penalizacion   = fields.Selection([
+                                ('amonestar', 'Amonestación'), 
+                                ('baja', 'Dar de baja')
+                            ], string='Tipo de penalización', default='baja', required=True)
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    @api.depends('tiempo_penalizacion', 'fecha_alta')
-    def _compute_tiempo_fecha_penalizacion(self):
-        """
-            Método llamado para mostrar en el listado de incidencias "indefinido" o la fecha si es que
-            esta definida la fecha de alta
-        """
-        for incidencia in self:
-            tiempo_penalizacion = incidencia.tiempo_penalizacion
-            if tiempo_penalizacion == 'definido':
-                incidencia.tiempo_fecha_penalizacion = incidencia.fecha_alta
-            else:
-                # Obtiene el texto que actualmente tiene la variable tiempo_penalización (texto, no valor)
-                tiempo_display_name = dict(incidencia.fields_get(allfields=['tiempo_penalizacion'])['tiempo_penalizacion']['selection']).get(incidencia.tiempo_penalizacion)
-                incidencia.tiempo_fecha_penalizacion = tiempo_display_name
+    def filter_by_process(self):
+        tree_id = self.env.ref("Habilitacion_contratistas.view_incidencia_aprobar_tree")
+        form_id = self.env.ref("Habilitacion_contratistas.view_incidencia_aprobar_form")
+        proceso_codigo = self.env.user.proceso.codigo
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Autorizar incidencias',
+            'view_mode': 'tree,form',
+            'res_model': 'candidato.incidencia',
+            'domain': [
+                ('estado.codigo','=','verificarGestor'),
+                ('proceso.codigo','=',proceso_codigo)
+                ],
+            # if you don't want to specify form for example
+            # (False, 'form') just pass False 
+            'views': [(tree_id.id, 'tree'), (form_id.id, 'form')],
+            'target': 'current',
+        }
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     @api.model
     def create(self, values):
         """
             Método sobreescrito (@override) que es llamado siempre que se cree un nuevo registro en el
-            modelo de Incidencia, aqui se verifica que se cumpla con los requisitos de la fecha de 
-            penalización antes de añadir la incidencia y cambiar el estado de cliente de
-            activo -> lista_negra
+            modelo de Incidencia, aqui se verifica quien ha enviado la incidencia.
         """
-        # Verifica si se ha definido una fecha limite de penalización, y si es asi que esta fecha
-        # sea menor que la actual
-        if values.get('tiempo_penalizacion') == 'definido' and not values.get('fecha_alta'):
-            raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
-        elif values.get('fecha_alta'):
-            fecha_alta = values.get('fecha_alta')
-            if fecha_alta <= date.now():
-                raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
-        incidencia  = super(Incidencia, self).create(values)
-        # Actualiza los datos de incidencia para mover al candidato a lista_negra
-        candidato               = incidencia.candidato
-        candidato.estado        = 'lista_negra'
-        # Actualiza la solicitud para colocarla como "rechazada" si es que esta se encuentra activa
-        # o en proceso
-        solicitud = candidato.solicitud.filtered(lambda solicitud: solicitud.estado.codigo != "final" and solicitud.estado != "rechazo")
-        if solicitud:
-            # Termina el registro del tiempo del proceso actual
-            solicitud_tiempo            = solicitud.tiempos.filtered(lambda tiempo: tiempo.estado == solicitud.estado)
-            solicitud_tiempo.fecha_fin  = datetime.now()
-            solicitud_tiempo.autor      = self.env.user
-            # Actualiza la solicitud actual para terminarla y marcarla como "Rechazada"
-            solicitud.estado            = self.env['solicitud.estado'].search([('codigo', '=', 'rechazo')]).id 
-            solicitud.fecha_fin_solic   = datetime.now()
+        incidencia      = super(Incidencia, self).create(values)
+        incidencia_fase = self.env['candidato.incidencia.fases'].create({
+                            'estado'        : self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id,
+                            'fecha_inicio'  : datetime.now(),
+                            'incidencia'    : incidencia.id,
+                        })
+        # Termina el registro de  la fase actual
+        incidencia_fase.fecha_fin   = datetime.now()
+        incidencia_fase.autor       = self.env.user
+        # Verifica si el que ha enviado la incidencia es CESEGUA
+        if self.env.user.has_group('Habilitacion_contratistas.group_cesegua'):
+            codigo = 'verificarGestor'
+        # Si el que ha enviado la incidencia es el gestor
+        else:
+            codigo = 'verificarCesegua'
+        # Inicia el registro para la siguiente fase
+        estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
+        incidencia.write({
+            'estado': estado.id
+        })
+        self.env['candidato.incidencia.fases'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'incidencia'    : incidencia.id,
+        })
         return incidencia
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Incidencia_subir_documentacion(self):
+        """
+            Método que muestra un formulario para subir la documentacion
+            necesaria para proceguir con la incidencia
+        """
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_documento').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Subir la documentacion necesaria',
+            'res_model' : 'candidato.incidencia.documento',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'context'   : {
+                'default_estado'    : self.estado.id,
+                'default_incidencia' : self.id
+            }
+        } 
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Cambiar_a_siguiente_fase(self, codigo):
+        # Termina el registro de  la fase actual
+        incidencia_fase = self.fases.filtered(lambda fase: fase.estado == self.estado)
+        incidencia_fase.fecha_fin   = datetime.now()
+        incidencia_fase.autor       = self.env.user
+        # Inicia el registro para la siguiente fase
+        estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
+        self.estado = estado.id
+        self.env['candidato.incidencia.fases'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'incidencia'    : self.id,
+        })
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------

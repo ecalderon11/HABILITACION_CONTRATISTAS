@@ -21,28 +21,61 @@
             <field name="view_mode">tree,form</field>
             <field name="view_id" ref="view_candidato_ver_todos"/>
         </record>
+        <record model="ir.actions.act_window" id="action_candidato_ver_todos_contratados">
+            <field name="name">Ver Candidatos</field>
+            <field name="res_model">candidato</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('contratado','=',True)]</field> 
+            <field name="view_id" ref="view_candidato_ver_todos"/>
+        </record>
         <record model="ir.actions.act_window" id="action_candidato_form">
             <field name="name">Nuevo Candidato</field>
             <field name="res_model">candidato</field>
             <field name="view_mode">form</field>
             <field name="view_id" ref="view_candidato_form"/>
         </record>
+        <!-- Menu para gestor -->
+        <record model="ir.actions.act_window" id="action_candidato_ver_solicitudes_gestor">
+            <field name="name">Log de solicitudes gestionadas</field>
+            <field name="res_model">solicitud</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[
+                ('candidato','!=',False),
+                ('tiempos.autor', '=', uid),
+            ]</field> 
+            <field name="view_ids"
+                   eval="[
+                            (5, 0, 0),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_candidato_ver_solicitudes')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
+                        ]"
+            />
+        </record>
 
         <!-- Barra para candidato -->
         <menuitem   id="menu_candidato" 
                     name="Candidato" 
-                    parent="menu_principal"
-                    groups="group_administrador"/>
+                    parent="menu_principal"/>
         <menuitem   id="menu_candidato_ver_solicitudes" 
                     name="Ver solicitudes" 
                     parent="menu_candidato" 
                     action="action_candidato_ver_solicitudes"
                     groups="group_administrador"/>
+        <menuitem   id="menu_candidato_ver_solicitudes_gestor" 
+                    name="Ver solicitudes aprobadas" 
+                    parent="menu_candidato" 
+                    action="action_candidato_ver_solicitudes_gestor"
+                    groups="group_administrador,group_gestor"/>
         <menuitem   id="menu_candidato_todos" 
                     name="Ver todos" 
                     parent="menu_candidato" 
                     action="action_candidato_ver_todos"
                     groups="group_administrador"/>
+        <menuitem   id="menu_candidato_todos_contratados" 
+                    name="Ver contratados" 
+                    parent="menu_candidato" 
+                    action="action_candidato_ver_todos_contratados"
+                    groups="group_administrador,group_cesegua,group_gestor"/>
         <menuitem   id="menu_candidato_nuevo" 
                     name="Nuevo" 
                     parent="menu_candidato" 

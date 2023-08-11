@@ -231,9 +231,7 @@ class Documento(models.Model):
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al siguiente
         if self.solicitud.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
-            self.solicitud.Cambiar_a_siguiente_tiempo('final')
-            self.solicitud.candidato.estado = 'activo'
-            self.solicitud.fecha_fin_solic  = datetime.now()
+            self.solicitud.Finalizar_solicitud()
         # Regresa un pop-up indicando el éxito de la solicitud
         return {
                 'type'  : 'ir.actions.client',
@@ -254,14 +252,7 @@ class Documento(models.Model):
         # Guardar los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al rechazado
-        self.solicitud.Cambiar_a_siguiente_tiempo('rechazo')
-        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
-        # a su siguiente proceso
-        self.solicitud.candidato.estado = 'hold'
-        # Establecer el tiempo de 'hold'
-        meses_hold = self.env['ir.config_parameter'].sudo().get_param('Habilitacion_contratistas.meses_hold', default='6')
-        self.solicitud.fecha_fin_solic      = datetime.now()
-        self.solicitud.candidato.fecha_hold = datetime.now() + timedelta(int(meses_hold) * 30)
+        self.solicitud.Rechazar_solicitud()
         # Regresar un pop-up indicando que la solicitud ha sido rechazada
         return {
                 'type'  : 'ir.actions.client',
