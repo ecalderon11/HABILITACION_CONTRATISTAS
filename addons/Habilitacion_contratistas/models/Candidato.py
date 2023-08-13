@@ -255,23 +255,6 @@ class Candidato(models.Model):
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Incidencia_solicitud_de_alta(self):
-        """
-            Método encargado de abrir un form para crear una nueva solicitud de
-            alta de incidencia realizada por recursos humanos.
-        """
-        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_form_alta').id
-        return {
-            'type'      : 'ir.actions.act_window',
-            'name'      : '¿Esta seguro de dar de atla a este candidato?',
-            'res_model' : 'incidencia',
-            'view_mode' : 'form',
-            'view_type' : 'form',
-            #'view_id'   :  view_id,
-            'target'    : 'new',
-            'context'   : {
-                'default_model_id'  : self._name,
-                'default_candidato' : self.id,
-            }
-        }
+        self.estado = 'activo'
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
