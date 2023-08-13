@@ -59,19 +59,21 @@ class Incidencia(models.Model):
         # Verifica si el que ha enviado la incidencia es CESEGUA
         if self.env.user.has_group('Habilitacion_contratistas.group_cesegua'):
             codigo = 'verificarGestor'
+            # Inicia el registro para la siguiente fase
+            estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
+            incidencia.write({
+                'estado': estado.id
+            })
+            self.env['candidato.incidencia.fases'].create({
+                'estado'        : estado.id,
+                'fecha_inicio'  : datetime.now(),
+                'incidencia'    : incidencia.id,
+            })
         # Si el que ha enviado la incidencia es el gestor
         else:
-            codigo = 'verificarCesegua'
-        # Inicia el registro para la siguiente fase
-        estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
-        incidencia.write({
-            'estado': estado.id
-        })
-        self.env['candidato.incidencia.fases'].create({
-            'estado'        : estado.id,
-            'fecha_inicio'  : datetime.now(),
-            'incidencia'    : incidencia.id,
-        })
+            incidencia.write({
+                'estado': self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id
+            })
         return incidencia
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -90,6 +92,27 @@ class Incidencia(models.Model):
             'context'   : {
                 'default_estado'    : self.estado.id,
                 'default_incidencia' : self.id
+            }
+        } 
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Incidencia_gestor_subir_documentacion(self):
+        """
+            Método que muestra un formulario para subir la documentacion
+            necesaria para iniciar la incidencia del lado del gestor
+        """
+        view_id = self.env.ref('Habilitacion_contratistas.view_incidencia_documento_gestor').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Subir la documentacion necesaria',
+            'res_model' : 'candidato.incidencia.documento',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'target'    : 'current',
+            'context'   : {
+                'default_estado'        : self.estado.id,
+                'default_incidencia'    : self.id,
+                'default_descripcion'   : 'Formulario de baja'
             }
         } 
     #-----------------------------------------------------------------

@@ -43,5 +43,26 @@
                 </form>
             </field>
         </record>
+        <!-- Vista del formulario de documentos de incidencia -->
+        <record model="ir.ui.view" id="view_incidencia_documento_gestor">
+            <field name="name">incidencia.documento.form</field>
+            <field name="model">candidato.incidencia.documento</field>
+            <field name="arch" type="xml">
+                 <form>
+                    <header>
+                        <button name="Gestor_solicitar" string="Solicitar incidencia" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="descripcion" invisible="True"/>
+                        </group>
+                        <group>
+                            <field name="cantidad_rutas" readonly="1"/>
+                        </group>
+                        <button name="Subir_archivo_generico" string="Subir formulario" type="object" class="btn-primary"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
     </data>
 </odoo>

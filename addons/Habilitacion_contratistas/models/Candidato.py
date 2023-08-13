@@ -247,7 +247,7 @@ class Candidato(models.Model):
             'view_mode' : 'form',
             'view_type' : 'form',
             'view_id'   :  view_id,
-            'target'    : 'new',
+            'target'    : 'current',
             'context'   : {
                 'default_candidato' : self.id,
             },
