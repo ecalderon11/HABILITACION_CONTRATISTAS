@@ -2,6 +2,7 @@ from ..code.OKMDocuments import OkmDocument
 from datetime import datetime
 from dotenv import load_dotenv
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 import os
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
@@ -89,6 +90,25 @@ class DocumentoIncidencia(models.Model):
                     os.remove(file_path)
             except Exception as e:
                 pass
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Gestor_solicitar(self):
+        """
+            Método para iniciar la solicitud de incidencia desde el gestor
+        """
+        if self.cantidad_rutas == 0:
+            raise ValidationError("Para solicitar la incidencia debe de subir el formulario de baja.")
+        self.Guardar_documento(self.rutas, self.incidencia)
+        self.incidencia.Cambiar_a_siguiente_fase('verificarCesegua')
+        return {
+            'type'  : 'ir.actions.client',
+            'tag'   : 'display_notification',
+            'params': {
+                'sticky'    :  False,
+                'title'     : 'Solicitud de incidencia enviada',
+                'message'   : 'La solicitud de incidencia ha sido enviada a CESEGUA para su verificación.',
+            }
+        }
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Gestor_autorizar(self):
