@@ -22,7 +22,7 @@
             <field name="view_id" ref="view_candidato_ver_todos"/>
         </record>
         <record model="ir.actions.act_window" id="action_candidato_ver_todos_contratados">
-            <field name="name">Ver Candidatos</field>
+            <field name="name">Ver Contratados</field>
             <field name="res_model">candidato</field>
             <field name="view_mode">tree,form</field>
             <field name="domain">[('contratado','=',True)]</field> 
