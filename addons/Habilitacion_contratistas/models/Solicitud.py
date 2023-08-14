@@ -221,7 +221,7 @@ class Solicitud(models.Model):
             if candidato.estado == 'activo':
                 # El candidato existe y esta habilitado para su contratación
                 estado = self.env['solicitud.estado'].search([('codigo', '=', 'iniciar')])
-                self.solicitud.write({
+                self.write({
                     'candidato'         : candidato,
                     'fecha_solicitud'   : datetime.now(),
                     'contratista'       : self.env.user,
@@ -421,6 +421,7 @@ class Solicitud(models.Model):
         })
         self.candidato.estado       = 'contratado'
         self.candidato.contratado   = True
+        self.candidato.proceso      = self.proceso.id
         self.fecha_fin_solic        = datetime.now()
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
