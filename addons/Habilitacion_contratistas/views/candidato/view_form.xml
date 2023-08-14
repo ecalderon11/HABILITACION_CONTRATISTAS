@@ -192,6 +192,7 @@
                                             <field name="fecha_egreso" readonly="True"/>
                                         </group>
                                         <group string="Estado del proceso">
+                                            <field name="proceso" readonly="True"/>
                                             <field name="estado" readonly="True"/>
                                             <field name="fecha_hold" readonly="True" attrs="{'invisible': ['|',('fecha_hold', '=', False),('estado', '=', 'lista_negra')]}"/>
                                         </group>

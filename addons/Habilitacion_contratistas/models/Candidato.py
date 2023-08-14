@@ -15,6 +15,7 @@ class Candidato(models.Model):
     empresa         = fields.Many2one('res.company', string='Empresa', help='Empresa solicitante.')
     municipio       = fields.Many2one('departamento.municipio', 'Municipio', required=True, help='Municipio o provincia (Seleccionar primero un departamento).')
     municipio_ex    = fields.Many2one('departamento.municipio', string='Municipio o provincia de origen')
+    proceso         = fields.Many2one('proceso', string='Proceso')
     incidencias     = fields.One2many('candidato.incidencia', 'candidato', string='Incidencias')
     solicitudes     = fields.One2many('solicitud', 'candidato', string='Solicitudes')
     apellido_1      = fields.Char(string='Primer apellido', help='Primer apellido del candidato.')
@@ -86,6 +87,23 @@ class Candidato(models.Model):
         ('usuario_uniq', 'unique (usuario)', 'El usuario a ingresar ya existe.'),
     ]
     #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def filter_by_process(self):
+        tree_id = self.env.ref("Habilitacion_contratistas.view_candidato_ver_todos")
+        proceso_codigo = self.env.user.proceso.codigo
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Ver Contratados',
+            'view_mode': 'tree,form',
+            'res_model': 'candidato',
+            'domain': [
+                ('contratado','=',True),
+                ('proceso.codigo','=',proceso_codigo)
+                ],
+            'views': [(tree_id.id, 'tree')],
+            'target': 'current',
+        }
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     @api.depends('dpi')
