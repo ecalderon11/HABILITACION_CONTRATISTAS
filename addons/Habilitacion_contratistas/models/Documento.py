@@ -179,6 +179,8 @@ class Documento(models.Model):
                         'message'   : 'Por favor suba un documento de DPI válido.',
                     }
                 }
+        existe_cv.cat_archivo = ''
+        existe_dpi.cat_archivo = ''
         # Crea la carpeta en OpenKM 
         self.solicitud.write({
             'path_folder'   : document_api.create_new_folder_request(
