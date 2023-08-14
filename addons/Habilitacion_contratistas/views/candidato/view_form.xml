@@ -98,7 +98,6 @@
                 <form>
                     <sheet>
                         <group name="falta" string="Ingrese los detalles de su solicitud de incidencia.">
-                            <field name="proceso" required="True"/>
                             <field name="razon_motivo" required="True"/>
                             <field name="tipo_penalizacion" required="True"/>
                         </group>
