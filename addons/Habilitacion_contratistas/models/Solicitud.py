@@ -39,6 +39,24 @@ class Solicitud(models.Model):
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
+    def filter_by_process(self):
+        tree_id = self.env.ref("Habilitacion_contratistas.view_gestor_ver_autorizables")
+        form_id = self.env.ref("Habilitacion_contratistas.view_solicitud_form")
+        proceso_codigo = self.env.user.proceso.codigo
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Autorizar candidato',
+            'view_mode': 'tree,form',
+            'res_model': 'solicitud',
+            'domain': [
+                ('estado.codigo','=','gestor'),
+                ('proceso.codigo','=',proceso_codigo)
+                ],
+            'views': [(tree_id.id, 'tree'), (form_id.id, 'form')],
+            'target': 'current',
+        }
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
     @api.depends('candidato')
     def _compute_candidato_hist(self):
         if self.candidato:
