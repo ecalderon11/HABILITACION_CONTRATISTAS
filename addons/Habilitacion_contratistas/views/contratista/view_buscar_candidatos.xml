@@ -6,12 +6,15 @@
             <field name="model">solicitud</field>
             <field name="arch" type="xml">
                 <form>
-                    <group>
-                        <field name="dpi_search"/>
-                    </group>
-                        <button name="Contratista_buscar_candidato" string="Buscar" type="object"/>
-                        <button name="Contratista_solicitar_candidato" string="Solicitar" type="object" class="btn-secondary"/>
+                    <sheet>
+                        <group>
+                            <field name="dpi_search"/>
+                        </group>
+                        <button name="Contratista_buscar_candidato" string="Buscar" type="object" class="btn-primary"/>   <button name="Contratista_solicitar_candidato" string="Solicitar" type="object" class="btn-primary"/>
                         <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                        
+                    </sheet>
+                   
                 </form>
             </field>
         </record>

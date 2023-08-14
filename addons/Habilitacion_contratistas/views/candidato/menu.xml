@@ -70,7 +70,7 @@
                     name="Ver todos" 
                     parent="menu_candidato" 
                     action="action_candidato_ver_todos"
-                    groups="group_administrador"/>
+                    groups="group_administrador,group_rrhh"/>
         <menuitem   id="menu_candidato_todos_contratados" 
                     name="Ver contratados" 
                     parent="menu_candidato" 
