@@ -16,6 +16,7 @@ def compress_pdf(input_file_path):
         compresiones al mes maximas)
     """
     try:
+        return 'a'
         os.system('pdf-compressor --set-api-key ' + os.getenv('PDF_PUBLICKEY'))
         os.system("pdf-compressor '" + input_file_path + "'")
         _logger.debug("¡PDF comprimido exitosamente!")
