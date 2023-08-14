@@ -60,7 +60,8 @@ class Ruta(models.Model):
             y lo almacena en la carpeta temporal para poder luego descargarlo desde
             el return de odoo
         """
-        document_api.getDocument(self.openkm_uid, self.nombre_archivo)
+        if self.cat_archivo != 'CV' and self.cat_archivo != 'DPI':
+            document_api.getDocument(self.openkm_uid, self.nombre_archivo)
         return {             
             'type'              : 'ir.actions.act_url',                         
             'target'            : 'new',             
