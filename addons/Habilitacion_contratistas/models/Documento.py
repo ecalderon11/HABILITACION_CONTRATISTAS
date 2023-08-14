@@ -192,12 +192,7 @@ class Documento(models.Model):
             'proceso'       : self.env.user.proceso.id
         })
         # Inicia el registro de tiempo para el gestor
-        estado  = self.env['solicitud.estado'].search([('codigo', '=', 'gestor')]) 
-        self.env['solicitud.tiempos'].create({
-            'estado'        : estado.id,
-            'fecha_inicio'  : datetime.now(),
-            'solicitud'     : self.solicitud.id,
-        })
+        self.solicitud.Cambiar_a_siguiente_tiempo('gestor')
         # Guarda los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
         # Actualiza los datos de candidato
@@ -205,13 +200,6 @@ class Documento(models.Model):
         candidato.write({
             'estado'        : 'en_proceso',
             'fecha_ingreso' : datetime.now()
-        })
-        # Actualiza los datos de solicitud
-        self.solicitud.write({
-            'estado'            : estado,
-            'candidato'         : candidato,
-            'fecha_solicitud'   : datetime.now(),
-            'contratista'       : self.env.user
         })
         # Regresa un mensaje de éxito
         return {
@@ -233,7 +221,9 @@ class Documento(models.Model):
         """
         self.Guardar_documento(self.rutas, self.solicitud)
         # Pasar del estado actual al siguiente
-        if self.solicitud.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
+        if self.solicitud.estado.codigo == 'probidad1': 
+            self.solicitud.Cambiar_a_siguiente_tiempo('probidad2')
+        elif self.solicitud.estado.codigo == 'probidad2':     # Estado de probidad programada -> Finalizado
             self.solicitud.Finalizar_solicitud()
         # Regresa un pop-up indicando el éxito de la solicitud
         return {
