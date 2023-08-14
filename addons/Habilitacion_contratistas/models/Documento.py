@@ -187,6 +187,7 @@ class Documento(models.Model):
                                     datetime.now().day,
                                     'SOLI'+str(self.solicitud.id)+'-'+ self.solicitud.dpi_search
                                 ),
+            'proceso'       : self.env.user.proceso.id
         })
         # Inicia el registro de tiempo para el gestor
         estado  = self.env['solicitud.estado'].search([('codigo', '=', 'gestor')]) 

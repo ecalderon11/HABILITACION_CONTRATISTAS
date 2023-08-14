@@ -2,18 +2,11 @@
 <odoo>
     <data>
         <!-- Menu para gestor -->
-        <record model="ir.actions.act_window" id="action_gestor_ver_autorizables">
+        <record model="ir.actions.server" id="action_gestor_ver_autorizables">
             <field name="name">Autorizar candidato</field>
-            <field name="res_model">solicitud</field>
-            <field name="view_mode">tree,form</field>
-            <field name="domain">[('estado.codigo','=','gestor')]</field> 
-            <field name="view_ids"
-                   eval="[
-                            (5, 0, 0),
-                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_gestor_ver_autorizables')}),
-                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_solicitud_form')}),
-                        ]"
-            />
+            <field name="model_id" ref="model_solicitud"/>
+            <field name="state">code</field>
+            <field name="code">action = model.filter_by_process()</field>
         </record>
 
         <!-- Barra para gestor -->
