@@ -267,6 +267,7 @@ class Candidato(models.Model):
             'target'    : 'new',
             'context'   : {
                 'default_candidato' : self.id,
+                'default_proceso'   : self.proceso.id
             },
         }
     #-----------------------------------------------------------------

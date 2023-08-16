@@ -30,7 +30,7 @@
                 <form>
                     <sheet>
                         <group name="falta" string="Detalles de la incidencia.">
-                            <field name="proceso" required="True"/>
+                            <field name="proceso" required="True" options="{'no_open': True}"/>
                             <field name="razon_motivo" required="True"/>
                         </group>
                         <notebook>
