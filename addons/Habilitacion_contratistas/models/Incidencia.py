@@ -91,6 +91,8 @@ class Incidencia(models.Model):
                 'fecha_inicio'  : datetime.now(),
                 'incidencia'    : incidencia.id,
             })
+        else:
+            incidencia.estado = self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id
         return incidencia
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -181,10 +183,7 @@ class Incidencia(models.Model):
             'fecha_fin'     : datetime.now(),
             'autor'         : self.env.user.id,
         })
-        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
-        # a su siguiente proceso
-        if self.tiempo_penalizacion == 'definido':
-            self.candidato.fecha_hold = self.fecha_alta
+       
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Finalizar_solicitud(self):
@@ -206,3 +205,4 @@ class Incidencia(models.Model):
         # a su siguiente proceso
         if self.tiempo_penalizacion == 'definido':
             self.candidato.fecha_hold = self.fecha_alta
+        self.candidato.estado = 'lista_negra'
