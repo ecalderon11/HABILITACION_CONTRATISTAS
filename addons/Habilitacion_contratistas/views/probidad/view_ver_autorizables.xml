@@ -1,0 +1,31 @@
+<odoo>
+    <data>
+        <!-- Vista de busqueda de candidatos autorizables -->
+        <record model="ir.ui.view" id="view_probidad_programar">
+            <field name="name">probidad.programar_fecha</field>
+            <field name="model">solicitud</field>
+            <field name="arch" type="xml">
+                <form delete="false" create="false">
+                    <group>
+                        <field name="fecha_probidad" required="1"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+        <!-- Vista de busqueda de candidatos autorizables -->
+        <record model="ir.ui.view" id="view_rrhh_ver_autorizables">
+            <field name="name">rrhh.ver.autorizables</field>
+            <field name="model">solicitud</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="contratista" widget="many2one_avatar_user"/>
+                    <field name="candidato"/>
+                    <field name="fecha_probidad" readonly="True"/>
+                    <button name="Generico_aprobar_con_documento" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('fecha_probidad', '=', False)]}"/>      
+                    <button name="Probidad_programar" type="object" string="Programar fecha" icon="fa-calendar-check-o"/>                          
+                    <button name="Generico_rechazar_con_documento" type="object" string="Rechazar" icon="fa-times"/> 
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>

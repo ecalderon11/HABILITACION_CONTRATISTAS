@@ -3,12 +3,12 @@
         <!-- Vista del formulario de archivos a subir -->
         <record model="ir.ui.view" id="view_ruta_form">
             <field name="name">Ruta.form</field>
-            <field name="model">ruta</field>
+            <field name="model">documento.ruta</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
                         <group>
-                            <field name="campo" string="Tipo de archivo"/>
+                            <field name="nombre_archivo" string="Nombre del archivo"/>
                         </group>
                         <group>
                             <field name="archivo" options="{'accepted_file_extensions': '.pdf'}"/>
@@ -24,7 +24,7 @@
             <field name="arch" type="xml">
                  <form>
                     <header>
-                        <button name="guardar_documento_aprobar" string="Aprobar" type="object" class="btn-primary"/>
+                        <button name="Generico_aprobar_solicitud" string="Aprobar" type="object" class="btn-primary"/>
                     </header>
                     <sheet>
                         <group>
@@ -33,7 +33,7 @@
                         <group>
                             <field name="cantidad_rutas" readonly="1"/>
                         </group>
-                        <button name="action_subir_archivo" string="Subir archivo" type="object" class="btn-primary"/>
+                        <button name="Subir_archivo_generico" string="Subir archivo" type="object" class="btn-primary"/>
                     </sheet>
                 </form>
             </field>
@@ -45,7 +45,7 @@
             <field name="arch" type="xml">
                  <form>
                     <header>
-                        <button name="guardar_documento_rechazar" string="Denegar" type="object" class="btn-primary"/>
+                        <button name="Generico_rechazar_solicitud" string="Denegar" type="object" class="btn-primary"/>
                     </header>
                     <sheet>
                         <group>
@@ -54,7 +54,7 @@
                         <group>
                             <field name="cantidad_rutas" readonly="1"/>
                         </group>
-                        <button name="action_subir_archivo" string="Subir archivo" type="object" class="btn-primary"/>
+                        <button name="Subir_archivo_generico" string="Subir archivo" type="object" class="btn-primary"/>
                     </sheet>
                 </form>
             </field>

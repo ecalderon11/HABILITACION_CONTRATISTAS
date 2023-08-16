@@ -1,18 +1,33 @@
 <odoo>
     <data>
+
+        <!-- Vista de lista para los procesos -->
+        <record id="proceso_view_tree" model="ir.ui.view">
+            <field name="name">proceso.view.tree</field>
+            <field name="model">proceso</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="codigo"/>
+                    <field name="nombre"/>
+                </tree>
+            </field>
+        </record>
         <!-- Vista de búsqueda del candidato por DPI -->
         <record model="ir.ui.view" id="view_contratista_buscar_candidatos">
             <field name="name">contratista.buscar.candidatos</field>
             <field name="model">solicitud</field>
             <field name="arch" type="xml">
-                <!-- Define la vista personalizada con el cuadro de texto y los botones -->
                 <form>
-                    <group>
-                        <field name="dpi_search"/>
-                    </group>
-                        <button name="contratista_buscarCandidato" string="Buscar" type="object"/>
-                        <button name="contratista_solicitarCandidato" string="Solicitar" type="object" class="btn-secondary"/>
+                    <sheet>
+                        <group>
+                            <field name="dpi_search"/>
+                            <field name="proceso" options="{'no_open': True}"/>
+                        </group>
+                        <button name="Contratista_solicitar_candidato" string="Buscar" type="object" class="btn-primary"/>
                         <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                        
+                    </sheet>
+                   
                 </form>
             </field>
         </record>

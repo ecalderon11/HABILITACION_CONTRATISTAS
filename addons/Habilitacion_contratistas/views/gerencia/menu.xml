@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <record id="gerencia_tree_action" model="ir.actions.act_window">
+            <field name="name">Ver Gerencias</field>
+            <field name="res_model">gerencia</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="gerencia_view_tree"/>
+                       
+        </record>
+
+        <record id="gerencia_form_action" model="ir.actions.act_window">
+            <field name="name">Ver Gerencias</field>
+            <field name="res_model">gerencia</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="gerencia_view_form"/>
+                       
+        </record>
+
+
+        <menuitem
+            id="gerencia_menu"
+            name="Gerencias"
+            parent="menu_principal"/>
+        
+        <menuitem
+            id="gerencia_ver_menu"
+            name="Ver todas"
+            parent="gerencia_menu"
+            action="gerencia_tree_action"
+            groups="group_administrador"/>
+        
+        <menuitem
+            id="gerencia_nuevo_menu"
+            name="Nueva gerencia"
+            parent="gerencia_menu"
+            action="gerencia_form_action"
+            groups="group_administrador"/>
+        
+    </data>
+    
+
+</odoo>

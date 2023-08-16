@@ -3,14 +3,13 @@
         <!-- Vista del formulario de archivos - contratista -->
         <record model="ir.ui.view" id="view_subir_dpi_cv_ruta">
             <field name="name">Ruta.form</field>
-            <field name="model">ruta</field>
+            <field name="model">documento.ruta</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
                         <group edit="false">
-                            <field name="campo" invisible="1"/>
-                            <field name="campo_contrat" string="Tipo de archivo"/>
-                            <field name="nombre_archivo" string="Nombre del archivo" readonly="1"/>
+                            <field name="cat_archivo" readonly="1"/>
+                            <field name="nombre_archivo" invisible="True"/>
                         </group>
                         <group>
                             <field name="archivo" options="{'accepted_file_extensions': '.pdf'}"/>
@@ -26,17 +25,27 @@
             <field name="arch" type="xml">
                  <form>
                     <header>
-                        <button name="guardar_documento_contratista" string="Solicitar" type="object" class="btn-primary"/>
+                        <button name="Contratista_aprobar_solicitud" string="Solicitar" type="object" class="btn-primary"/>
                     </header>
                     <sheet>
                         <group>
-                            <group>
-                                <button name="subir_cv" type="object" string="Subir cv" class="btn-primary"/>
-                            </group>
-                            <group>
-                                <button name="subir_dpi" type="object" string="Subir DPI" class="btn-primary"/>
-                            </group>
+                            <field name="candidato" />
                         </group>
+                        <div style="text-align:center">
+                            <button name="Subir_archivo_DPI" type="object" string="Subir DPI" class="btn-primary"/>     <button name="Subir_archivo_CV" type="object" string="Subir CV" class="btn-primary"/>                       
+                        </div>
+                        <notebook>
+                            <page name="documento" string="Documentos">
+                                <field name="rutas" readonly="True" edit="False">
+                                    <tree>
+                                        <field name="nombre_archivo"/>
+                                    </tree>
+                                    <form>
+                                        <button name="Descargar_archivo" type="object" string="Descargar" class="oe_highlight"/>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
                     </sheet>
                 </form>
             </field>

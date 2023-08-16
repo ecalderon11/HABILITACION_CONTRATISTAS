@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+        <!-- Vista de busqueda de candidatos aprobados -->
+        <record model="ir.ui.view" id="view_reporte_ver_candidatos_aprobados">
+            <field name="name">reporte.ver.aprobados</field>
+            <field name="model">solicitud</field>
+            <field name="arch" type="xml">
+                <tree delete="false" create="false">
+                    <field name="contratista" widget="many2one_avatar_user"/>
+                    <field name="candidato"/>
+                    <field name="estado"/>
+                    <field name="fecha_solicitud"/>
+                    <field name="fecha_fin_solic"/>
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>
