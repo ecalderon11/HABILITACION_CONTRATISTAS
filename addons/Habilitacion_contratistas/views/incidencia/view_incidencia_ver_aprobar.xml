@@ -92,7 +92,6 @@
                     <field name="razon_motivo"/>
                     <field name="estado" readonly="True"/>
                     <field name="proceso" readonly="True"/>
-                    <field name="tiempo_fecha_penal" readonly="True" widget="text"  options='{"no_create_edit": true}' compute="_compute_tiempo_fecha_penal"/>
                     <field name="tipo_penalizacion"/>
                 </tree>
             </field>

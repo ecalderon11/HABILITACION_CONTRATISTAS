@@ -133,7 +133,8 @@
                             attrs="{'invisible': [ ('estado', '!=', 'hold')]}"
                             groups="Habilitacion_contratistas.group_administrador,Habilitacion_contratistas.group_rrhh"/>
 
-                        <button string="Solicitar" name="Contratista_solicitar_candidato" type="object" class="oe_highlight"/>                        
+                        <button string="Solicitar" name="Contratista_solicitar_candidato" type="object" class="oe_highlight"
+                        attrs="{'invisible': [('estado', '!=', 'activo')]}"/>                        
 
                     </header>
                     <sheet>

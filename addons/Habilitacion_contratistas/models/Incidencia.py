@@ -70,28 +70,19 @@ class Incidencia(models.Model):
             Método sobreescrito (@override) que es llamado siempre que se cree un nuevo registro en el
             modelo de Incidencia, aqui se verifica quien ha enviado la incidencia.
         """ 
-        # Verifica si se ha definido una fecha limite de penalización, y si es asi que esta fecha
-        # sea menor que la actual
-        if values.get('tiempo_penalizacion') == 'definido' and not values.get('fecha_alta'):
-            raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
-        elif values.get('fecha_alta'):
-            fecha_alta = datetime.strptime(values.get('fecha_alta'), '%Y-%m-%d')
-            if fecha_alta <= datetime.now():
-                raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
         incidencia      = super(Incidencia, self).create(values)
         incidencia_fase = self.env['candidato.incidencia.fases'].create({
                             'estado'        : self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id,
                             'fecha_inicio'  : datetime.now(),
                             'incidencia'    : incidencia.id,
+                            'autor'         : self.env.user.id
                         })
-        # Termina el registro de  la fase actual
-        incidencia_fase.fecha_fin   = datetime.now()
-        incidencia_fase.autor       = self.env.user
         # Verifica si el que ha enviado la incidencia es CESEGUA
-        if self.env.user.has_group('Habilitacion_contratistas.group_cesegua'):
-            codigo = 'verificarGestor'
+        if self.env.user.has_group('Habilitacion_contratistas.group_cesegua') or self.env.user.has_group('Habilitacion_contratistas.group_administrador'):
+            # Termina el registro de  la fase actual
+            incidencia_fase.fecha_fin   = datetime.now()
             # Inicia el registro para la siguiente fase
-            estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
+            estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', 'verificarGestor')])
             incidencia.write({
                 'estado': estado.id
             })
@@ -100,12 +91,21 @@ class Incidencia(models.Model):
                 'fecha_inicio'  : datetime.now(),
                 'incidencia'    : incidencia.id,
             })
-        # Si el que ha enviado la incidencia es el gestor
-        else:
-            incidencia.write({
-                'estado': self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id
-            })
         return incidencia
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def write(self, vals):
+        # Verifica si se ha definido una fecha limite de penalización, y si es asi que esta fecha
+        # sea menor que la actua
+        if vals.get('tiempo_penalizacion') == 'definido':
+            if not vals.get('fecha_alta'):
+                raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
+            else:
+                fecha_alta = datetime.strptime(vals.get('fecha_alta'), '%Y-%m-%d')
+                if fecha_alta <= datetime.now():
+                    raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
+        return super(Incidencia, self).write(vals)
+        
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Incidencia_subir_documentacion(self):
@@ -153,7 +153,7 @@ class Incidencia(models.Model):
         # Termina el registro de  la fase actual
         incidencia_fase = self.fases.filtered(lambda fase: fase.estado == self.estado)
         incidencia_fase.fecha_fin   = datetime.now()
-        incidencia_fase.autor       = self.env.user
+        incidencia_fase.autor       = self.env.user.id
         # Inicia el registro para la siguiente fase
         estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', codigo)])
         self.estado = estado.id
@@ -164,3 +164,45 @@ class Incidencia(models.Model):
         })
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Rechazar_solicitud(self):
+        # Termina el registro de  la fase actual
+        incidencia_fase = self.fases.filtered(lambda fase: fase.estado == self.estado)
+        incidencia_fase.fecha_fin   = datetime.now()
+        incidencia_fase.autor       = self.env.user.id
+        # Inicia el registro para la siguiente fase
+        estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', 'rechazo')])
+        self.estado = estado.id
+        self.env['candidato.incidencia.fases'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'incidencia'    : self.id,
+            'fecha_fin'     : datetime.now(),
+            'autor'         : self.env.user.id,
+        })
+        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
+        # a su siguiente proceso
+        if self.tiempo_penalizacion == 'definido':
+            self.candidato.fecha_hold = self.fecha_alta
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    def Finalizar_solicitud(self):
+        # Termina el registro de  la fase actual
+        incidencia_fase = self.fases.filtered(lambda fase: fase.estado == self.estado)
+        incidencia_fase.fecha_fin   = datetime.now()
+        incidencia_fase.autor       = self.env.user.id
+        # Inicia el registro para la siguiente fase
+        estado      = self.env['candidato.incidencia.estado'].search([('codigo', '=', 'aprobar')])
+        self.estado = estado.id
+        self.env['candidato.incidencia.fases'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'incidencia'    : self.id,
+            'fecha_fin'     : datetime.now(),
+            'autor'         : self.env.user.id,
+        })
+        # Modificar el estado de candidato y aplicar el tiempo de espera para aplicar
+        # a su siguiente proceso
+        if self.tiempo_penalizacion == 'definido':
+            self.candidato.fecha_hold = self.fecha_alta
