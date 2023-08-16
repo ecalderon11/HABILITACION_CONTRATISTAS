@@ -1,5 +1,6 @@
 from datetime import datetime
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Incidencia(models.Model):
@@ -18,7 +19,29 @@ class Incidencia(models.Model):
                                 ('amonestar', 'Amonestación'), 
                                 ('baja', 'Dar de baja')
                             ], string='Tipo de penalización', default='baja', required=True)
+    fecha_alta          = fields.Date(string='Fecha de alta')
+    tiempo_penalizacion = fields.Selection([
+                                    ('definido', 'Definido'), 
+                                    ('indefinido', 'Indefinido')
+                                ], string='Tiempo de Penalización', default='indefinido', required=True)
+    tiempo_fecha_penal  = fields.Char(string='Fecha de alta', compute='_compute_tiempo_fecha_penal')
     #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    #-----------------------------------------------------------------
+    @api.depends('tiempo_penalizacion', 'fecha_alta')
+    def _compute_tiempo_fecha_penal(self):
+        """
+            Método llamado para mostrar en el listado de incidencias "indefinido" o la fecha si es que
+            esta definida la fecha de alta
+        """
+        for incidencia in self:
+            tiempo_penalizacion = incidencia.tiempo_penalizacion
+            if tiempo_penalizacion == 'definido':
+                incidencia.tiempo_fecha_penal = incidencia.fecha_alta
+            else:
+                # Obtiene el texto que actualmente tiene la variable tiempo_penalización (texto, no valor)
+                tiempo_display_name = dict(incidencia.fields_get(allfields=['tiempo_penalizacion'])['tiempo_penalizacion']['selection']).get(incidencia.tiempo_penalizacion)
+                incidencia.tiempo_fecha_penal = tiempo_display_name
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def filter_by_process(self):
@@ -46,7 +69,15 @@ class Incidencia(models.Model):
         """
             Método sobreescrito (@override) que es llamado siempre que se cree un nuevo registro en el
             modelo de Incidencia, aqui se verifica quien ha enviado la incidencia.
-        """
+        """ 
+        # Verifica si se ha definido una fecha limite de penalización, y si es asi que esta fecha
+        # sea menor que la actual
+        if values.get('tiempo_penalizacion') == 'definido' and not values.get('fecha_alta'):
+            raise ValidationError('Dado que la penalización es definida, se debe especificar una fecha máxima para la misma.')
+        elif values.get('fecha_alta'):
+            fecha_alta = datetime.strptime(values.get('fecha_alta'), '%Y-%m-%d')
+            if fecha_alta <= datetime.now():
+                raise ValidationError('La fecha para finalizar la penalización debe de ser posterior a la fecha actual.')
         incidencia      = super(Incidencia, self).create(values)
         incidencia_fase = self.env['candidato.incidencia.fases'].create({
                             'estado'        : self.env['candidato.incidencia.estado'].search([('codigo', '=', 'crear')]).id,
