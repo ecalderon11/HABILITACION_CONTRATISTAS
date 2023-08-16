@@ -1,17 +1,6 @@
 <odoo>
     <data>
-        <!-- Vista de lista para los procesos -->
-        <record id="proceso_view_tree" model="ir.ui.view">
-            <field name="name">proceso.view.tree</field>
-            <field name="model">proceso</field>
-            <field name="arch" type="xml">
-                <tree string="">
-                    <field name="codigo"/>
-                    <field name="nombre"/>
-                </tree>
-            </field>
-        </record>
-
+        
         <!-- Vista de busqueda de candidatos autorizables -->
         <record model="ir.ui.view" id="view_gestor_ver_autorizables">
             <field name="name">gestor.ver.autorizables</field>
@@ -21,26 +10,9 @@
                     <field name="contratista" widget="many2one_avatar_user"/>
                     <field name="candidato"/>
                     <field name="fecha_solicitud"/>
-                    <field name="proceso" invisible='True'/>
-                    <button name="Gestor_asignar_proceso" type="object" string="Proceso" icon="fa-user-plus"/>      
-                    <button name="Gestor_aprobar" type="object" string="Aprobar" icon="fa-check" attrs="{'invisible': [('proceso', '=', False)]}"/>                
+                    <button name="Gestor_aprobar" type="object" string="Aprobar" icon="fa-check"/>                
                     <button name="Generico_rechazar_con_documento" type="object" string="Rechazar" icon="fa-times"/> 
                 </tree>
-            </field>
-        </record>
-
-
-        <record id="solicitud_proceso_view_form" model="ir.ui.view">
-            <field name="name">solicitud.view.form</field>
-            <field name="model">solicitud</field>
-            <field name="arch" type="xml">
-                <form string="">
-                    <sheet>
-                        <group>
-                            <field name="proceso" options="{'no_open': True}"/>
-                        </group>
-                    </sheet>
-                </form>
             </field>
         </record>
 

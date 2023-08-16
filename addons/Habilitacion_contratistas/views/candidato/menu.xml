@@ -81,12 +81,12 @@
                     name="Ver contratados" 
                     parent="menu_candidato" 
                     action="action_candidato_ver_todos_contratados"
-                    groups="group_administrador,group_cesegua,group_gestor"/>
+                    groups="group_administrador,group_cesegua"/>
         <menuitem   id="menu_candidato_proceso_contratados" 
                     name="Ver contratados" 
                     parent="menu_candidato" 
                     action="action_candidato_ver_proceso_contratados"
-                    groups="group_administrador,group_cesegua,group_gestor"/>
+                    groups="group_gestor"/>
         <menuitem   id="menu_candidato_nuevo" 
                     name="Nuevo" 
                     parent="menu_candidato" 

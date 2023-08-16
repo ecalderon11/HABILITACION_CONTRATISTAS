@@ -27,7 +27,7 @@ class Documento(models.Model):
     descripcion     = fields.Text(string='Descripción', help='Detalle general de la evidencia a subir.')
     fecha_creacion  = fields.Datetime(string='Fecha de creación', readonly=True, default=fields.Datetime.now)
     cantidad_rutas  = fields.Integer(compute='_compute_cantidad_rutas', string='Cantidad de archivos subidos', store=True)
-    #-----------------------------------------------------------------
+    candidato       = fields.Many2one('candidato', string='Candidato')         
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     @api.depends('rutas')
@@ -191,6 +191,7 @@ class Documento(models.Model):
                                 ),
         })
         # Inicia el registro de tiempo para el gestor
+        self.solicitud.Cambiar_a_siguiente_tiempo('iniciar')
         self.solicitud.Cambiar_a_siguiente_tiempo('gestor')
         # Guarda los documentos subidos en OpenKM
         self.Guardar_documento(self.rutas, self.solicitud)
