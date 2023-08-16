@@ -12,7 +12,7 @@ class Incidencia(models.Model):
     documentos          = fields.One2many('candidato.incidencia.documento', 'incidencia', string='Documentos')
     fases               = fields.One2many('candidato.incidencia.fases', 'incidencia')
     path_folder         = fields.Char(string='Path Folder', readonly=True)
-    razon_motivo        = fields.Char(string='Razon o motivo del inicio de la incidencia', required=True)
+    razon_motivo        = fields.Char(string='Razon o motivo del inicio de la incidencia', required=True, size = 800)
     fecha_creacion      = fields.Datetime(string='Fecha de Creación', readonly=True, default=fields.Datetime.now)
     tipo_penalizacion   = fields.Selection([
                                 ('amonestar', 'Amonestación'), 
