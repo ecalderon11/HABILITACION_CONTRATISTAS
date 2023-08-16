@@ -31,10 +31,9 @@
                         <group>
                             <field name="candidato" />
                         </group>
-                        <button name="Subir_archivo_DPI" type="object" string="Subir DPI" class="btn-primary"/>                       
-                        <group>      
-                        </group>
-                        <button name="Subir_archivo_CV" type="object" string="Subir CV" class="btn-primary"/>
+                        <div style="text-align:center">
+                            <button name="Subir_archivo_DPI" type="object" string="Subir DPI" class="btn-primary"/>     <button name="Subir_archivo_CV" type="object" string="Subir CV" class="btn-primary"/>                       
+                        </div>
                         <notebook>
                             <page name="documento" string="Documentos">
                                 <field name="rutas" readonly="True" edit="False">
