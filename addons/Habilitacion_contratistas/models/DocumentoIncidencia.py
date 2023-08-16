@@ -145,12 +145,9 @@ class DocumentoIncidencia(models.Model):
             solicitud = incidencia.candidato.solicitudes.filtered(lambda solicitud: solicitud.estado.codigo != "final" and solicitud.estado.codigo != "rechazo")
             if solicitud:
                 # Termina el registro del tiempo del proceso actual
-                solicitud.Cambiar_a_siguiente_tiempo('rechazo')
+                solicitud.Rechazar_solicitud()
         # Termina el regisitro de las fases de la solicitud de incidencia
-        incidencia.Cambiar_a_siguiente_fase('aprobar')
-        incidencia_fase             = incidencia.fases.filtered(lambda fase: fase.estado == incidencia.estado)
-        incidencia_fase.fecha_fin   = datetime.now()
-        incidencia_fase.autor       = self.env.user
+        incidencia.Finalizar_solicitud()
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
@@ -169,11 +166,7 @@ class DocumentoIncidencia(models.Model):
         """
         self.Guardar_documento(self.rutas, self.incidencia)
         # Rechaza la solicitud de incidencia que se ha enviado
-        incidencia = self.incidencia
-        incidencia.Cambiar_a_siguiente_fase('rechazo')
-        incidencia_fase             = incidencia.fases.filtered(lambda fase: fase.estado == incidencia.estado)
-        incidencia_fase.fecha_fin   = datetime.now()
-        incidencia_fase.autor       = self.env.user
+        self.incidencia.Rechazar_solicitud()
         return {
             'type'  : 'ir.actions.client',
             'tag'   : 'display_notification',
