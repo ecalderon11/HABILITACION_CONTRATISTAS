@@ -1,6 +1,7 @@
 from ..code.Verificacion import EmailCorrect, NumberIs, NumberIsLessThan
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
+from datetime import datetime
 #-----------------------------------------------------------------
 #-----------------------------------------------------------------
 class Candidato(models.Model):
@@ -91,6 +92,7 @@ class Candidato(models.Model):
     #-----------------------------------------------------------------
     def filter_by_process(self):
         tree_id = self.env.ref("Habilitacion_contratistas.view_candidato_ver_todos")
+        form_id = self.env.ref("Habilitacion_contratistas.view_candidato_form")
         proceso_codigo = self.env.user.proceso.codigo
         return {
             'type': 'ir.actions.act_window',
@@ -101,7 +103,7 @@ class Candidato(models.Model):
                 ('contratado','=',True),
                 ('proceso.codigo','=',proceso_codigo)
                 ],
-            'views': [(tree_id.id, 'tree')],
+            'views': [(tree_id.id, 'tree'), (form_id.id, 'form')],
             'target': 'current',
         }
     #-----------------------------------------------------------------
@@ -164,6 +166,23 @@ class Candidato(models.Model):
         municipio = self.env['departamento.municipio'].search([('codigo', '=', candidato.dpi[-4:])], limit=1)
         candidato.municipio_ex      = municipio.id
         candidato.departamento_ex   = municipio.departamento.id
+        estado = self.env['solicitud.estado'].search([('codigo', '=', 'creado')])
+        
+        solicitud = self.env['solicitud'].create( { 
+            'candidato'         : candidato.id,
+            'dpi_search'        : candidato.dpi,
+            'fecha_solicitud'   : datetime.now(),
+            'estado'            : estado.id,
+            'fecha_fin_solic'   : datetime.now()
+         })
+        # El candidato existe y esta habilitado para su contratación
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'solicitud'     : solicitud.id,
+            'fecha_fin'     : datetime.now(),
+            'autor'         : self.env.user.id,
+        })
         return candidato
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
@@ -209,7 +228,7 @@ class Candidato(models.Model):
         res = super(Candidato, self).write(vals)
         # Obtiene la solicitud actual del candidato (si es que existe)
         solicitud_actual = self.solicitudes.filtered(
-            lambda solicitud: solicitud.estado.codigo not in ['rechazo', 'final', 'busqueda']
+            lambda solicitud: solicitud.estado.codigo not in ['rechazo', 'final', 'busqueda', 'creado']
         )
         if solicitud_actual:
             # Llama el método para crear el registro de tipo Candidato historico
@@ -282,3 +301,33 @@ class Candidato(models.Model):
         self.estado = 'activo'
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
+    def Contratista_solicitar_candidato(self):
+        estado = self.env['solicitud.estado'].search([('codigo', '=', 'busqueda')])
+        
+        solicitud = self.env['solicitud'].create( { 
+            'candidato'         : self.id,
+            'dpi_search'        : self.dpi,
+            'proceso'           : self.proceso.id,
+            'fecha_solicitud'   : datetime.now(),
+            'estado'            : estado.id
+         })
+        # El candidato existe y esta habilitado para su contratación
+        self.env['solicitud.tiempos'].create({
+            'estado'        : estado.id,
+            'fecha_inicio'  : datetime.now(),
+            'solicitud'     : solicitud.id,
+        })
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Documento de validación',
+            'res_model' : 'documento',
+            'view_mode' : 'form',
+            'target'    : 'current',
+            'view_id'   :  self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv').id,
+            'context': {
+                'default_estado'        : estado.id,
+                'default_solicitud'     : solicitud.id,
+                'default_candidato'     : self.id,
+                'default_descripcion'   : 'Documentos personales'
+            }
+        } 

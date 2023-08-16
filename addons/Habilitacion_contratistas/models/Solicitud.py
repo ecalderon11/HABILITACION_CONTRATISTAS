@@ -24,7 +24,7 @@ class Solicitud(models.Model):
     _name           = 'solicitud'
     _description    = 'Solicitudes realizadas'   
     candidato       = fields.Many2one('candidato', 'Candidato')
-    contratista     = fields.Many2one('res.users', 'Contratista')
+    contratista     = fields.Many2one('res.users', 'Contratista', default=lambda self: self.env.user)
     proceso         = fields.Many2one('proceso', string='Proceso', editable=True)
     estado          = fields.Many2one('solicitud.estado', readonly=True)
     candidato_hist  = fields.One2many('candidato.historico', 'solicitud', compute='_compute_candidato_hist', store=True)
@@ -122,87 +122,14 @@ class Solicitud(models.Model):
         registros_vacios.unlink()
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
-    def Contratista_buscar_candidato(self):
-        """
-            Método que verifica el DPI ingresado por parte del contratista y búsca entre los
-            candidatos el DPI regresando un formulario con la información del candidato si 
-            este es encontrado, de lo contrario regresa un nuevo formulario del candidato a
-            ser llenado con los campos de DPI, Municipio y Departamento llenados por defecto.
-            (Los campos de Municipio y Departamento se llenan utilizando la información de 
-            los últimos 4 dígitos del DPI)
-        """
-        self.Eliminar_campos_vacios()
-        # Verificación de correcta sintaxis del DPI
-        dpi_search = self.dpi_search
-        if not dpi_search or not NumberIs(dpi_search, 13):
-            return {
-                'type'  : 'ir.actions.client',
-                'tag'   : 'display_notification',
-                'params': {
-                    'sticky'    :  False,
-                    'title'     : 'Formato inválido',
-                    'message'   : 'Ingrese un formato de DPI válido.',
-                }
-            }
-        # Verificación de los últimos 4 dígitos del DPI
-        municipio = self.env['departamento.municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
-        if not municipio:
-            return {
-                'type'  : 'ir.actions.client',
-                'tag'   : 'display_notification',
-                'params': {
-                    'sticky'    :  False,
-                    'title'     : 'Formato inválido',
-                    'message'   : 'Los últimos 4 dígitos del DPI no corresponden a ningún municipio registrado.',
-                }
-            }
-        # Búsqueda de candidato verificando su existencia a partir de su DPI
-        view_id     = self.env.ref('Habilitacion_contratistas.view_candidato_form').id
-        candidato   = self.env['candidato'].search([('dpi', '=', dpi_search)])
-        if candidato:
-            if candidato.estado == 'activo':
-                return {
-                    'type'      : 'ir.actions.act_window',
-                    'name'      : 'Candidato',
-                    'res_model' : 'candidato',
-                    'res_id'    :  candidato.id,
-                    'view_id'   :  view_id,
-                    'view_mode' : 'form',
-                    'target'    : 'new',
-                }
-            return {
-                'type'  : 'ir.actions.client',
-                'tag'   : 'display_notification',
-                'params': {
-                    'sticky'    :  False,
-                    'title'     : 'Búsqueda denegada',
-                    'message'   : 'El candidato a buscar no se puede solicitar. Comuníquese con el gestor para más información.',
-                }
-            }
-        # Candidato no encontrado. Regresando un form para el nuevo candidato.
-        return {
-            'type'      : 'ir.actions.act_window',
-            'name'      : 'Formulario del Modelo',
-            'res_model' : 'candidato',
-            'view_mode' : 'form',
-            'view_id'   :  view_id,
-            'target'    : 'new',
-            'context': {
-                'default_dpi'               : dpi_search,
-                'default_departamento'      : municipio.departamento.id,
-                'default_departamento_ex'   : municipio.departamento.id,
-                'default_municipio'         : municipio.id,
-                'default_municipio_ex'      : municipio.id,
-            },
-        }
-    #-----------------------------------------------------------------
-    #-----------------------------------------------------------------
     def Contratista_solicitar_candidato(self):
         """
             Método que cambia el estado de la solicitud actual a "En espera de aprobación y
             enlaza los campos faltantes para completar el formulario de solicitud.
         """
         self.Eliminar_campos_vacios()
+        if not self.proceso :
+            raise ValidationError("Debe de llenar todos los campos")
         # Verificación de correcta sintaxis del DPI
         dpi_search = self.dpi_search
         if not dpi_search or not NumberIs(dpi_search, 13):
@@ -220,9 +147,9 @@ class Solicitud(models.Model):
         if candidato:
             if candidato.estado == 'activo':
                 # El candidato existe y esta habilitado para su contratación
-                estado = self.env['solicitud.estado'].search([('codigo', '=', 'iniciar')])
+                estado = self.env['solicitud.estado'].search([('codigo', '=', 'busqueda')])
                 self.write({
-                    'candidato'         : candidato,
+                    'candidato'         : candidato.id,
                     'fecha_solicitud'   : datetime.now(),
                     'contratista'       : self.env.user,
                     'estado'            : estado.id
@@ -232,6 +159,7 @@ class Solicitud(models.Model):
                     'fecha_inicio'  : datetime.now(),
                     'solicitud'     : self.id,
                 })
+                candidato.proceso = self.proceso.id
                 return {
                     'type'      : 'ir.actions.act_window',
                     'name'      : 'Documento de validación',
@@ -240,9 +168,10 @@ class Solicitud(models.Model):
                     'target'    : 'current',
                     'view_id'   :  self.env.ref('Habilitacion_contratistas.view_subir_dpi_cv').id,
                     'context': {
+                        'default_candidato'     : candidato.id,
                         'default_estado'        : estado.id,
                         'default_solicitud'     : self.id,
-                        'default_descripcion'   : 'Documentos personales'
+                        'default_descripcion'   : 'Documentos personales',
                     }
                 } 
             else:
@@ -256,16 +185,38 @@ class Solicitud(models.Model):
                         'message'   : 'El candidato ya ha sido ingresado a solicitud o existe alguna restricción con él. Comuníquese con el gestor para más información.',
                     }
                 }
-        # El candidato no existe
-        return {
+            
+         # Verificación de los últimos 4 dígitos del DPI
+        municipio = self.env['departamento.municipio'].search([('codigo', '=', dpi_search[-4:])], limit=1)
+        if not municipio:
+            return {
                 'type'  : 'ir.actions.client',
                 'tag'   : 'display_notification',
                 'params': {
                     'sticky'    :  False,
-                    'title'     : 'Candidato inexistente',
-                    'message'   : 'Verifique el número de DPI o intente ingresar el candidato.',
+                    'title'     : 'Formato inválido',
+                    'message'   : 'Los últimos 4 dígitos del DPI no corresponden a ningún municipio registrado.',
                 }
             }
+        
+        # Candidato no encontrado. Regresando un form para el nuevo candidato.
+        view_id     = self.env.ref('Habilitacion_contratistas.view_candidato_form').id
+        return {
+            'type'      : 'ir.actions.act_window',
+            'name'      : 'Formulario del Modelo',
+            'res_model' : 'candidato',
+            'view_mode' : 'form',
+            'view_id'   :  view_id,
+            'target'    : 'new',
+            'context': {
+                'default_dpi'               : dpi_search,
+                'default_departamento'      : municipio.departamento.id,
+                'default_departamento_ex'   : municipio.departamento.id,
+                'default_municipio'         : municipio.id,
+                'default_municipio_ex'      : municipio.id,
+                'default_proceso'           : self.proceso.id
+            },
+        }
     #-----------------------------------------------------------------
     #-----------------------------------------------------------------
     def Gestor_aprobar(self):
@@ -372,6 +323,7 @@ class Solicitud(models.Model):
         solicitud_tiempo.autor      = self.env.user
         # Inicia el registro del tiempo para la siguiente fase
         estado      = self.env['solicitud.estado'].search([('codigo', '=', codigo)])
+        #raise ValidationError(estado)
         self.estado = estado
         self.env['solicitud.tiempos'].create({
             'estado'        : estado.id,

@@ -28,7 +28,8 @@
                         <button name="Contratista_aprobar_solicitud" string="Solicitar" type="object" class="btn-primary"/>
                     </header>
                     <sheet>
-                        <group>                        
+                        <group>
+                            <field name="candidato" />
                         </group>
                         <button name="Subir_archivo_DPI" type="object" string="Subir DPI" class="btn-primary"/>                       
                         <group>      
